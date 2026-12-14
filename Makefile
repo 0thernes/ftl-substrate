@@ -1,0 +1,56 @@
+CC ?= gcc
+GIT_SHA := $(shell git rev-parse --verify HEAD 2>/dev/null || echo unknown)
+CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Werror -ffp-contract=off -fno-strict-aliasing -Iinclude
+CFLAGS += -DFSA_GIT_SHA=\"$(GIT_SHA)\"
+LDFLAGS ?= -lm -lpthread
+
+SRC := src/sha256.c src/philox.c src/posit16.c src/num.c src/dot.c src/dot_avx2.c \
+	src/vm.c src/asm.c src/compile.c src/geom.c src/cog.c src/hal.c src/world.c \
+	src/demo.c src/gpu.c src/schema.c
+OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
+
+.PHONY: all test bench hw demos cube clean
+
+all: build/ftl build/test_ftl
+
+build:
+	mkdir -p build
+
+build/%.o: src/%.c include/fsa.h | build
+	$(CC) $(CFLAGS) -c $< -o $@
+
+build/ftl: $(OBJ) src/main.c | build
+	$(CC) $(CFLAGS) -o $@ src/main.c $(OBJ) $(LDFLAGS)
+
+build/test_ftl: $(OBJ) tests/test_all.c | build
+	$(CC) $(CFLAGS) -o $@ tests/test_all.c $(OBJ) $(LDFLAGS)
+
+test: build/test_ftl build/ftl
+	./build/test_ftl
+	./build/ftl demo life
+	./build/ftl demo nn
+	./build/ftl demo alife
+	./build/ftl demo jepa
+	./build/ftl demo geom
+	./build/ftl demo lev examples/levenshtein.ftl0
+
+bench: build/ftl
+	./build/ftl bench
+
+hw: build
+	iverilog -g2005 -o build/tb_trit hw/trit9_alu.v hw/tb_trit9.v && vvp build/tb_trit
+	iverilog -g2005 -o build/tb_cpu hw/trit9_alu.v hw/cpu_pipe.v hw/tb_cpu.v && vvp build/tb_cpu
+	yosys -q -p "read_verilog hw/trit9_alu.v; synth_ice40 -top trit9_add -json build/trit.json"
+	nextpnr-ice40 --hx1k --package tq144 --json build/trit.json --asc build/trit.asc --freq 12 > build/nextpnr.log
+	@echo "---- nextpnr timing (tail) ----"
+	@tail -n 30 build/nextpnr.log
+
+demos: test
+
+cube: docs/CUBE.md
+
+docs/CUBE.md: spec/alife_cube_v3.csv tools/gen_cube.py
+	python3 tools/gen_cube.py spec/alife_cube_v3.csv docs/CUBE.md
+
+clean:
+	rm -rf build

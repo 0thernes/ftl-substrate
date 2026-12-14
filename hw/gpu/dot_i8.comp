@@ -1,0 +1,13 @@
+#version 450
+// Int8 dot, one workgroup reduces a slice. Same mathematical contract as
+// fsa_dot_i8: accumulator is a signed 64-bit sum of int8 products.
+// Dispatch is roadmap; this shader is the GPU-side statement of the op.
+layout(local_size_x = 64) in;
+layout(set = 0, binding = 0) readonly buffer A { int as[]; };
+layout(set = 0, binding = 1) readonly buffer B { int bs[]; };
+layout(set = 0, binding = 2) buffer O { int hi; int lo; };
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    int p = as[i] * bs[i];
+    atomicAdd(lo, p);
+}

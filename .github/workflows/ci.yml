@@ -1,0 +1,17 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential iverilog yosys nextpnr-ice40 python3
+      - name: software
+        run: make test
+      - name: hardware
+        run: make hw
+      - name: cube doc is fresh
+        run: python3 tools/gen_cube.py spec/alife_cube_v3.csv /tmp/CUBE.md && diff -u docs/CUBE.md /tmp/CUBE.md

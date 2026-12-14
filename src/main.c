@@ -1,0 +1,100 @@
+#include "fsa.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static void usage(void) {
+    fprintf(stderr,
+            "ftl — FTL Substrate v%s\n"
+            "  ftl demo life|nn|alife|jepa|lsm|geom|lev [file]\n"
+            "  ftl bench [--md]\n"
+            "  ftl asm <file.fsa>\n"
+            "  ftl run <file.fsa>\n"
+            "  ftl dis <file.bin> [nwords]\n"
+            "  ftl compile <file.ftl0>\n"
+            "  ftl hal\n"
+            "  ftl schema\n",
+            FSA_VERSION);
+}
+
+int main(int argc, char **argv) {
+    if (argc < 2) { usage(); return 2; }
+    if (strcmp(argv[1], "demo") == 0) {
+        if (argc < 3) { usage(); return 2; }
+        if (strcmp(argv[2], "life") == 0) return fsa_demo_life(stdout);
+        if (strcmp(argv[2], "nn") == 0) return fsa_demo_nn(stdout);
+        if (strcmp(argv[2], "alife") == 0) return fsa_demo_alife(stdout);
+        if (strcmp(argv[2], "jepa") == 0) return fsa_demo_jepa(stdout);
+        if (strcmp(argv[2], "lsm") == 0) return fsa_demo_lsm(stdout);
+        if (strcmp(argv[2], "geom") == 0) return fsa_demo_geom(stdout);
+        if (strcmp(argv[2], "lev") == 0) return fsa_demo_lev(stdout, argc > 3 ? argv[3] : 0);
+        usage();
+        return 2;
+    }
+    if (strcmp(argv[1], "bench") == 0) {
+        int md = argc > 2 && strcmp(argv[2], "--md") == 0;
+        return fsa_bench(stdout, md);
+    }
+    if (strcmp(argv[1], "schema") == 0) {
+        fputs(fsa_schema_json(), stdout);
+        return 0;
+    }
+    if (strcmp(argv[1], "hal") == 0) {
+        FsaHostInfo h;
+        fsa_host_info(&h);
+        printf("vendor %s\nlogical_cpus %d\navx2 %d\navx_vnni %d\np_cores %d\ne_cores %d\n",
+               h.vendor, h.logical_cpus, h.avx2, h.avxvnni, h.p_cores, h.e_cores);
+        printf("p_ids");
+        for (int i = 0; i < h.p_cores && i < 8; i++) printf(" %d", h.p_ids[i]);
+        printf("\n");
+        char note[160];
+        fsa_gpu_dot_i8(0, 0, 0, 0, note, 160);
+        printf("gpu %s\n", note);
+        printf("git %s\n", FSA_GIT_SHA);
+        return 0;
+    }
+    if (strcmp(argv[1], "asm") == 0 || strcmp(argv[1], "run") == 0 || strcmp(argv[1], "compile") == 0) {
+        if (argc < 3) { usage(); return 2; }
+        FILE *f = fopen(argv[2], "rb");
+        if (!f) { perror(argv[2]); return 1; }
+        char src[65536];
+        size_t n = fread(src, 1, sizeof src - 1, f);
+        fclose(f);
+        src[n] = 0;
+        FsaVM vm;
+        if (fsa_vm_init(&vm, 65536)) return 1;
+        char err[192];
+        int rc;
+        if (strcmp(argv[1], "compile") == 0) rc = fsa_compile_ftl0(src, vm.mem, vm.mem_size, err, 192);
+        else {
+            uint32_t nw = 0;
+            rc = fsa_assemble(src, vm.mem, vm.mem_size, &nw, err, 192);
+            printf("words %u\n", nw);
+        }
+        if (rc) { fprintf(stderr, "%s\n", err); fsa_vm_free(&vm); return 1; }
+        if (strcmp(argv[1], "asm") == 0) {
+            fsa_vm_free(&vm);
+            return 0;
+        }
+        uint64_t steps = fsa_vm_run(&vm, 5000000);
+        printf("r7=%u r0=%u steps=%llu halted=%d\n", vm.r[7], vm.r[0], (unsigned long long)steps, vm.halted);
+        fsa_vm_free(&vm);
+        return 0;
+    }
+    if (strcmp(argv[1], "dis") == 0) {
+        if (argc < 3) { usage(); return 2; }
+        FILE *f = fopen(argv[2], "rb");
+        if (!f) { perror(argv[2]); return 1; }
+        uint8_t buf[4096];
+        size_t n = fread(buf, 1, sizeof buf, f);
+        fclose(f);
+        uint32_t words = (uint32_t)(n / 2);
+        if (argc > 3) words = (uint32_t)atoi(argv[3]);
+        char text[8192];
+        if (fsa_disassemble(buf, words, text, (int)sizeof text) < 0) return 1;
+        fputs(text, stdout);
+        return 0;
+    }
+    usage();
+    return 2;
+}

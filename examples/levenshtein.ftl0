@@ -1,0 +1,40 @@
+// FTL-0 Levenshtein. kitten -> sitting is distance 3.
+// Byte cells, so this is only for short strings. The text is a view;
+// ftl compile lowers it to fixed-width FSA-1 words.
+data a = [107, 105, 116, 116, 101, 110]
+data b = [115, 105, 116, 116, 105, 110, 103]
+fn main() {
+  let n = 6
+  let m = 7
+  let w = 8
+  let i = 0
+  while i < n + 1 {
+    st(2000 + i * w, i)
+    i = i + 1
+  }
+  let j = 0
+  while j < m + 1 {
+    st(2000 + j, j)
+    j = j + 1
+  }
+  i = 1
+  while i < n + 1 {
+    j = 1
+    while j < m + 1 {
+      let ca = ld(a + i - 1)
+      let cb = ld(b + j - 1)
+      let cost = 1
+      if ca == cb { cost = 0 }
+      let del = ld(2000 + (i - 1) * w + j) + 1
+      let ins = ld(2000 + i * w + (j - 1)) + 1
+      let sub = ld(2000 + (i - 1) * w + (j - 1)) + cost
+      let best = del
+      if ins < best { best = ins }
+      if sub < best { best = sub }
+      st(2000 + i * w + j, best)
+      j = j + 1
+    }
+    i = i + 1
+  }
+  return ld(2000 + n * w + m)
+}
