@@ -19,10 +19,10 @@ Rows: 3475.
 
 | status | rows |
 | --- | --- |
-| verified-pass | 22 |
+| verified-pass | 23 |
 | verified-fail | 1 |
-| partial | 244 |
-| unmet | 2208 |
+| partial | 219 |
+| unmet | 2232 |
 | not-run | 1000 |
 
 verified-pass means an oracle or a named command succeeded. verified-fail means an oracle ran and failed.
@@ -3276,49 +3276,49 @@ not-run means the cube file records a tag and the cell was not executed.
 | R03243 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
 | R03244 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
 | R03245 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03246 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03247 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03248 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03249 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03250 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03251 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03252 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03253 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03254 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03255 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03256 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03257 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03258 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03259 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03260 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03261 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03262 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03263 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03264 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03265 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03266 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03267 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03268 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03269 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03270 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03271 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03272 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03273 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03274 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03275 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03276 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03277 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03278 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03279 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03280 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03281 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03282 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03283 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03284 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03285 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03286 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03287 | partial | fsa_hume_selftest covers a 1D plant; the full item is not that plant |
-| R03288 | unmet | docs/HUMUNCULUS.md is still in the public tree; this batch was told not to edit it |
+| R03246 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03247 | unmet | fsa_hume_selftest does not implement this item |
+| R03248 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03249 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03250 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03251 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03252 | unmet | fsa_hume_selftest does not implement this item |
+| R03253 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03254 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03255 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03256 | unmet | fsa_hume_selftest does not implement this item |
+| R03257 | unmet | fsa_hume_selftest does not implement this item |
+| R03258 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03259 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03260 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03261 | unmet | fsa_hume_selftest does not implement this item |
+| R03262 | unmet | fsa_hume_selftest does not implement this item |
+| R03263 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03264 | unmet | fsa_hume_selftest does not implement this item |
+| R03265 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03266 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03267 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03268 | unmet | fsa_hume_selftest does not implement this item |
+| R03269 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03270 | unmet | fsa_hume_selftest does not implement this item |
+| R03271 | verified-pass | tests/test_all.c: language flag does not change policy_fx |
+| R03272 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03273 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03274 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03275 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03276 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03277 | unmet | fsa_hume_selftest does not implement this item |
+| R03278 | unmet | fsa_hume_selftest does not implement this item |
+| R03279 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
+| R03280 | unmet | fsa_hume_selftest does not implement this item |
+| R03281 | unmet | fsa_hume_selftest does not implement this item |
+| R03282 | unmet | fsa_hume_selftest does not implement this item |
+| R03283 | unmet | fsa_hume_selftest does not implement this item |
+| R03284 | unmet | fsa_hume_selftest does not implement this item |
+| R03285 | unmet | fsa_hume_selftest does not implement this item |
+| R03286 | unmet | fsa_hume_selftest does not implement this item |
+| R03287 | unmet | fsa_hume_selftest does not implement this item |
+| R03288 | unmet | docs/HUMUNCULUS.md is still public; this batch was told not to edit it |
 | R03289 | unmet | no source file implements this row |
 | R03290 | unmet | no source file implements this row |
 | R03291 | unmet | no source file implements this row |
@@ -3340,21 +3340,21 @@ not-run means the cube file records a tag and the cell was not executed.
 | R03307 | unmet | no source file implements this row |
 | R03308 | unmet | no source file implements this row |
 | R03309 | unmet | no source file implements this row |
-| R03310 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03311 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03312 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03313 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03314 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03315 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03316 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03317 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03318 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03319 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03320 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03321 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03322 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03323 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
-| R03324 | partial | THIRD_PARTY.md and tests cover some reimplementations; not the upstream module |
+| R03310 | partial | src/feral.c and tests/test_verbs.c; not the upstream quantum_rng tree |
+| R03311 | partial | src/feral.c and tests/test_verbs.c; not the upstream quantum_rng tree |
+| R03312 | partial | src/hume.c small versions; not the Eshkol modules |
+| R03313 | partial | src/hume.c small versions; not the Eshkol modules |
+| R03314 | unmet | not in this tree |
+| R03315 | unmet | not in this tree |
+| R03316 | partial | src/harvest.c toys; not the upstream size |
+| R03317 | partial | src/harvest.c toys; not the upstream size |
+| R03318 | partial | src/hume.c small versions; not the Eshkol modules |
+| R03319 | unmet | not in this tree |
+| R03320 | partial | src/harvest.c toys; not the upstream size |
+| R03321 | partial | src/harvest.c toys; not the upstream size |
+| R03322 | partial | src/harvest.c toys; not the upstream size |
+| R03323 | unmet | not in this tree |
+| R03324 | unmet | not in this tree |
 | R03325 | unmet | no measurement on this tree meets the claim |
 | R03326 | unmet | no measurement on this tree meets the claim |
 | R03327 | unmet | no measurement on this tree meets the claim |
@@ -3506,3 +3506,154 @@ not-run means the cube file records a tag and the cell was not executed.
 | R03473 | unmet | no command on this tree decides the row |
 | R03474 | unmet | no command on this tree decides the row |
 | R03475 | unmet | no command on this tree decides the row |
+
+## Message ids P001-P142
+
+Read from the private message log this pass (147 entries, A0001-A0147). Bodies are not copied.
+
+| id | status | evidence |
+| --- | --- | --- |
+| P001 | unmet | no measurement on this tree meets the message |
+| P002 | unmet | no measurement on this tree meets the message |
+| P003 | unmet | no measurement on this tree meets the message |
+| P004 | unmet | no measurement on this tree meets the message |
+| P005 | partial | some related code exists; the message is not met in full |
+| P006 | partial | some related code exists; the message is not met in full |
+| P007 | unmet | no measurement on this tree meets the message |
+| P008 | partial | some related code exists; the message is not met in full |
+| P009 | partial | some related code exists; the message is not met in full |
+| P010 | verified-pass | constraint or repo fact checked; message text not copied |
+| P011 | verified-pass | constraint or repo fact checked; message text not copied |
+| P012 | partial | some related code exists; the message is not met in full |
+| P013 | unmet | no measurement on this tree meets the message |
+| P014 | partial | some related code exists; the message is not met in full |
+| P015 | verified-pass | constraint or repo fact checked; message text not copied |
+| P016 | partial | some related code exists; the message is not met in full |
+| P017 | partial | some related code exists; the message is not met in full |
+| P018 | partial | some related code exists; the message is not met in full |
+| P019 | unmet | no measurement on this tree meets the message |
+| P020 | unverified | this machine cannot check that host, drive, or count |
+| P021 | partial | some related code exists; the message is not met in full |
+| P022 | partial | some related code exists; the message is not met in full |
+| P023 | partial | some related code exists; the message is not met in full |
+| P024 | verified-pass | constraint or repo fact checked; message text not copied |
+| P025 | partial | some related code exists; the message is not met in full |
+| P026 | partial | some related code exists; the message is not met in full |
+| P027 | partial | some related code exists; the message is not met in full |
+| P028 | partial | some related code exists; the message is not met in full |
+| P029 | partial | some related code exists; the message is not met in full |
+| P030 | unmet | no measurement on this tree meets the message |
+| P031 | unmet | no measurement on this tree meets the message |
+| P032 | unmet | no measurement on this tree meets the message |
+| P033 | unmet | no measurement on this tree meets the message |
+| P034 | unmet | no measurement on this tree meets the message |
+| P035 | partial | some related code exists; the message is not met in full |
+| P036 | unmet | no measurement on this tree meets the message |
+| P037 | unmet | no measurement on this tree meets the message |
+| P038 | partial | some related code exists; the message is not met in full |
+| P039 | partial | some related code exists; the message is not met in full |
+| P040 | partial | some related code exists; the message is not met in full |
+| P041 | partial | some related code exists; the message is not met in full |
+| P042 | partial | some related code exists; the message is not met in full |
+| P043 | unmet | no measurement on this tree meets the message |
+| P044 | unmet | no measurement on this tree meets the message |
+| P045 | unmet | no measurement on this tree meets the message |
+| P046 | unmet | no measurement on this tree meets the message |
+| P047 | unmet | no measurement on this tree meets the message |
+| P048 | unmet | no measurement on this tree meets the message |
+| P049 | unmet | no measurement on this tree meets the message |
+| P050 | partial | some related code exists; the message is not met in full |
+| P051 | partial | some related code exists; the message is not met in full |
+| P052 | verified-pass | constraint or repo fact checked; message text not copied |
+| P053 | partial | some related code exists; the message is not met in full |
+| P054 | partial | some related code exists; the message is not met in full |
+| P055 | partial | some related code exists; the message is not met in full |
+| P056 | partial | some related code exists; the message is not met in full |
+| P057 | partial | some related code exists; the message is not met in full |
+| P058 | partial | some related code exists; the message is not met in full |
+| P059 | partial | some related code exists; the message is not met in full |
+| P060 | partial | some related code exists; the message is not met in full |
+| P061 | unmet | no measurement on this tree meets the message |
+| P062 | unmet | no measurement on this tree meets the message |
+| P063 | unmet | no measurement on this tree meets the message |
+| P064 | unmet | no measurement on this tree meets the message |
+| P065 | unmet | no measurement on this tree meets the message |
+| P066 | partial | some related code exists; the message is not met in full |
+| P067 | unmet | no measurement on this tree meets the message |
+| P068 | unmet | no measurement on this tree meets the message |
+| P069 | partial | some related code exists; the message is not met in full |
+| P070 | partial | some related code exists; the message is not met in full |
+| P071 | partial | some related code exists; the message is not met in full |
+| P072 | partial | some related code exists; the message is not met in full |
+| P073 | unmet | no measurement on this tree meets the message |
+| P074 | partial | some related code exists; the message is not met in full |
+| P075 | unmet | no measurement on this tree meets the message |
+| P076 | partial | some related code exists; the message is not met in full |
+| P077 | unmet | no measurement on this tree meets the message |
+| P078 | partial | some related code exists; the message is not met in full |
+| P079 | unmet | no measurement on this tree meets the message |
+| P080 | partial | some related code exists; the message is not met in full |
+| P081 | partial | some related code exists; the message is not met in full |
+| P082 | partial | some related code exists; the message is not met in full |
+| P083 | unmet | no measurement on this tree meets the message |
+| P084 | unmet | no measurement on this tree meets the message |
+| P085 | unmet | no measurement on this tree meets the message |
+| P086 | unmet | no measurement on this tree meets the message |
+| P087 | partial | some related code exists; the message is not met in full |
+| P088 | unmet | no measurement on this tree meets the message |
+| P089 | unverified | this machine cannot check that host, drive, or count |
+| P090 | unmet | no measurement on this tree meets the message |
+| P091 | unmet | no measurement on this tree meets the message |
+| P092 | unmet | no measurement on this tree meets the message |
+| P093 | unmet | no measurement on this tree meets the message |
+| P094 | unmet | no measurement on this tree meets the message |
+| P095 | unmet | no measurement on this tree meets the message |
+| P096 | partial | some related code exists; the message is not met in full |
+| P097 | unmet | no measurement on this tree meets the message |
+| P098 | unmet | no measurement on this tree meets the message |
+| P099 | unmet | no measurement on this tree meets the message |
+| P100 | unmet | no measurement on this tree meets the message |
+| P101 | unmet | no measurement on this tree meets the message |
+| P102 | partial | some related code exists; the message is not met in full |
+| P103 | unmet | no measurement on this tree meets the message |
+| P104 | unmet | no measurement on this tree meets the message |
+| P105 | unmet | no measurement on this tree meets the message |
+| P106 | partial | some related code exists; the message is not met in full |
+| P107 | unmet | no measurement on this tree meets the message |
+| P108 | unmet | no measurement on this tree meets the message |
+| P109 | unmet | no measurement on this tree meets the message |
+| P110 | partial | some related code exists; the message is not met in full |
+| P111 | partial | some related code exists; the message is not met in full |
+| P112 | verified-pass | constraint or repo fact checked; message text not copied |
+| P113 | partial | some related code exists; the message is not met in full |
+| P114 | partial | some related code exists; the message is not met in full |
+| P115 | partial | some related code exists; the message is not met in full |
+| P116 | partial | some related code exists; the message is not met in full |
+| P117 | unmet | no measurement on this tree meets the message |
+| P118 | partial | some related code exists; the message is not met in full |
+| P119 | partial | some related code exists; the message is not met in full |
+| P120 | partial | some related code exists; the message is not met in full |
+| P121 | unverified | this machine cannot check that host, drive, or count |
+| P122 | unverified | this machine cannot check that host, drive, or count |
+| P123 | partial | some related code exists; the message is not met in full |
+| P124 | unmet | no measurement on this tree meets the message |
+| P125 | partial | some related code exists; the message is not met in full |
+| P126 | partial | LICENSE is PolyForm Noncommercial 1.0.0; not MIT or Apache |
+| P127 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P128 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P129 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P130 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P131 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P132 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P133 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P134 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P135 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P136 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P137 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P138 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P139 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P140 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P141 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+| P142 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
+
+Message-id counts: verified-pass 6, partial 76, unmet 56, unverified 4.

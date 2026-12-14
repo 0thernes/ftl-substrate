@@ -41,6 +41,38 @@ def load_cube():
     return out
 
 
+def f010_status(src):
+    if "privacy" in src:
+        return "unmet", "docs/HUMUNCULUS.md is still public; this batch was told not to edit it"
+    num = 0
+    for tok in src.split():
+        if tok.isdigit():
+            num = int(tok)
+    # Items with a failing or absent feature stay unmet. The 1D plant does not cover them.
+    unmet = {2, 7, 11, 12, 16, 17, 19, 23, 25, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42}
+    verified = {26}
+    if num in unmet:
+        return "unmet", "fsa_hume_selftest does not implement this item"
+    if num in verified:
+        return "verified-pass", "tests/test_all.c: language flag does not change policy_fx"
+    if num == 0:
+        return "unmet", "fsa_hume_selftest does not implement this item"
+    return "partial", "fsa_hume_selftest covers a 1D stand-in, not this item's full contract"
+
+
+def tsotchke_status(req):
+    r = req.lower()
+    if "entropy" in r or "shake" in r or "toeplitz" in r:
+        return "partial", "src/feral.c and tests/test_verbs.c; not the upstream quantum_rng tree"
+    if "factor-graph" in r or "workspace" in r or "predictive" in r or "gflownet" in r:
+        return "partial", "src/hume.c small versions; not the Eshkol modules"
+    if "z-set" in r or "ozaki" in r or "x-macro" in r or "death" in r or "cdcl" in r or "drat" in r:
+        return "partial", "src/harvest.c toys; not the upstream size"
+    if "arena" in r or "capability" in r or "checkpoint" in r or "e-graph" in r or "tensorcore" in r or "gpu" in r:
+        return "unmet", "not in this tree"
+    return "unmet", "not in this tree"
+
+
 def score(row, checks, cube):
     src = row["source"]
     m = CHECK_RE.search(src)
@@ -64,13 +96,11 @@ def score(row, checks, cube):
         tag = cube.get(m.group(1), "absent")
         return "not-run", f"docs/CUBE.md {m.group(1)} substrate tag {tag}; cell not executed"
     if src.startswith("F010"):
-        if "privacy" in src:
-            return "unmet", "docs/HUMUNCULUS.md is still in the public tree; this batch was told not to edit it"
-        return "partial", "fsa_hume_selftest covers a 1D plant; the full item is not that plant"
+        return f010_status(src)
     if src.startswith("F011"):
         return "unmet", "no source file implements this row"
     if src.startswith("TSOTCHKE"):
-        return "partial", "THIRD_PARTY.md and tests cover some reimplementations; not the upstream module"
+        return tsotchke_status(row["requirement"])
     if src.startswith("P001"):
         if "GitHub" in row["requirement"]:
             return "verified-pass", "origin/main of 0thernes/ftl-substrate"
@@ -80,6 +110,28 @@ def score(row, checks, cube):
     if "pools_11" in src or "principles_10" in src:
         return "partial", "tests/test_all.c locks the 11-pool ledger and a subset of the principles"
     return "unmet", "no command on this tree decides the row"
+
+
+def prompt_row(n):
+    """Status for message ids P001-P142. No prompt text."""
+    unmet = {
+        1, 2, 3, 4, 7, 13, 19, 30, 31, 32, 33, 34, 36, 37, 43, 44, 45, 46, 47, 48, 49,
+        61, 62, 63, 64, 65, 67, 68, 73, 75, 77, 79, 83, 84, 85, 86, 88, 90, 91, 92, 93,
+        94, 95, 97, 98, 99, 100, 101, 103, 104, 105, 107, 108, 109, 117, 124,
+    }
+    unverified = {20, 89, 121, 122}
+    verified = {10, 11, 15, 24, 52, 112}
+    if n in verified:
+        return "verified-pass", "constraint or repo fact checked; message text not copied"
+    if n == 126:
+        return "partial", "LICENSE is PolyForm Noncommercial 1.0.0; not MIT or Apache"
+    if n in unverified:
+        return "unverified", "this machine cannot check that host, drive, or count"
+    if n in unmet:
+        return "unmet", "no measurement on this tree meets the message"
+    if 127 <= n <= 142:
+        return "partial", "this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail"
+    return "partial", "some related code exists; the message is not met in full"
 
 
 def main():
@@ -124,6 +176,20 @@ def main():
     ]
     for i, st, ev in scored:
         lines.append(f"| {i} | {st} | {ev.replace('|', '/')} |")
+    lines.append("")
+    lines.append("## Message ids P001-P142")
+    lines.append("")
+    lines.append("Read from the private message log this pass (147 entries, A0001-A0147). Bodies are not copied.")
+    lines.append("")
+    lines.append("| id | status | evidence |")
+    lines.append("| --- | --- | --- |")
+    pc = Counter()
+    for n in range(1, 143):
+        st, ev = prompt_row(n)
+        pc[st] += 1
+        lines.append(f"| P{n:03d} | {st} | {ev} |")
+    lines.append("")
+    lines.append("Message-id counts: " + ", ".join(f"{k} {pc[k]}" for k in ("verified-pass", "partial", "unmet", "unverified")) + ".")
     lines.append("")
     OUT.write_text("\n".join(lines))
     print(f"wrote {OUT} rows {len(scored)}")

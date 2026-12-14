@@ -99,6 +99,8 @@ Ranked gaps that belong to this tree:
 
 Items that cannot be done from this machine: a timed run on the Core Ultra 9 275HX, a dispatch on the RTX 5070 Ti, and a WASM `memory.grow` count. HW02 stays a fail until a WASM build exists.
 
+A second pass read all 147 message entries (A0001–A0147, P001–P142). The first rescore had marked every Humunculus row partial. That was wrong. Speech, connectome, handoff, articulated body, and the learned router are unmet. The language-flag test is a pass. After that split the 3,475-row score is verified-pass 23, verified-fail 1, partial 219, unmet 2,232, not-run 1,000. Message ids alone: verified-pass 6, partial 76, unmet 56, unverified 4 (P020, P089, P121, P122). P126 is partial: the code license is PolyForm Noncommercial, not MIT or Apache. P031 stays unmet: feral draws are opt-in. P058's "all MIT" is not true of the 28 pinned repos; the harvest notes 13 MIT.
+
 
 ## What was shortened, stubbed, or faked
 
