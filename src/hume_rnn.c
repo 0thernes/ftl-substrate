@@ -129,6 +129,8 @@ static void train(double *best) {
     }
 }
 
+static void wide_train(double *best, double *cfc, double *pd, int *kept);
+
 static void fill(double *pd_tr, double *cfc_tr, double *pd_hold, double *cfc_hold, int *pd_reach,
                  int *cfc_reach, double *w) {
     double kp = 20, kd = 4;
@@ -173,7 +175,122 @@ int fsa_hume_rnn_selftest(FILE *err) {
         fprintf(err ? err : stderr, "rnn FAIL finite\n");
         fails++;
     }
+    {
+        double ww[44], hc, hp;
+        int kept = 0;
+        wide_train(ww, &hc, &hp, &kept);
+        if (!(hc > 0 && hp > 0)) {
+            fprintf(err ? err : stderr, "rnn FAIL wide finite\n");
+            fails++;
+        }
+        if (kept != (hc < hp)) {
+            fprintf(err ? err : stderr, "rnn FAIL kept flag\n");
+            fails++;
+        }
+        if (err)
+            fprintf(err, "rnn wide hold cfc %.4f pd %.4f kept %d\n", hc, hp, kept);
+    }
     return fails;
+}
+
+/* Four hidden units. Trained on the easy plant. Scored on a harder
+   held-out plant (stickier friction, faster target, longer episode).
+   Kept only when that held-out error is below the two-gain controller. */
+static double wide_err(const double *w, double x0, double phase, double fric, double omega, int steps) {
+    double h[4] = {0, 0, 0, 0};
+    double x = x0, v = 0, err = 0;
+    int t, i;
+    for (t = 0; t < steps; t++) {
+        double tx = 2.0 * sin(omega * (double)t + phase);
+        double dx = tx - x;
+        double nh[4], force = 0, vn, xn;
+        for (i = 0; i < 4; i++) {
+            double z = w[i * 6] * dx + w[i * 6 + 1] * v + w[i * 6 + 2];
+            double g = w[i * 6 + 3] * dx + w[i * 6 + 4] * h[i];
+            double f;
+            int j;
+            for (j = 0; j < 4; j++) z += w[24 + i * 4 + j] * h[j];
+            if (g > 20) g = 20;
+            if (g < -20) g = -20;
+            f = 1.0 / (1.0 + exp(-g));
+            nh[i] = h[i] + (-h[i] + tanh(z)) * f;
+            force += w[40 + i] * nh[i];
+        }
+        for (i = 0; i < 4; i++) h[i] = nh[i];
+        force = clampd(force, -4, 4);
+        vn = fric * v + force * 0.1;
+        xn = x + vn * 0.1;
+        if (xn > 5 || xn < -5) {
+            xn = xn > 0 ? 5 : -5;
+            vn *= -0.2;
+        }
+        x = xn;
+        v = vn;
+        err += fabs(tx - x);
+    }
+    return err / (double)steps;
+}
+
+static double wide_pd(double x0, double phase, double fric, double omega, int steps) {
+    double x = x0, v = 0, err = 0;
+    int t;
+    for (t = 0; t < steps; t++) {
+        double tx = 2.0 * sin(omega * (double)t + phase);
+        double dx = tx - x;
+        double force = clampd(20 * dx - 4 * v, -4, 4);
+        double vn = fric * v + force * 0.1;
+        double xn = x + vn * 0.1;
+        if (xn > 5 || xn < -5) {
+            xn = xn > 0 ? 5 : -5;
+            vn *= -0.2;
+        }
+        x = xn;
+        v = vn;
+        err += fabs(tx - x);
+    }
+    return err / (double)steps;
+}
+
+static void wide_train(double *best, double *cfc, double *pd, int *kept) {
+    double cur[44], best_e = 1e300, e;
+    int trial, k, i;
+    for (k = 0; k < 44; k++) best[k] = 0;
+    for (trial = 0; trial < 160; trial++) {
+        for (k = 0; k < 44; k++) {
+            uint32_t r = fsa_philox_u32(2, FSA_DOM_ENTITY, 4, (uint32_t)k, (uint32_t)trial, FSA_PUR_DRAW, 3);
+            cur[k] = ((double)(r % 1000) / 1000.0) * 4.0 - 2.0;
+        }
+        e = 0;
+        for (i = 0; i < 6; i++) e += wide_err(cur, (i % 5) - 2.0, i * 0.4, 0.95, 0.05, 80);
+        e /= 6.0;
+        if (e < best_e) {
+            best_e = e;
+            for (k = 0; k < 44; k++) best[k] = cur[k];
+        }
+    }
+    for (trial = 0; trial < 44; trial++) {
+        double delta = 0.2;
+        for (k = 0; k < 44; k++) cur[k] = best[k];
+        cur[trial] += delta;
+        e = 0;
+        for (i = 0; i < 6; i++) e += wide_err(cur, (i % 5) - 2.0, i * 0.4, 0.95, 0.05, 80);
+        e /= 6.0;
+        if (e < best_e) {
+            best_e = e;
+            best[trial] = cur[trial];
+        }
+    }
+    *cfc = 0;
+    *pd = 0;
+    for (i = 0; i < 16; i++) {
+        double x0 = -4.5 + (i % 4);
+        double phase = 1.7 + i * 0.15;
+        *cfc += wide_err(best, x0, phase, 0.6, 0.08, 100);
+        *pd += wide_pd(x0, phase, 0.6, 0.08, 100);
+    }
+    *cfc /= 16.0;
+    *pd /= 16.0;
+    *kept = (*cfc < *pd) ? 1 : 0;
 }
 
 void fsa_hume_rnn_line(FILE *out) {
@@ -184,4 +301,10 @@ void fsa_hume_rnn_line(FILE *out) {
     fprintf(out,
             "rnn cfc train %.4f pd train %.4f hold cfc %.4f pd %.4f reach cfc %d/100 pd %d/100\n",
             cfc_tr, pd_tr, cfc_h, pd_h, cfc_r, pd_r);
+    {
+        double ww[44], hc, hp;
+        int kept = 0;
+        wide_train(ww, &hc, &hp, &kept);
+        fprintf(out, "rnn wide hold cfc %.4f pd %.4f kept %d\n", hc, hp, kept);
+    }
 }

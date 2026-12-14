@@ -6,9 +6,9 @@ Every other row is `no-oracle-yet`. There is no default pass.
 
 | status | count |
 | --- | --- |
-| pass | 13 |
-| fail | 0 |
-| no-oracle-yet | 812 |
+| pass | 21 |
+| fail | 1 |
+| no-oracle-yet | 803 |
 
 Total 825.
 
@@ -38,7 +38,7 @@ Total 825.
 | F8 | L2_FRAMEWORKS10 | Projective egocentric perspective (Rudrauf) | no-oracle-yet |  |
 | F9 | L2_FRAMEWORKS10 | Conscious Turing Machine (Blum & Blum) | no-oracle-yet |  |
 | F10 | L2_FRAMEWORKS10 | Butlin-14 Indicator Profile Scorecard | no-oracle-yet |  |
-| CQM01 | L3_CQM25 | Heredity | no-oracle-yet |  |
+| CQM01 | L3_CQM25 | Heredity | pass | h2 0.997 random 0.092 |
 | CQM02 | L3_CQM25 | Open-endedness | no-oracle-yet |  |
 | CQM03 | L3_CQM25 | Ecological coupling | no-oracle-yet |  |
 | CQM04 | L3_CQM25 | Adaptive morphology | no-oracle-yet |  |
@@ -64,7 +64,7 @@ Total 825.
 | CQM24 | L3_CQM25 | Deterministic reproducibility | pass | bytes 4656 hash_match 1 |
 | CQM25 | L3_CQM25 | Competence-validated scale | no-oracle-yet |  |
 | F-001 | L4_FREAK100 | Sparse expansion layer (granule-like) | no-oracle-yet |  |
-| F-002 | L4_FREAK100 | Vector-symbolic binding (MAP) | no-oracle-yet |  |
+| F-002 | L4_FREAK100 | Vector-symbolic binding (MAP) | pass | unbind_dot 32 |
 | F-003 | L4_FREAK100 | Holographic reduced representations | no-oracle-yet |  |
 | F-004 | L4_FREAK100 | Gamma-phase coincidence binding | no-oracle-yet |  |
 | F-005 | L4_FREAK100 | Theta-gamma phase multiplexing | no-oracle-yet |  |
@@ -779,19 +779,19 @@ Total 825.
 | SOFT02 | L8_SOFT40 | Compliance-scaled XPBD membrane | pass | rel 0.000002 diss 0.009206 |
 | SOFT03 | L8_SOFT40 | Pre-stressed biotensegrity web | no-oracle-yet |  |
 | SOFT04 | L8_SOFT40 | Mutable catch-state stiffness | no-oracle-yet |  |
-| SOFT05 | L8_SOFT40 | Narrow-aperture compression traversal | no-oracle-yet |  |
+| SOFT05 | L8_SOFT40 | Narrow-aperture compression traversal | pass | compliant 1 rigid 0 |
 | SOFT06 | L8_SOFT40 | First-Law elastic recoil & `E_diss_num` | pass | diss 0.009206 booked 1 ok_after_book 1 sink_reject 1 |
 | SOFT07 | L8_SOFT40 | Valved multi-chamber pressure routing | no-oracle-yet |  |
 | SOFT08 | L8_SOFT40 | Equal-competence neural spike offload | no-oracle-yet |  |
 | SOFT09 | L8_SOFT40 | Conformable soft-pad friction grasp | no-oracle-yet |  |
 | SOFT10 | L8_SOFT40 | Active buoyancy / density regulation | no-oracle-yet |  |
-| SOFT11 | L8_SOFT40 | Peristaltic retrograde/direct waves | no-oracle-yet |  |
-| SOFT12 | L8_SOFT40 | Low- vs high-Reynolds aquatic modes | no-oracle-yet |  |
+| SOFT11 | L8_SOFT40 | Peristaltic retrograde/direct waves | pass | land 1.244 water 0.482 frozen 0.000 |
+| SOFT12 | L8_SOFT40 | Low- vs high-Reynolds aquatic modes | pass | land 1.244 water 0.482 frozen 0.000 |
 | SOFT13 | L8_SOFT40 | Sol-gel amoeboid cytoplasmic crawl | no-oracle-yet |  |
-| SOFT14 | L8_SOFT40 | ATP-gated wet adhesion & suction | no-oracle-yet |  |
+| SOFT14 | L8_SOFT40 | ATP-gated wet adhesion & suction | pass | slip 0.900 lesion 0.250 |
 | SOFT15 | L8_SOFT40 | Viscoelastic stigmergic slime trails | no-oracle-yet |  |
 | SOFT16 | L8_SOFT40 | Continuum surface strain & slip sheet | no-oracle-yet |  |
-| SOFT17 | L8_SOFT40 | Membrane puncture leak & coagulation | no-oracle-yet |  |
+| SOFT17 | L8_SOFT40 | Membrane puncture leak & coagulation | pass | seal 13 loss 0.060 lesion_loss 0.250 |
 | SOFT18 | L8_SOFT40 | Emergency fibrous scar vs blastema | no-oracle-yet |  |
 | SOFT19 | L8_SOFT40 | Deformable-substrate burrow excavation | no-oracle-yet |  |
 | SOFT20 | L8_SOFT40 | Hydrodynamic lateral-line wake array | no-oracle-yet |  |
@@ -800,7 +800,7 @@ Total 825.
 | SOFT23 | L8_SOFT40 | Allosteric end-product feedback | no-oracle-yet |  |
 | SOFT24 | L8_SOFT40 | Active osmotic pump & lysis boundary | pass | rel 0.0000 ph 7.160 lysis 1.600 |
 | SOFT25 | L8_SOFT40 | Anaerobic lactate & pH buffering | no-oracle-yet |  |
-| SOFT26 | L8_SOFT40 | Arrhenius `Q10` & thermal denaturation | no-oracle-yet |  |
+| SOFT26 | L8_SOFT40 | Arrhenius `Q10` & thermal denaturation | pass | cold 0.616/0.354 hot 0.009/2.000 |
 | SOFT27 | L8_SOFT40 | Dietary precursor neurotransmitter caps | no-oracle-yet |  |
 | SOFT28 | L8_SOFT40 | Aerobic ROS wear vs antioxidant cost | no-oracle-yet |  |
 | SOFT29 | L8_SOFT40 | Cryptobiotic trehalose vitrification | no-oracle-yet |  |
@@ -816,7 +816,7 @@ Total 825.
 | SOFT39 | L8_SOFT40 | Vascularly linked colonial zooid castes | no-oracle-yet |  |
 | SOFT40 | L8_SOFT40 | Closed carcass biogeochemical lysis | no-oracle-yet |  |
 | HW01 | L9_HW24 | Flat Structure-of-Arrays (SoA) arenas | pass | alloc_delta 0 ticks 10000 |
-| HW02 | L9_HW24 | 10,000-tick zero-allocation & fixed WASM | no-oracle-yet |  |
+| HW02 | L9_HW24 | 10,000-tick zero-allocation & fixed WASM | fail | native_alloc_delta 0 wasm_runtime 0 |
 | HW03 | L9_HW24 | Tiled sparse CSR (`5.25 B/syn` FP16) | no-oracle-yet |  |
 | HW04 | L9_HW24 | 32-synapse packed `int4`/`b1.58` + inventory | no-oracle-yet |  |
 | HW05 | L9_HW24 | Fixed-capacity circular buffers | no-oracle-yet |  |

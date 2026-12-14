@@ -43,4 +43,4 @@ A separate factor-graph step is the decision layer for a two-state, two-action t
 | Diagonal SSM follower, grid-fit gains | partial | `src/hume_next.c`. Mean error beats a zero policy on a 40-step ramp. Not a CfC network and not a spiking net |
 | Router weight vs fixed-schedule ablation | partial | the trained weight sends novelty 0.9 to slot 2 and the ablation stays on slot 1. One threshold, not option-critic |
 | Composed goal that reads a remembered place | partial | with the slot, error to 2.5 is under 0.5; without it the body walks toward 0 |
-| CfC trained on the same plant | measured | train error 0.2313 vs two-gain 0.2148; held-out 0.2962 vs 0.2632; reach 100/100 both. The recurrent net does not replace the two-gain actuator, because its error is higher |
+| CfC trained on the same plant | not kept | 1-state: train 0.2313 vs 0.2148, held-out 0.2962 vs 0.2632, reach 100/100 both. 4-state CfC on harder held-out terrain (friction 0.6, faster target): 1.3572 vs two-gain 0.8548. Not kept |

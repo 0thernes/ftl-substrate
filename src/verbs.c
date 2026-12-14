@@ -193,14 +193,35 @@ int fsa_catalog_load(const char *path) {
         while (*p && *p != '\n') p++;
         if (*p == '\n') p++;
         FsaCatOp *o = &cat[ncat];
-        snprintf(o->id, sizeof o->id, "%s", f[0]);
-        snprintf(o->name, sizeof o->name, "%s", f[1]);
+        {
+            /* Byte copy, not snprintf: gcc 14 -Wformat-truncation rejects
+               a 160-byte field written into id[12] / name[40]. */
+            size_t i = 0;
+            while (i + 1 < sizeof o->id && f[0][i]) {
+                o->id[i] = f[0][i];
+                i++;
+            }
+            o->id[i] = 0;
+            i = 0;
+            while (i + 1 < sizeof o->name && f[1][i]) {
+                o->name[i] = f[1][i];
+                i++;
+            }
+            o->name[i] = 0;
+        }
         if (strcmp(f[11], "visual-only") == 0) o->sim = 1;
         else if (strcmp(f[11], "state+appearance") == 0) o->sim = 2;
         else o->sim = 0;
         o->local = strcmp(f[13], "yes") == 0;
         char dec[160];
-        snprintf(dec, sizeof dec, "%s", f[12]);
+        {
+            size_t i = 0;
+            while (i + 1 < sizeof dec && f[12][i]) {
+                dec[i] = f[12][i];
+                i++;
+            }
+            dec[i] = 0;
+        }
         char *tok = dec;
         o->nverb = 0;
         while (*tok && o->nverb < 4) {

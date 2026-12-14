@@ -258,6 +258,8 @@ int main(void) {
     CHECK(fsa_atlasgap_selftest(stderr) == 0);
     CHECK(fsa_lineage_selftest(stderr) == 0);
     CHECK(fsa_climb_selftest(stderr) == 0);
+    CHECK(fsa_climb_more_selftest(stderr) == 0);
+    CHECK(fsa_oevo_selftest(stderr) == 0);
     CHECK(fsa_hume_rnn_selftest(stderr) == 0);
     {
         double div = 0;

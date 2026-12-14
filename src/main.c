@@ -46,6 +46,7 @@ int main(int argc, char **argv) {
         return 2;
     }
     if (strcmp(argv[1], "checks") == 0) return fsa_checks_run(stdout);
+    if (strcmp(argv[1], "oevo") == 0) return fsa_oevo_report(stdout);
     if (strcmp(argv[1], "serve") == 0) return fsa_serve(argc, argv);
     if (strcmp(argv[1], "bench") == 0) {
         int md = argc > 2 && strcmp(argv[2], "--md") == 0;

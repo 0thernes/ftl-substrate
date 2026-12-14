@@ -15,7 +15,7 @@ function Invoke-Native {
         "src/feral_shake.c","src/feral_extract.c","src/feral.c","src/verbs.c","src/verbs_body.c",
         "src/soup.c","src/serve.c","src/visual.c","src/styles.c",
         "src/softbody.c","src/assay.c","src/hume_next.c","src/harvest.c","src/atlas_gap.c","src/lineage.c",
-        "src/climb.c","src/hume_rnn.c","src/checks.c",
+        "src/climb.c","src/hume_rnn.c","src/checks.c","src/oevo.c",
         "src/main.c"
     )
     & gcc -std=c11 -O2 -Wall -Wextra -ffp-contract=off -Iinclude -o build/ftl.exe @srcs -lm -lws2_32 -lbcrypt

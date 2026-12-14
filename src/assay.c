@@ -23,7 +23,7 @@ static int mutants_rejected(void) {
 /* Exact Wilcoxon signed-rank, two-sided. Ties get average ranks.
    Zero differences are dropped. Rank sums are stored in half-units so
    x.5 ties stay integers. */
-static double wilcoxon_p(const double *d, int n) {
+double fsa_wilcoxon_p(const double *d, int n) {
     double mag[32];
     int sgn[32], ord[32], m = 0, i, j;
     int rk[32];
@@ -140,9 +140,9 @@ int fsa_assay_selftest(FILE *err) {
         A(score[1][s] < score[0][s]);
     }
     for (arm = 0; arm < 4; arm++) mean[arm] /= n;
-    p[0] = wilcoxon_p(diff[0], n);
-    p[1] = wilcoxon_p(diff[1], n);
-    p[2] = wilcoxon_p(diff[2], n);
+    p[0] = fsa_wilcoxon_p(diff[0], n);
+    p[1] = fsa_wilcoxon_p(diff[1], n);
+    p[2] = fsa_wilcoxon_p(diff[2], n);
     fsa_holm(p, 3, padj);
     A(mean[1] < mean[0]);
     A(mean[2] == mean[0]);

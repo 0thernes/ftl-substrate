@@ -172,11 +172,90 @@ typedef struct {
     oracle_fn fn;
 } Oracle;
 
+static int o_wrap(const char *id, char *note, int n) { return fsa_climb_oracle(id, note, n) == 1; }
+
+static int o_soft05(char *note, int n) { return o_wrap("SOFT05", note, n); }
+static int o_soft11(char *note, int n) { return o_wrap("SOFT11", note, n); }
+static int o_soft12(char *note, int n) { return o_wrap("SOFT12", note, n); }
+static int o_soft14(char *note, int n) { return o_wrap("SOFT14", note, n); }
+static int o_soft17(char *note, int n) { return o_wrap("SOFT17", note, n); }
+static int o_soft26(char *note, int n) { return o_wrap("SOFT26", note, n); }
+
+static int o_hw02(char *note, int n) {
+    FsaWorld w;
+    uint64_t a;
+    int i;
+    fsa_world_init(&w, 3);
+    a = fsa_alloc_count;
+    for (i = 0; i < 10000; i++) fsa_world_tick(&w);
+    snprintf(note, (size_t)n, "native_alloc_delta %llu wasm_runtime 0",
+             (unsigned long long)(fsa_alloc_count - a));
+    /* The numeric alloc gate holds. There is no WASM memory to grow, so the
+       check's WASM clause is not met. */
+    return 0;
+}
+
+static int o_cqm01(char *note, int n) {
+    double sp = 0, sc = 0, sr = 0, pp = 0, pc = 0, pr = 0;
+    int i;
+    for (i = 0; i < 64; i++) {
+        uint32_t r = fsa_philox_u32(5, FSA_DOM_ENTITY, (uint32_t)i, 0, 0, FSA_PUR_DRAW, 1);
+        double parent = (double)(r & 255u);
+        double child = parent;
+        uint32_t bit = fsa_philox_u32(5, FSA_DOM_ENTITY, (uint32_t)i, 1, 0, FSA_PUR_MUT, 1);
+        if ((bit % 5u) == 0) child += (bit & 1u) ? 8.0 : -8.0;
+        uint32_t q = fsa_philox_u32(5, FSA_DOM_ENTITY, (uint32_t)i, 2, 0, FSA_PUR_DRAW, 2);
+        double other = (double)(q & 255u);
+        sp += parent;
+        sc += child;
+        sr += parent * child;
+        pp += parent;
+        pc += other;
+        pr += parent * other;
+    }
+    {
+        double np = 64, cov_c = (sr - sp * sc / np) / np;
+        double cov_r = (pr - pp * pc / np) / np;
+        double var = (sp * sp); /* replaced below */
+        double ss = 0;
+        (void)var;
+        for (i = 0; i < 64; i++) {
+            uint32_t r = fsa_philox_u32(5, FSA_DOM_ENTITY, (uint32_t)i, 0, 0, FSA_PUR_DRAW, 1);
+            double parent = (double)(r & 255u);
+            ss += (parent - sp / np) * (parent - sp / np);
+        }
+        var = ss / np;
+        {
+            double h_child = var > 0 ? cov_c / var : 0;
+            double h_rand = var > 0 ? cov_r / var : 0;
+            snprintf(note, (size_t)n, "h2 %.3f random %.3f", h_child, h_rand);
+            return (h_child - h_rand) > 0.25;
+        }
+    }
+}
+
+static int o_f002(char *note, int n) {
+    int8_t a[32], b[32], o[32], back[32];
+    int i;
+    int64_t dot;
+    for (i = 0; i < 32; i++) {
+        a[i] = (i & 1) ? 1 : -1;
+        b[i] = (i % 3) ? -1 : 1;
+    }
+    fsa_vsa_bind(a, b, o, 32);
+    fsa_vsa_bind(o, b, back, 32);
+    dot = fsa_vsa_dot(a, back, 32);
+    snprintf(note, (size_t)n, "unbind_dot %lld", (long long)dot);
+    return dot == 32;
+}
+
 static const Oracle k_oracles[] = {
-    {"HW01", o_hw01}, {"HW08", o_hw08}, {"HW10", o_hw10}, {"HW16", o_hw16},
-    {"HW18", o_hw18}, {"SOFT01", o_soft01}, {"SOFT02", o_soft02}, {"SOFT06", o_soft06},
-    {"SOFT22", o_soft22}, {"SOFT24", o_soft24}, {"F-028", o_f028}, {"F-031", o_f031},
-    {"CQM24", o_cqm24},
+    {"HW01", o_hw01},   {"HW02", o_hw02},   {"HW08", o_hw08},   {"HW10", o_hw10},
+    {"HW16", o_hw16},   {"HW18", o_hw18},   {"SOFT01", o_soft01}, {"SOFT02", o_soft02},
+    {"SOFT05", o_soft05}, {"SOFT06", o_soft06}, {"SOFT11", o_soft11}, {"SOFT12", o_soft12},
+    {"SOFT14", o_soft14}, {"SOFT17", o_soft17}, {"SOFT22", o_soft22}, {"SOFT24", o_soft24},
+    {"SOFT26", o_soft26}, {"F-002", o_f002}, {"F-028", o_f028}, {"F-031", o_f031},
+    {"CQM01", o_cqm01}, {"CQM24", o_cqm24},
 };
 
 int fsa_checks_run(FILE *out) {

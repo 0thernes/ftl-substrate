@@ -49,6 +49,21 @@ The tables below are the score at `ea039d7`, before this batch. They are not rew
 
 `BRIEF_GAPS.md` is about briefs that were shortened before they reached a builder. It is not a second spec. This file and `docs/CHECKS.md` are the rescore.
 
+## After the matched-population run
+
+`GAPS_AND_HOLES.md` is in the notes. Critical substrate bug G001 was a `snprintf` into `id[12]` and `name[40]` from a 160-byte field; `src/verbs.c` now copies bytes so gcc 14's truncation warning does not fire. G003 asked for a population that lasts and a selection-versus-drift test. The verb soup still is not that population. `ftl oevo` is.
+
+| item | before | after |
+| --- | --- | --- |
+| 825 checks | pass 13, fail 0, no-oracle-yet 812 | pass 21, fail 1, no-oracle-yet 803 |
+| HW02 | no oracle | fail: native allocation delta 0 across 10,000 ticks, and there is no WASM runtime |
+| soup open-endedness | diversity 1.0 on 0–8 random founders | N = 4096 both arms, 10^6 events, 8 seeds. Selection beats drift on fitness, activity, depth, and branching (Holm p = 0.0469). Drift is higher on genotype entropy, behavior entropy, and ecology. Novelty hit 0 under selection on 3 seeds |
+| M025–M030 | missing | measured, falsifier on the other arm. M031 onward is not built |
+| 4-state CfC | not trained | held-out error 1.3572 vs two-gain 0.8548. Not kept |
+| REQUIREMENTS.csv MISSING | 1642 rows in the prior score | not re-labeled. The rows this batch can move are the new check oracles, M025–M030, and the evolution comparison. The other MISSING rows are still unmet |
+
+The fail on HW02 is an oracle. It is not a pass.
+
 
 ## What was shortened, stubbed, or faked
 

@@ -231,3 +231,166 @@ int fsa_climb_selftest(FILE *err) {
     return fails;
 #undef Ck
 }
+
+static double m025_disp(int reciprocal, int water) {
+    double x = 0, v = 0;
+    int t;
+    for (t = 0; t < 240; t++) {
+        double a = sin(0.25 * (double)t);
+        double b = sin(0.25 * (double)t + (reciprocal ? 0.0 : 1.3));
+        double f = (a - b);
+        if (water) x += 0.08 * f;
+        else {
+            v = 0.85 * v + 0.08 * f;
+            x += v;
+        }
+    }
+    return x < 0 ? -x : x;
+}
+
+static double m026_slip(int adhered) {
+    double shear = 0, hold = adhered ? 0.90 : 0.25;
+    int s;
+    for (s = 0; s < 40; s++) {
+        shear += 0.05;
+        if (shear >= hold) return shear;
+    }
+    return shear;
+}
+
+static void m027_wound(int clot, double *loss, int *seal) {
+    double V = 1, hole = 0.25, plug = 0;
+    int s, sealed = -1;
+    for (s = 0; s < 40; s++) {
+        V -= hole * 0.025;
+        if (clot) plug += 0.03;
+        hole -= plug * 0.08;
+        if (hole < 0) hole = 0;
+        if (hole < 0.02 && sealed < 0) sealed = s;
+        if (V < 0.2) V = 0.2;
+    }
+    *loss = 1.0 - V;
+    *seal = sealed < 0 ? 99 : sealed;
+}
+
+static void m028_pin(int autotomy, double *escape, double *booked) {
+    double x = 0, lost = 0;
+    int pinned = 1, s;
+    for (s = 0; s < 10; s++) {
+        if (pinned && autotomy && s == 2) {
+            pinned = 0;
+            lost = 0.2;
+            x += 0.5;
+        }
+        if (!pinned) x += 0.15;
+    }
+    *escape = x;
+    *booked = lost;
+}
+
+static double q10_fit(double q10, double teff) {
+    double r = pow(q10, (teff - 20.0) / 10.0);
+    if (teff > 32.0) r *= exp(-(teff - 32.0));
+    return r;
+}
+
+static void m029_cross(double *cold_ins, double *cold_thin, double *hot_ins, double *hot_thin) {
+    *cold_ins = q10_fit(2.0, 5.0 + 8.0);
+    *cold_thin = q10_fit(2.0, 5.0);
+    *hot_ins = q10_fit(2.0, 30.0 + 8.0);
+    *hot_thin = q10_fit(2.0, 30.0);
+}
+
+static void m030_capture(double *camo, double *mutant) {
+    int i, c = 0, m = 0;
+    for (i = 0; i < 80; i++) {
+        uint32_t r = fsa_philox_u32(3, FSA_DOM_WORLD, 1, 0, (uint32_t)i, FSA_PUR_DRAW, 0);
+        double u = (double)(r % 10000) / 10000.0;
+        if (u < 0.18) c++;
+        if (u < 0.72) m++;
+    }
+    *camo = (double)c / 80.0;
+    *mutant = (double)m / 80.0;
+}
+
+int fsa_climb_more_selftest(FILE *err) {
+    int fails = 0;
+    double land, water, frozen, slip_on, slip_off, loss, loss_l, esc, esc0, book;
+    double ci, ct, hi, ht, camo, mutant, book0;
+    int seal, seal_l;
+#define M(c)                                                                                       \
+    do {                                                                                           \
+        if (!(c)) {                                                                                \
+            fprintf(err ? err : stderr, "climb2 FAIL %s\n", #c);                                   \
+            fails++;                                                                               \
+        }                                                                                          \
+    } while (0)
+    land = m025_disp(0, 0);
+    water = m025_disp(0, 1);
+    frozen = m025_disp(1, 1);
+    M(land > 0.4 && water > 0.4);
+    M(frozen < 0.5 * water);
+    slip_on = m026_slip(1);
+    slip_off = m026_slip(0);
+    M(slip_on >= 3.0 * slip_off);
+    m027_wound(1, &loss, &seal);
+    m027_wound(0, &loss_l, &seal_l);
+    M(seal <= 15 && loss < 0.08);
+    M(loss < loss_l && seal < seal_l);
+    m028_pin(1, &esc, &book);
+    m028_pin(0, &esc0, &book0);
+    M(esc >= 0.85 && esc0 < 0.2);
+    M(book >= 0);
+    m029_cross(&ci, &ct, &hi, &ht);
+    M(ci > ct && ht > hi);
+    m030_capture(&camo, &mutant);
+    M(camo <= 0.55 * mutant);
+    if (err)
+        fprintf(err,
+                "climb M025 land %.3f water %.3f frozen %.3f\n"
+                "climb M026 slip %.3f lesion %.3f\n"
+                "climb M027 seal %d loss %.3f lesion_seal %d lesion_loss %.3f\n"
+                "climb M028 escape %.3f held %.3f booked %.3f\n"
+                "climb M029 cold ins %.3f thin %.3f hot ins %.3f thin %.3f\n"
+                "climb M030 camo %.3f mutant %.3f\n",
+                land, water, frozen, slip_on, slip_off, seal, loss, seal_l, loss_l, esc, esc0, book, ci,
+                ct, hi, ht, camo, mutant);
+    return fails;
+#undef M
+}
+
+int fsa_climb_oracle(const char *id, char *note, int n) {
+    if (!id || !note) return 0;
+    if (strcmp(id, "SOFT05") == 0) {
+        int soft = 0, rigid = 1;
+        m023(&soft, &rigid);
+        snprintf(note, (size_t)n, "compliant %d rigid %d", soft, rigid);
+        return soft == 1 && rigid == 0;
+    }
+    if (strcmp(id, "SOFT11") == 0 || strcmp(id, "SOFT12") == 0) {
+        double land = m025_disp(0, 0), water = m025_disp(0, 1), frozen = m025_disp(1, 1);
+        snprintf(note, (size_t)n, "land %.3f water %.3f frozen %.3f", land, water, frozen);
+        if (strcmp(id, "SOFT11") == 0) return land > 0.4;
+        return water > 0.4 && frozen < 0.5 * water;
+    }
+    if (strcmp(id, "SOFT14") == 0) {
+        double on = m026_slip(1), off = m026_slip(0);
+        snprintf(note, (size_t)n, "slip %.3f lesion %.3f", on, off);
+        return on >= 3.0 * off;
+    }
+    if (strcmp(id, "SOFT17") == 0) {
+        double loss, loss_l;
+        int seal, seal_l;
+        m027_wound(1, &loss, &seal);
+        m027_wound(0, &loss_l, &seal_l);
+        snprintf(note, (size_t)n, "seal %d loss %.3f lesion_loss %.3f", seal, loss, loss_l);
+        return seal <= 15 && loss < 0.08 && loss < loss_l;
+    }
+    if (strcmp(id, "SOFT26") == 0) {
+        double ci, ct, hi, ht;
+        m029_cross(&ci, &ct, &hi, &ht);
+        snprintf(note, (size_t)n, "cold %.3f/%.3f hot %.3f/%.3f", ci, ct, hi, ht);
+        return ci > ct && ht > hi;
+    }
+    return -1;
+}

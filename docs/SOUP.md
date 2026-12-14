@@ -28,6 +28,25 @@ Basal uptake is 2 quanta from the patch each tick. Verb prices cannot spend the 
 
 Diversity is mean normalized Hamming distance. Founder genomes are random words, so a living pair scores 1.0. The old demo printed 0.0000 because every creature was dead by tick 40, and the mean of an empty set is 0. Drift can still wipe a population: a starved creature opens a death slot, and drift spends that slot on a random living creature.
 
+## Matched-population comparison
+
+The verb soup cannot host thousands of individuals for a million ticks. `ftl oevo` is a separate Moran world: 4096 individuals on a 64×64 grid, 1,000,000 birth-death events, 8 paired seeds. Both arms keep N = 4096. They share mutation and the victim rule. Selection picks the parent by a fitness tournament. Drift picks the parent uniformly. A moving target gives selection something to track.
+
+Activity counts only genotypes whose frequency exceeds 0.01. Change is the mean allele shift over the last 2,000 events. Novelty is the fraction of living genotypes absent from that same window. Both can be zero. On this run selection novelty was 0 on seeds 59, 89, and 101.
+
+Wilcoxon signed-rank, Holm across six contrasts, all eight seeds the same sign, adjusted p = 0.0469:
+
+| contrast (pre-registered direction) | result |
+| --- | --- |
+| fitness, selection minus drift | selection higher on 8/8 (about 2000 vs 1520) |
+| activity, selection minus drift | selection higher (about 430 vs 1–13) |
+| genotype entropy, drift minus selection | drift higher (about 5.7 vs 1–2) |
+| behavior entropy, drift minus selection | drift higher |
+| phylogenetic depth, selection minus drift | selection deeper (about 1500–1800 vs 280–300) |
+| immediate branching, selection minus drift | selection higher (about 0.27 vs 0.20) |
+
+Selection does not win ecology or allele-complexity. Drift keeps more genotypes above 1% (ecology about 9–19 vs 5–14) and a higher per-locus entropy. That is concentration under selection, not a second copy of the old Hamming-1 result. Change over the last 2,000 events is usually smaller under selection (mean difference −0.210) except seed 127.
+
 ## Selection and drift
 
 `selection = 1` kills the creatures that met the death rule and divides the ones that met the birth rule.

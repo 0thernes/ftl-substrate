@@ -482,9 +482,14 @@ int fsa_lineage_selftest(FILE *err);
 int fsa_demo_gaps(FILE *out);
 int fsa_death_cleanup(FsaLedger *L, int *alive, int *nlocks, int quanta);
 int fsa_climb_selftest(FILE *err);
+int fsa_climb_more_selftest(FILE *err);
+int fsa_climb_oracle(const char *id, char *note, int n);
 int fsa_hume_rnn_selftest(FILE *err);
 void fsa_hume_rnn_line(FILE *out);
 int fsa_checks_run(FILE *out);
+double fsa_wilcoxon_p(const double *d, int n);
+int fsa_oevo_selftest(FILE *err);
+int fsa_oevo_report(FILE *out);
 int fsa_soup_span(uint32_t seed, int ticks, int selection, double *diversity, uint32_t *novelty,
                   int *pop, double *div_peak, int *extinct_tick);
 
