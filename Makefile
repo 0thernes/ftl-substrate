@@ -6,7 +6,9 @@ LDFLAGS ?= -lm -lpthread
 
 SRC := src/sha256.c src/philox.c src/posit16.c src/num.c src/dot.c src/dot_avx2.c \
 	src/vm.c src/asm.c src/compile.c src/geom.c src/cog.c src/hal.c src/world.c \
-	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c src/hume.c
+	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c src/hume.c \
+	src/feral_shake.c src/feral_extract.c src/feral.c src/verbs.c src/verbs_body.c \
+	src/soup.c src/serve.c src/visual.c
 OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
 
 .PHONY: all test bench hw demos cube clean
@@ -25,8 +27,12 @@ build/ftl: $(OBJ) src/main.c | build
 build/test_ftl: $(OBJ) tests/test_all.c | build
 	$(CC) $(CFLAGS) -o $@ tests/test_all.c $(OBJ) $(LDFLAGS)
 
-test: build/test_ftl build/ftl
+build/test_verbs: $(OBJ) tests/test_verbs.c | build
+	$(CC) $(CFLAGS) -o $@ tests/test_verbs.c $(OBJ) $(LDFLAGS)
+
+test: build/test_ftl build/test_verbs build/ftl
 	./build/test_ftl
+	./build/test_verbs
 	./build/ftl demo life
 	./build/ftl demo nn
 	./build/ftl demo alife
@@ -35,6 +41,7 @@ test: build/test_ftl build/ftl
 	./build/ftl demo lev examples/levenshtein.ftl0
 	./build/ftl demo atlas
 	./build/ftl demo hume
+	./build/ftl demo soup
 
 bench: build/ftl
 	./build/ftl bench

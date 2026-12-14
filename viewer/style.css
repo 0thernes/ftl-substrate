@@ -1,0 +1,6 @@
+html, body { margin: 0; background: #07060c; color: #e8e4f0; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+header { display: flex; gap: 12px; align-items: center; padding: 8px 12px; flex-wrap: wrap; }
+#hud { opacity: 0.85; }
+canvas { width: 100%; height: calc(100vh - 88px); display: block; background: #07060c; }
+#note { margin: 0 12px 8px; opacity: 0.7; font-size: 12px; }
+input[type="range"] { width: 180px; }

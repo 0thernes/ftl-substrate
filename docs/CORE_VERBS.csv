@@ -1,0 +1,49 @@
+id,verb,code6,target,local_interaction,state_effect,meaning,parameters
+C00,TRANSLATE,000000,body,no,state,Shift body or part along an axis,"dist,axis"
+C01,ROTATE,000001,body,no,state,Rotate about an axis by an angle,"angle,axis"
+C02,SCALE,000010,body,no,state,"Uniform or per-axis size change (expand, shrink, contract, lengthen)","factor,axis"
+C03,SHEAR,000011,body,no,state,Slide layers past each other (skew),"amount,axis"
+C04,REFLECT,000100,body,no,state,Mirror across a plane or flip orientation,plane
+C05,TWIST,000101,body,no,state,Rotation angle that varies along an axis,"rate,axis"
+C06,BEND,000110,body,no,state,Curvature that varies along an axis,"curvature,axis"
+C07,FOLD,000111,body,no,state,Crease and stack part of the body onto itself,"crease,angle"
+C08,INVERT,001000,body,no,state,Inversion through a sphere or turning inside out,"centre,radius"
+C09,GLUE,001001,body,no,state,"Identify two boundaries (cylinder, Möbius, torus, Klein)","pair,twist"
+C10,PROJECT4,001010,body,no,state,Rotate in a 4D plane then project to 3D (tesseract),"plane,angle"
+C11,GROW,001011,body,no,state,Add material or a segment along a direction,"length,dir"
+C12,CUT,001100,body,no,state,"Remove material, sever or sculpt away","where,size"
+C13,SPLIT,001101,body,no,state,Divide one part or creature into two,"ratio,axis"
+C14,MERGE,001110,body,no,state,Join two parts or creatures into one,"which,mode"
+C15,PHASE,001111,appearance,no,state,"Per-part solidity and opacity: dematerialise and rematerialise, ghosting through contact","level,rate"
+C16,DRIVE,010000,motion,no,state,Apply force or velocity,"force,dir"
+C17,DAMP,010001,motion,no,state,"Friction, viscosity, drag",coef
+C18,OSC,010010,time,no,state,Periodic modulation of another parameter,"period,phase,depth"
+C19,NOISE,010011,time,no,state,Seeded stochastic perturbation,"amp,colour"
+C20,DELAY,010100,time,no,state,"Time lag, memory of past state, hysteresis",lag
+C21,FEEDBACK,010101,time,no,state,Feed an output back into an input,"gain,sign"
+C22,THRESH,010110,time,no,state,"Nonlinear gate, switch or bifurcation","level,hyst"
+C23,SMOOTH,010111,time,no,state,"Diffuse, blur, low-pass",radius
+C24,SHARPEN,011000,time,no,state,"Differentiate, edge-enhance, high-pass",radius
+C25,QUANT,011001,time,no,state,Discretise to fewer levels,levels
+C26,SENSE,011010,connection,yes,state,"Read the local field, gradient or contact of neighbours","channel,range"
+C27,ATTRACT,011011,connection,yes,state,Pull toward neighbours or gradient,"strength,range"
+C28,REPEL,011100,connection,yes,state,Push away from neighbours or gradient,"strength,range"
+C29,ADHERE,011101,connection,yes,state,"Bind to contact (stick, latch, hook)","strength,release"
+C30,ENCLOSE,011110,connection,yes,state,Wrap the body around a contacted object (engulf),depth
+C31,EXCHANGE,011111,connection,yes,state,"Transfer energy, matter or signal with a contact","rate,channel"
+C32,EMIT,100000,population,yes,state,"Expel matter, signal or spores","amount,speed"
+C33,ABSORB,100001,population,yes,state,"Take in matter, energy or signal","rate,channel"
+C34,ALIGN,100010,connection,yes,state,Match heading or velocity with neighbours,"rate,range"
+C35,COUPLE,100011,connection,yes,state,Synchronise phase with neighbours,"strength,range"
+C36,COLOR,100100,appearance,no,visual-only,"Map state to hue, saturation, brightness, texture","hue,sat,val"
+C37,BLEND,100101,appearance,no,state,Interpolate between two states,alpha
+C38,COPY,100110,population,no,state,Replicate a part or whole into a new instance,"n,offset"
+C39,SELECT,100111,time,no,state,Conditional: pick a branch by state,"test,branch"
+C40,RANK,101000,population,no,state,"Order, sort or compare items","key,order"
+C41,ACCUM,101001,time,no,state,"Accumulate, integrate, count","gain,limit"
+C42,SCRAMBLE,101010,population,no,state,Permute or hash state,key
+C43,COMPRESS,101011,time,no,state,"Reduce state to a code (summarise, forget detail)",ratio
+C44,DECAY,101100,time,no,state,"Leak energy, age, entropy",rate
+C45,ADAPT,101101,time,no,state,Update a parameter from reward or error,"rate,sign"
+C46,SYMMETRIZE,101110,body,no,state,Impose a symmetry group on the body or field,"group,order"
+C47,CA,101111,connection,yes,state,Apply a local neighbourhood update rule,"rule,radius"

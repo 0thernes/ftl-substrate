@@ -6,7 +6,8 @@
 static void usage(void) {
     fprintf(stderr,
             "ftl — FTL Substrate v%s\n"
-            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume [file]\n"
+            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume|soup [--feral]\n"
+            "  ftl serve [--port N] [--live] [--seed N] [--replay file.ndjson]\n"
             "  ftl bench [--md]\n"
             "  ftl asm <file.fsa>\n"
             "  ftl run <file.fsa>\n"
@@ -30,9 +31,19 @@ int main(int argc, char **argv) {
         if (strcmp(argv[2], "lev") == 0) return fsa_demo_lev(stdout, argc > 3 ? argv[3] : 0);
         if (strcmp(argv[2], "atlas") == 0) return fsa_demo_atlas(stdout);
         if (strcmp(argv[2], "hume") == 0) return fsa_demo_hume(stdout);
+        if (strcmp(argv[2], "soup") == 0) {
+            int feral = 0;
+            const char *dump = 0;
+            for (int i = 3; i < argc; i++) {
+                if (strcmp(argv[i], "--feral") == 0) feral = 1;
+                else if (strcmp(argv[i], "--dump") == 0 && i + 1 < argc) dump = argv[++i];
+            }
+            return fsa_demo_soup(stdout, feral, dump);
+        }
         usage();
         return 2;
     }
+    if (strcmp(argv[1], "serve") == 0) return fsa_serve(argc, argv);
     if (strcmp(argv[1], "bench") == 0) {
         int md = argc > 2 && strcmp(argv[2], "--md") == 0;
         return fsa_bench(stdout, md);

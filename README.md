@@ -45,6 +45,9 @@ docker run --rm ftl-substrate
 | `ftl run examples/count.fsa` | r7 = 10 |
 | `ftl schema` | JSON description of the machine |
 | `ftl bench` | the table below, on your CPU |
+| `ftl demo soup` | lab soup, ledger, decode score |
+| `ftl demo soup --feral` | the same with the hardware entropy journal |
+| `ftl serve --replay file` | read-only viewer at http://127.0.0.1:8765 |
 
 ## Results
 

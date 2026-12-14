@@ -104,6 +104,10 @@ Draw index increments per domain on the VM. The pure function `fsa_philox_draw` 
 
 Each opcode adds `fsa_op_cost(op)` to the VM energy counter. TDOT also adds `n`. Costs are small integers (ALU 1, multiply 3, divide 8, posit add 6, Philox 8). They are a metering table, not joules. The world converts activity into ATP quanta on its own clock.
 
+## Verb words are not these opcodes
+
+A creature genome is a second 16-bit language, documented in `docs/VERBS.md`. The field split is verb(6), signed amount(4), axis(3), rate(3). It is executed by the body interpreter, not by `fsa_vm_run`. FSA-1 keeps the 64 opcodes in the table above. A genome word is not an FSA-1 instruction unless something loads those bytes into the VM.
+
 ## Calling the machine
 
 ```

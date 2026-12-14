@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>FTL soup viewer</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <strong>FTL soup</strong>
+  <span id="hud">loading</span>
+  <label><input type="checkbox" id="layer-eco" checked/> ecology</label>
+  <label><input type="checkbox" id="layer-bits"/> words</label>
+  <label><input type="checkbox" id="layer-trits"/> trits</label>
+  <label><input type="checkbox" id="layer-heat"/> pools</label>
+  <label><input type="checkbox" id="layer-time"/> lineage</label>
+  <input type="range" id="scrub" min="0" max="0" value="0"/>
+  <button id="live" type="button">live</button>
+</header>
+<canvas id="view" width="960" height="600"></canvas>
+<p id="note"></p>
+<script src="viewer.js"></script>
+</body>
+</html>

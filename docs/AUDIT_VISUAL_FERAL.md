@@ -1,0 +1,190 @@
+# Audit: verbs, soup, feral, viewer
+
+Date: 2026-12-14. This file scores the code on `main` in this repository against the owner's notes. It does not copy private source documents. Prompt numbers are identifiers only. `FTL_MASTER_PACKAGE` (the note that would add `REQUIREMENTS.csv`, `BRIEF_GAPS.md`, and `STYLES`) was not in the notes folder when this audit was written.
+
+Status words:
+
+| word | meaning |
+| --- | --- |
+| done-verified | the behavior runs and a test in `tests/test_verbs.c` or `tests/test_all.c` fails if it breaks |
+| partial | some of the behavior exists, or it exists without the measurement the requirement asks for |
+| missing | not in this tree |
+
+## What was read
+
+| source | size read |
+| --- | --- |
+| prompt log | 126 prompts, P001–P126 |
+| operator catalog | 929 data rows plus the companion write-up and `CORE_VERBS.csv` (48 rows) |
+| harvest note and the 28-repo inventory | full |
+| clean-slate framework markdown | headings through §11 |
+| creature checklist markdown | headings through Part 6 |
+| framework JSON | 25 top-level keys, including 825 checks, 100 milestones, 10 principles |
+| hybrid cube CSV | 1000 cells |
+| errata CSV | 160 rows |
+| workbook | 18 sheet names |
+| framework XML | present; same package as the JSON |
+| Atlas PDF | present; mapped only by the section list already used in `docs/ATLAS.md` |
+| Humunculus PDF | present; not quoted |
+| Fraser Price report | present; not quoted |
+| Levenshtein chart image | present |
+
+Counts from those files: 126 prompts, 48 core verbs, 929 derived operators, 10 principles, 825 checks (500+100+100+40+25+24+14+12+10), 100 milestones, 1000 cube cells, 160 errata rows, 18 workbook sheets, 13 of 28 harvested repos marked MIT in the inventory.
+
+## One measured run (lab, seed 11, 10 creatures, 40 ticks)
+
+Printed by `ftl demo soup` on this VM. Not a 5070 Ti number.
+
+| measurement | value |
+| --- | --- |
+| catalog rows loaded | 929 |
+| population at tick 10 | 18 |
+| population at tick 40, selection and drift | 0 and 0 |
+| births / deaths, both arms | 8 / 18 |
+| diversity at the end | 0 (nobody left) |
+| verbs fired / local no-ops / unpaid | 152 / 200 / 2352 |
+| verb bench | 3.67×10^7 verbs/s |
+| ledger residual | 0 |
+| hash with a JSON dump and `ui_open` set | unchanged |
+| decode on the 10 founders before the run | energy 1.000, lineage 1.000, age 1.000, verb bits 1.000 |
+| CPU grid, 64 cells, 30 frames | about 9.4×10^4 frames/s |
+
+A separate controlled set of 16 creatures in `tests/test_verbs.c` scored the same 1.000 on those four channels. Feral on this machine used RDSEED, 125 draws, chain check passed, replay hash matched.
+
+Bonds in that demo: 3. That is not engulfing, budding as a stable behavior, or a personality difference. The probe counters were 0 because the population was already dead.
+
+## Prompt requirements that this tree was supposed to carry
+
+| id | requirement, paraphrased | status | evidence |
+| --- | --- | --- | --- |
+| P001–P008, P050, P053, P071–P079 | a new stack under ordinary languages, with measured speed, not a claim of picoseconds | partial | FSA-1 and the existing bench stay in `docs/ISA.md` and `README.md`. This change does not add a picosecond path. |
+| P009–P014, P017, P111, P116 | the user is A-Life, not a chat model | partial | the soup has no fitness function. It is still a small particle loop. |
+| P018, P019, P080, P081, P119 | the Atlas math PDF is in the stack | partial | `docs/ATLAS.md` and `src/atlas.c` predate this change. This audit did not re-score every Atlas row. |
+| P024–P027 | push to `main`, no pull requests | done-verified | this commit is on `main`. |
+| P030–P032, P045, P061, P062, P103, P104 | open-ended, no fixed cap, feral, it keeps going | partial | genomes and the verb table grow until `malloc` fails. Host fuel, call depth, and several lists below still cap behavior. The 40-tick demo died out. |
+| P036–P038, P042, P064, P068 | movement and behavior beyond a gradient: phase, melt, engulf, and the rest | partial | the 48 verbs and 929 catalog macros exist. Local verbs no-op with nothing in range (`tests/test_verbs.c`). Engulf as SENSE+ENCLOSE+ABSORB is the catalog row, executed only if a genome calls it. The demo did not show engulfing. |
+| P038, P064 | continuous angles, not 8 directions only | partial | compact `b` is still 8 directions. A PARAM word carries Q16.16 or posit16 and 2–4 axis components. Test: a 1.5 Q16.16 translate. |
+| P046–P049, P065, P117 | One Lab-scale stacked effects, about 100× a typical A-Life picture | missing | seed effect kinds are 14 integers. The page does not stack a deep effect tree on the GPU. |
+| P060 | 48 is not a cap | partial | 48 atoms plus inverses, plus 929 macros, plus creature DEF. Call depth stops at 32. Per-tick fuel is `4 * words + 64`. |
+| P063, P067, P090 | millions or billions of colors | partial | OKLCH is three Q16.16 fields, not a palette index, and the state is not clamped to sRGB. The provenance grid then paints one of 12 sRGB colors. |
+| P066, P086, P088, P089, P099 | on the order of 10^5 Unicode glyphs, mixable | partial | any `uint32` is stored. Tests use U+1F600, U+10FFFF, and 0x00FFFFFF. Outlines ship for Noto Sans (about 2,840 cmap entries) and Noto Sans Symbols 2. No SDF atlas of the whole set. |
+| P091, P092, P101 | shimmer, sparkle, glow, translucency, and the rest of light, unlimited | partial | seed material channels exist and a macro id can name a new one. Evaluation of an unknown channel only nudges hue. Sparkle is one pixel from velocity. |
+| P094–P102, P096, P097 | styles, any mix, including any three | partial | 18 seed styles. A style macro can be defined (`tests/test_verbs.c`). The viewer does not blend three styles. |
+| P105–P109 | evolution, devolution, emergence, pruning, death, adoption, hybrids, morphs, reactive behavior | partial | bit flip, insert, delete, a material tweak, and macro-izing run at birth. Death moves wallets to detritus. Pruning is the CUT verb, not a measured loss of unused verbs. No adoption protocol beyond EXCHANGE copying one DEF. |
+| P118 | visuals must be falsifiable, not cosmetic | partial | `docs/VISUAL_PROVENANCE.md`. Grid decode is 1.000 on the test set. The ecology view's radial gradient is not decoded. |
+| P121, P122 | Core Ultra 9 275HX and RTX 5070 Ti 12 GB | missing | this VM has no NVIDIA device. FPS and VRAM on that GPU were not measured. |
+| P126 | MIT / Apache / CC, non-commercial | partial | A prior commit on `main` licenses the code as PolyForm Noncommercial 1.0.0 and the docs as CC BY-NC. This change did not pick that. MIT notices for the harvested entropy files are in `docs/THIRD_PARTY.md`. |
+
+## Clean-slate principles
+
+| id | status | evidence |
+| --- | --- | --- |
+| P1 clean-room | partial | verb and soup code in this change is written here. MIT entropy code is copied with notices. |
+| P2 11-pool ledger | done-verified | `fsa_ledger_ok` after soup ticks; demo residual 0. Kinetic and elastic pools are not booked from the springs. |
+| P3 no cosmetic parts | partial | the grid channels are functions of state. The ecology glow is a radial gradient. See the cosmetic list. |
+| P4 Philox and seed classes | done-verified | lab soup uses Philox. The older seed-class tests still live in `tests/test_all.c`. |
+| P5 soft body, chemoton, death | partial | springs and a glue spring. Not XPBD. Death is real. The ring world's chemoton is unchanged and was not re-proved here. |
+| P6 multi-arm statistics | missing | one selection arm and one drift arm, one seed. No Holm correction. |
+| P7 anti-LARP mutants | partial | older fixtures in `tests/test_all.c`. The soup does not run those five mutants. |
+| P8 open-ended ontogeny | partial | variable genomes and births. The measured run died. No metamorphosis sequence. |
+| P9 observer does not change the hash | done-verified | `ui_open`, a JSON write, and `fsa_render_grid` leave the hash unchanged. |
+| P10 arenas and multirate | partial | the ring world still has the 5-gear clock. The soup reallocates. |
+
+The 825 checks, the 100-milestone DAG past the older M001–M015 claim, the 10 weight-space operators, the 748-run Omega sweep, and the 13 release gates are missing as executed work. `docs/WORLD.md` still describes M001–M015 for the ring forager. `make` built `tests/test_all.c` and it reported 0 failures after this change. That is not a re-count of 825 checks.
+
+Cube: `spec/alife_cube_v3.csv` is the 1000-cell table already in the tree. This change does not move the native/adapter/roadmap counts.
+
+Errata: 160 rows in the register. This change does not close a new errata id.
+
+Workbook sheets present, not executed: Overview_Thermo, Checklists_825, Milestones_100, Substrates_75_WSE, HybridCube_1000, Forensic_36_Gates_13, Errata_Closure_160, Omega_Traceability_48, OVBS52_Benchmarks_52, Castration_13_WSE_Map, Empirical_Sim_8_FWER, Gradients_Margins_24, Comparative_Contrast_36, Adjacent_Possible_30, Layer_Coupling_11x11, Substrate_Spectrum_15, Pareto_Dilemmas_20, MegaAtlas_Crosswalk_25.
+
+## Operators
+
+| item | status | evidence |
+| --- | --- | --- |
+| 48 core verbs as functions | partial | `fsa_apply_op` has a case for each. Several cases are thin: SELECT only skips, SPLIT calls divide, MERGE zeroes the neighbour, DECAY is only the ATP charge. |
+| codes 48–63 negate the body verbs | done-verified | decode test |
+| a=0 identity, word 0 is a no-op | done-verified | all 65536 words with a nibble of 0 decode as identity; word 0 does not move or charge |
+| 929 catalog macros | done-verified | `fsa_catalog_load` returns 929. Engulf Wrap is SENSE, ENCLOSE, ABSORB. Mean Reversion is FEEDBACK, DAMP. |
+| visual-only catalog rows do not move bodies | done-verified | a call of the first visual-only row leaves position and ATP |
+| local verbs no-op when isolated | done-verified | ATTRACT with an empty field |
+| creature-defined macros, inherited by copy, copied by EXCHANGE | done-verified | DEF then CALL moves; EXCHANGE lengthens the neighbour genome |
+| unbounded call index | partial | the old 8-word reject is gone. An index still folds into a `uint64` for the first four words. Longer keys are stored and compared. A call deeper than 32 returns. |
+
+## Feral entropy
+
+| item | status | evidence |
+| --- | --- | --- |
+| RDSEED, RDRAND, getrandom, `/dev/random`, `/dev/urandom`, jitter | partial | the chain is in `src/feral.c`. This host's demo used RDSEED. The others were not the one that served the draws. |
+| Windows `BCryptGenRandom` | partial | compiled only under `_WIN32`. Not run here. |
+| fail closed | done-verified | a mask of zero halts. A health feed of identical bytes fails the repetition test. |
+| RCT and APT | partial | formulas match the harvested cutoff. APT window is fixed at 512. Not a certified SP 800-90B run. |
+| most-common-value estimate | done-verified | constant bytes score under 0.1 bit; 0..255 scores over 4 |
+| SHAKE256 | done-verified | empty-message digest matches the known 32 bytes |
+| Toeplitz | partial | deterministic on a fixed input. Not compared to a second implementation's published vector. |
+| hash-chained journal and replay | done-verified | chain check, flipped byte fails, feral replay hash matched on the demo |
+| state-vector RNG not used as entropy | done-verified | that simulator is not in the build |
+
+## Viewer and GPU
+
+| item | status | evidence |
+| --- | --- | --- |
+| read-only viewer | done-verified | hash test |
+| `ftl serve` and replay scrub | partial | HTTP 200 on `/` and `/api/replay` from this VM. A headless Chrome shot was started and not confirmed in this audit. |
+| provenance grid | done-verified | `docs/img/provenance.png` and the decode test |
+| WebGPU compute (cell step, reaction-diffusion, shade) | partial | `viewer/cell_update.wgsl`, `viewer/rd.wgsl`, `viewer/shade.wgsl`. The page compiles them if an adapter exists. This VM had no Vulkan device, so they were not dispatched here. |
+| RTX 5070 Ti FPS and VRAM | missing | no such GPU. The page estimates a buffer budget (4096 cells × 16 bytes, two 512² float textures, four 1080p targets), on the order of 50 MB, which is under 12 GB as arithmetic. That is not a driver report. |
+| bit-exact lab parity of the cell step | partial | `fsa_cell_cpu` and `fsa_cell_shader` match for 128 cells × 20 steps. That is two CPU spellings of the integer shader. A GPU did not run it. |
+
+## Humunculus, Atlas, Fraser Price
+
+Humunculus is a separate embodied-agent track. This soup does not implement speech, peers, or a learned policy. Those stay out of this file's quotations on purpose.
+
+Atlas rows already claimed in `docs/ATLAS.md` were not re-litigated. This change does not add the missing topology and exotic-physics rows.
+
+The Fraser Price report sets a bar this soup does not clear: behavior that starts without a script, in a picture that is not a diagram. Three adhesion bonds and a dead population are not that bar. The report itself is not copied here.
+
+## Hard limits that contradict "no cap"
+
+These are in the code. Memory growth is not one of them. A starting vocabulary is listed only where a later path cannot name past it.
+
+| location | limit | why it contradicts |
+| --- | --- | --- |
+| `src/verbs.c` call depth | 32 | a macro chain longer than that returns |
+| `src/verbs.c` fuel | `4 * genome_words + 64` instructions per creature per tick | a long body does not finish |
+| `src/verbs_body.c` material fold | depth 64 | a deeper material tree is cut |
+| `src/verbs_body.c` | unknown material kind only adds into hue | a new channel does not get its own accumulator |
+| `src/visual.c` | lineage is 12 colors | the grid cannot show a million hues; OKLCH is elsewhere |
+| `src/visual.c` | age bar stops at 28 | older age looks the same |
+| `src/visual.c` | verb marks are 8 bits | the other verbs are invisible there |
+| `src/feral.c` | APT window 512 | not grown |
+| `src/feral.c` | one draw at most 256 bytes | callers must loop |
+| `src/soup.c` | death if starved > 12; birth if atp ≥ 28, tissue ≥ 2, age ≥ 8 | fixed life-history constants |
+| `src/soup.c` JSON | at most 4096 usage pairs | the wire format drops the rest |
+| `src/soup.c` | new creatures start on 18 styles and 14 effect kinds via modulo | the seed set is a menu until a macro replaces it |
+| `viewer/viewer.js` | WebGPU cell buffer sized at 4096 | a larger dispatch is not written |
+| Noto Sans Regular | about 2,840 outlined codepoints | not 10^5 glyphs |
+| demo thresholds | the run went extinct | "it goes and goes" was not what seed 11 did |
+
+Removed in this pass: a call index longer than 8 words used to be ignored, and a node with more than 64 parameters was ignored. Both now follow the genome until it runs out of words.
+
+## Visuals that are not functions of state
+
+| visual | problem |
+| --- | --- |
+| ecology radial gradient in `viewer/viewer.js` | mixes a palette with OKLCH and a blur. Nothing reads it back. Not the provenance grid. |
+| WebGPU shade shader | same idea, and it was not run here |
+| reaction-diffusion shader | feed and kill are literals `0.037` and `0.06`, not creature fields |
+| screen-space bloom described in `docs/VISUAL_PROVENANCE.md` | not implemented as a pass that reads `emit` on this VM |
+| `cpu_grid_fps` near 10^5 | a 256×256 CPU fill. Not a GPU frame time. |
+
+The provenance grid itself is a function of `atp`, lineage id, `age`, `last_verbs`, `tick`, `osc`, `emit`, glyph bits, style kind, and velocity. The decode test is the check.
+
+## Biggest gaps
+
+1. The picture is not the open-ended visual system the prompts describe. Seed lists, a 12-color grid, and a canvas of circles are what run.
+2. The 40-tick soup died. Selection and drift were not separable on diversity because both ended empty.
+3. No measurement on the RTX 5070 Ti. No GPU dispatch in this audit.
+4. Unicode outlines cover a few thousand characters, not the whole set, and there is no SDF.
+5. The 825 checks, weight-space algebra, XPBD, and the rest of the clean-slate ladder are not this change.
+6. `FTL_MASTER_PACKAGE` was absent, so `REQUIREMENTS.csv`, `BRIEF_GAPS.md`, and `STYLES` were not scored.
