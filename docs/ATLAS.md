@@ -14,11 +14,13 @@ Every row is one of five statuses:
 
 Nothing here is a 65th opcode. Integer DIV by zero still writes 0. `arith_mode = 1` is the opt-in transreal tag. Quantum rows are state vectors or braid words on this CPU. Speculative rows are optional experiments a host may call. They are not physics, and the world tick does not call them.
 
-Coverage: native 35, simulated 14, analogue 9, art 4, not computable 6. Total 68.
+Coverage: native 39, simulated 15, analogue 12, art 4, not computable 6. Total 76.
 
-Tiers: T1 23, T2 21, T3 4, T4 17, T5 3.
+Tiers: T1 23, T2 29, T3 4, T4 17, T5 3.
 
-Domains: D1 16, D2 6, D3 5, D4 8, D5 3, D6 4, D7 4, D8 13, D9 6, D10 3.
+Domains: D1 16, D2 14, D3 5, D4 8, D5 3, D6 4, D7 4, D8 13, D9 6, D10 3.
+
+The PDF is now the source for domain names. Its D7 is computation, weird machines, and hardware. The numeric domain column in the catalog was assigned before that PDF was in the tree, so those integers are the coverage groups from that pass. The eight `d7-` rows below are the PDF's D7, filed in coverage group 2 with the other machines. Ring 0, a real Rowhammer, and a forkbomb of the host are not in this tree.
 
 ## D1 Exotic arithmetic (T1)
 
@@ -145,6 +147,21 @@ Optional host calls. Deterministic. Not registered as world laws. Each one retur
 | zalgo | art | ASCII plus UTF-8 combining marks `U+0300` and neighbors. The buffer grows. The process does not. |
 | demiurge-segfault | art | Writes `demiurge segfault (art; the process is still running)` and returns 0. |
 | single-dot | art | Writes `.` |
+
+## PDF D7, the execution bottom
+
+A host JIT emits machine code. Silicon microcode is a ROM under an opcode. Neither is what runs here. The closed 16-bit word expands to a μop row (`d7-microcode`). A trace of those μops is built ahead of a run (`d7-aot-trace`) or after a PC is hit three times (`d7-jit-trace`). The trace stores the bytes it was built from and refuses to run if they changed, which is the sandbox the v3 spec asks for when a lineage rewrites its own interpreter. The switch loop in `src/vm.c` is still the semantics. `examples/count.fsa` ends at r7 = 10 on the interpreter, the ahead-of-time trace, and the hot trace.
+
+| id | status | what the code does |
+| --- | --- | --- |
+| d7-microcode | native | Every opcode has a non-empty μop row. ADD is read, add, write. Opcodes past MOD are one reference μop. |
+| d7-aot-trace | native | The count program lowered to μops before it runs. Same r7 as the interpreter. |
+| d7-jit-trace | native | The loop PC goes hot, the trace finishes the count. A flipped instruction byte misses. |
+| d7-quake-invsqrt | native | `0x5F3759DF` and one Newton step. On 4.0 the result is within 2% of 1/2. Negative input returns 0. |
+| d7-gadget-sled | analogue | Four NOP words fall into `ADD; HALT`. Entering at the ADD does the same add. No ring 0, no host syscall. The PDF's escalation stage is not this. |
+| d7-fork-budget | analogue | A doubling counter that stops at a budget. It does not call `fork`. |
+| d7-rowhammer-model | simulated | A caller-supplied byte flips when a hit count reaches a threshold. It does not touch DRAM. |
+| d7-dopant-stuck | analogue | A stuck-at bit on a result word. A model of a transistor fault, not a foundry change. |
 
 ## What is still the old contract
 

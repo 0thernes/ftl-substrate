@@ -438,4 +438,18 @@ double fsa_landauer_report(const FsaLedger *L, double bits, double temp_k);
 uint64_t fsa_secded_encode(uint32_t data);
 int fsa_secded_decode(uint64_t code, uint32_t *data);
 
+/* Execution under the ISA word. Not host machine code, not silicon microcode.
+   The reference interpreter remains the semantics. A trace runs only while the
+   bytes it was built from are unchanged. */
+int fsa_ucode_len(int op);
+int fsa_exec_aot(FsaVM *vm, uint32_t pc, uint64_t budget);
+int fsa_exec_jit(FsaVM *vm, uint64_t budget, int hot, int *used_trace);
+float fsa_invsqrt_quake(float x);
+int fsa_quine_ok(void);
+int fsa_sled_gadget_ok(void);
+int fsa_fork_budget(int budget);
+int fsa_rowhammer_model(int hits, int thresh, uint8_t *victim);
+uint32_t fsa_dopant_stuck(uint32_t y, int stuck);
+int fsa_exec_selftest(FILE *err);
+
 #endif

@@ -94,6 +94,12 @@ ctr  = (entity, organ, tick, draw_index)
 
 Draw index increments per domain on the VM. The pure function `fsa_philox_draw` takes the index as an argument, so inserting an entity draw cannot change a world draw that uses its own index. That is the WORLD_EXOG / ENTITY_INT split, in the packing version 1.
 
+## Microcode trace
+
+`src/exec.c` is the layer under a host JIT. It is not an x86 code generator and it is not a silicon microcode ROM. Each of the 64 opcodes has a μop row. The integer and branch rows expand to read, operate, write, and branch. Everything past `MOD` is one reference μop, executed by the switch interpreter.
+
+`fsa_exec_aot` lowers a closed control-flow region to that row and runs it. `fsa_exec_jit` does the same after a program counter has been fetched `hot` times. The trace keeps the bytes it decoded. If those bytes change, the trace returns an error instead of running stale μops. `examples/count.fsa` yields r7 = 10 on the interpreter and on both traces.
+
 ## Energy
 
 Each opcode adds `fsa_op_cost(op)` to the VM energy counter. TDOT also adds `n`. Costs are small integers (ALU 1, multiply 3, divide 8, posit add 6, Philox 8). They are a metering table, not joules. The world converts activity into ATP quanta on its own clock.
