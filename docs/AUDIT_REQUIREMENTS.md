@@ -1,6 +1,8 @@
 # Requirement rescore
 
 Fresh status for every row in the private requirements table. The status column in that table was not copied.
+
+Later pass, same 3475 rows. The per-row table below was not rewritten. What changed in code since that table: style genes are scored as own 858, family-shared 20760, parameterized 7363, name-only 0 (`tests/test_verbs.c`). `ftl soup-scale 1024 200` keeps 1024 verb-soup individuals with 6400 births and 6400 deaths on seeds 11 and 22. HW02 is still a verified fail (no WASM). G001's `snprintf` into a short catalog field is gone; gcc 14.2 was not re-run on this machine.
 Evidence is a command, a file, or a test in this repository. Prompt text is not copied.
 
 Rows: 3475.

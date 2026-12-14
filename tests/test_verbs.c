@@ -475,11 +475,14 @@ int main(void) {
     fsa_soup_free(&b);
     CHECK(fsa_style_load(0) == 28981);
     {
-        int impl = 0, param = 0, name_only = 0;
-        fsa_style_status_counts(&impl, &param, &name_only);
-        fprintf(stdout, "styles impl %d param %d name %d\n", impl, param, name_only);
-        CHECK(impl + param + name_only == 28981);
-        CHECK(impl > 20000 && param > 7000);
+        int param = 0, name_only = 0;
+        int own = 0, family = 0;
+        fsa_style_tier_counts(&own, &family, &param, &name_only);
+        fprintf(stdout, "styles own %d family %d param %d name %d\n", own, family, param, name_only);
+        CHECK(own + family + param + name_only == 28981);
+        CHECK(own > 0 && own < 5000);
+        CHECK(family > 15000);
+        CHECK(param > 7000);
         CHECK(fsa_style_status(fsa_style_find_id("CL0027")) == FSA_GENE_IMPL);
         int32_t vals[5] = {0, 10, 20, 30, 40};
         int32_t wts[5] = {1, 1, 1, 1, 1};
@@ -520,7 +523,7 @@ int main(void) {
             for (uint32_t i = 0; i < ps.c[0].nnode; i++)
                 if (ps.c[0].node[i].param) ps.c[0].node[i].param[0] = 0;
             int pix = fsa_style_find_id("CP8016");
-            CHECK(pix >= 0 && fsa_style_status(pix) == FSA_GENE_IMPL);
+            CHECK(pix >= 0 && fsa_style_status(pix) == FSA_GENE_FAMILY);
             int32_t rate = 65535;
             int nn = fsa_node_add(&ps.c[0], FSA_NODE_STYLE, 0, 0xffffffffu, 0, 0, 0, 0, &rate, 1);
             CHECK(nn >= 0);
@@ -572,6 +575,19 @@ int main(void) {
         uint64_t mid = fsa_node_macro(&sg, &sg.c[0], FSA_NODE_MIX, "hybrid", (uint32_t)mix, 1);
         CHECK(mid >= FSA_MACRO_BASE && sg.nv == before + 1);
         fsa_soup_free(&sg);
+    }
+    {
+        FsaSoupSample ms, md;
+        CHECK(fsa_soup_moran(11, 48, 20, 1, &ms) == 0);
+        CHECK(fsa_soup_moran(11, 48, 20, 0, &md) == 0);
+        fprintf(stdout, "moran sel pop %d births %d deaths %d novel %d div %.4f\n",
+                ms.pop, ms.births, ms.deaths, ms.novel, ms.diversity);
+        fprintf(stdout, "moran drift pop %d births %d deaths %d novel %d div %.4f\n",
+                md.pop, md.births, md.deaths, md.novel, md.diversity);
+        CHECK(ms.pop == 48 && md.pop == 48);
+        CHECK(ms.births > 0 && ms.deaths == ms.births);
+        CHECK(md.births > 0 && md.deaths == md.births);
+        CHECK(ms.novel > 48 && md.novel > 48);
     }
     if (fails) fprintf(stderr, "%d verb/soup checks failed\n", fails);
     else fprintf(stdout, "verb/soup checks passed\n");

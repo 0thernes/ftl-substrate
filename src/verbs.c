@@ -331,7 +331,14 @@ uint64_t fsa_node_macro(FsaSoup *s, FsaSoupCreature *c, uint32_t cls, const char
     v->creator = c ? c->id : 0;
     v->birth_tick = s->tick;
     v->cls = (int)cls + 1;
-    if (name) snprintf(v->name, sizeof v->name, "%s", name);
+    if (name) {
+        size_t i = 0;
+        while (i + 1 < sizeof v->name && name[i]) {
+            v->name[i] = name[i];
+            i++;
+        }
+        v->name[i] = 0;
+    }
     if (clone_nodes(c->node + first, count, &v->nodes)) return 0;
     v->nnodes = count;
     uint8_t dig[32];
@@ -458,7 +465,27 @@ static int register_def(FsaSoup *s, FsaSoupCreature *c, uint64_t id, uint64_t pa
     uint8_t dig[32];
     fsa_sha256(body, blen * sizeof(uint16_t), dig);
     memcpy(&v->body_hash, dig, 8);
-    snprintf(v->name, sizeof v->name, "m%llu", (unsigned long long)v->id);
+    {
+        char tmp[32];
+        unsigned long long idv = (unsigned long long)v->id;
+        int n = 0;
+        tmp[n++] = 'm';
+        char digs[24];
+        int nd = 0;
+        if (idv == 0) digs[nd++] = '0';
+        while (idv && nd < 24) {
+            digs[nd++] = (char)('0' + (idv % 10ull));
+            idv /= 10ull;
+        }
+        while (nd > 0 && n < 31) tmp[n++] = digs[--nd];
+        tmp[n] = 0;
+        size_t i = 0;
+        while (i + 1 < sizeof v->name && tmp[i]) {
+            v->name[i] = tmp[i];
+            i++;
+        }
+        v->name[i] = 0;
+    }
     return (int)v->id;
 }
 

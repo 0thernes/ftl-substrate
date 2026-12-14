@@ -265,8 +265,8 @@ int fsa_style_load(const char *path) {
                     base[bn] = 0;
                     if (bn) g->base_off = intern(base);
                 }
-            } else if (g->status == FSA_GENE_NAME) {
-                g->status = FSA_GENE_IMPL;
+            } else if (!(g->status == FSA_GENE_IMPL && (g->cp0 || g->op_row != 0xFFFFu))) {
+                g->status = FSA_GENE_FAMILY;
             }
         }
         ngenes++;
@@ -294,7 +294,7 @@ int fsa_style_load(const char *path) {
                     if (tab[j] < 0) break;
                     if (strcmp(names + genes[tab[j]].name_off, nm) == 0) {
                         genes[i].action = genes[tab[j]].action;
-                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_IMPL;
+                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_FAMILY;
                         break;
                     }
                 }
@@ -302,7 +302,7 @@ int fsa_style_load(const char *path) {
                     int act = action_from_base(nm);
                     if (act) {
                         genes[i].action = (uint8_t)act;
-                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_IMPL;
+                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_FAMILY;
                     }
                 }
             }
@@ -325,16 +325,27 @@ int fsa_style_find_id(const char *id) {
     for (int i = 0; i < ngenes; i++) if (strcmp(genes[i].id, id) == 0) return i;
     return -1;
 }
-void fsa_style_status_counts(int *impl, int *param, int *name_only) {
-    int a = 0, b = 0, c = 0;
+void fsa_style_tier_counts(int *own, int *family, int *param, int *name_only) {
+    int a = 0, f = 0, b = 0, c = 0;
     for (int i = 0; i < ngenes; i++) {
         if (genes[i].status == FSA_GENE_IMPL) a++;
+        else if (genes[i].status == FSA_GENE_FAMILY) f++;
         else if (genes[i].status == FSA_GENE_PARAM) b++;
         else c++;
     }
-    if (impl) *impl = a;
+    if (own) *own = a;
+    if (family) *family = f;
     if (param) *param = b;
     if (name_only) *name_only = c;
+}
+
+void fsa_style_status_counts(int *impl, int *param, int *name_only) {
+    int own = 0, family = 0, p = 0, n = 0;
+    fsa_style_tier_counts(&own, &family, &p, &n);
+    /* impl here is own physics only. Family-shared rows are not own physics. */
+    if (impl) *impl = own;
+    if (param) *param = p;
+    if (name_only) *name_only = n + family;
 }
 
 int32_t fsa_mix_blend(const int32_t *v, const int32_t *w, int n) {

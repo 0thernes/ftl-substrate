@@ -185,15 +185,18 @@ The provenance grid itself is a function of `atp`, lineage id, `age`, `last_verb
 
 `docs/STYLES.csv` is the seed list: 28,981 genes, 11 families. It is not a table of mixes. `docs/MIXING.md` names 16 operators. Genes are rows. A creature holds a tree. New ids come from `fsa_node_macro`, which stores a subtree and returns an id at or above 1000000.
 
-`fsa_style_load` reads the CSV. `tests/test_verbs.c` requires 28,981 rows. Status counts from that run:
+`fsa_style_load` reads the CSV. `tests/test_verbs.c` requires 28,981 rows.
 
-| status | count | rule |
+The 21,618 figure from commit 44fc593 counted family-shared actions as implemented. That overstated own physics. The rescore below is what `fsa_style_tier_counts` printed in `tests/test_verbs.c` on this tree.
+
+| tier | count | rule |
 | --- | --- | --- |
-| implemented | 21,618 | the 866 dedicated paths above, plus every change-process row whose subfamily or modifier base maps onto one of 13 rate actions. The action runs in `fsa_style_tick` when the gene is on a creature and its rate gate opens. A WordNet verb does not get unique physics. It runs the action of its sense family |
-| parameterized-only | 7,363 | not one of those paths, and not a change-process gene. The stored weight enters `fsa_mix_blend`. The name does not pick its own algorithm |
-| name-only | 0 | no row was left without either a dedicated path, a numeric weight, or a sense-family action |
+| own distinct physics | 858 | Unicode block to a codepoint, a movement row whose catalog id resolves and can fire those verbs, or a name that selects OKLCH, blackbody, Gray-Scott, a material channel, SDF, supershape, metaball, wireframe, or voxel |
+| family-shared action | 20,760 | a change-process row whose subfamily or modifier base maps onto one of 13 rate actions. The rate runs. The verb does not have its own physics |
+| parameterized-only | 7,363 | a numeric weight enters the mix. The name does not pick an algorithm |
+| name-only | 0 | no row was left without a path, a weight, or a family action |
 
-21,618 + 7,363 + 0 = 28,981. The previous split was 866 / 7,363 / 20,752.
+858 + 20,760 + 7,363 + 0 = 28,981. The previous published split was 866 / 7,363 / 20,752, then 21,618 / 7,363 / 0. The 8-row drop from 866 to 858 is the exact-name change processes (prune, morph, and the rest of that short list) moving from "own" into the family tier.
 
 The 13 actions are prune, morph, adopt, mutate, death, emerge, hybridize, duplicate, decay, grow, adapt, react, and switch. The 147 curated A-Life rows (descriptions that say "curated A-Life/dynamics process") take the action of their subfamily. WordNet rows take the action of their subfamily, including `derived:` rows. Modifier rows (`applied to '…'`) take the base word's action. Default rate is 4096 on a 0..65535 gate. A node parameter overrides it. The test attaches `CP8016` (prune dead branch) at rate 65535 and requires the node count to fall.
 
@@ -219,6 +222,38 @@ Every arm was still alive at 100,000 ticks. Minimum population was 8, the starti
 Glyphs: `fsa_glyph_planes` on `third_party/fonts/unifont_all-18.0.02.hex` returned 133,890 codepoints, 60,518 in the BMP and 73,372 above it. That file is Unifont and Unifont Upper together. `fsa_glyph_sdf` built a 16×16 cell for U+0041 and refused U+110000. Noto Sans Regular and Noto Sans Symbols 2 stay as OFL outlines (2,840 and 1,095 cmap entries). They are not added to the 133,890.
 
 `ftl gpu-report` writes CPU cell-step parity at 100, 1,000, 10,000, and 100,000 cells, 20 steps each. Mismatches were 0 at every size (`bit_exact` true). The steps-per-second figures sit on `clock()` over only 20 steps, so the small sizes are coarse. `gpu_fps` and `gpu_vram_bytes` are null in that file. `scripts/gpu-report.ps1` and `viewer/gpu-report.html` are the WebGPU dispatch for the MSI. Headless Chrome on this VM reported `navigator.gpu`, then `requestAdapter` did not return within 20 seconds. No frame rate and no VRAM number were produced. This is not a 5070 Ti measurement.
+
+## Fixed-N verb soup (`ftl soup-scale`)
+
+`ftl oevo` is a separate Moran world. `ftl soup-scale` runs the verb interpreter. N stays fixed because each tick replaces N/32 occupants: selection replaces the lowest ATP after the verb step with children of the highest ATP; drift uses the same count and random indices. A birth copies the verb genome and flips a bit. This is forced turnover, not a death the energy rule discovered. Replacements are counted as one death and one birth.
+
+Measured here, N = 1024, 200 ticks, seeds 11 and 22:
+
+| seed | selection | pop | min pop | diversity | novel genomes | births | deaths |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | on | 1024 | 1024 | 1.0000 | 4547 | 6400 | 6400 |
+| 11 | off | 1024 | 1024 | 0.9969 | 5958 | 6400 | 6400 |
+| 22 | on | 1024 | 1024 | 1.0000 | 4624 | 6400 | 6400 |
+| 22 | off | 1024 | 1024 | 0.9944 | 6003 | 6400 | 6400 |
+
+Diversity is mean normalized Hamming on at most 24 living genomes, so 1.0000 means those 24 differ in the compared words. It is not a property of all 1024. Drift produced more distinct genomes than selection on both seeds (5958 vs 4547, 6003 vs 4624). A unit test at N = 48 requires the population to stay 48, births to equal deaths and be above zero, and novel genomes to exceed 48. That test fails if replacement or mutation stops.
+
+## Claims from 44fc593
+
+| claim | mark | note |
+| --- | --- | --- |
+| 21,618 implemented style genes | wrong | own physics is 858. 20,760 share 13 actions. 7,363 are parameterized. 0 are name-only |
+| 133,890 Unifont codepoints, 60,518 BMP, 73,372 upper | verified | `tests/test_verbs.c` printed the same counts on this build |
+| call depth 32 and the fuel formula removed; guard ceiling logged | verified | `guard_ceiling` test still requires a hit at 8 |
+| GPU FPS and VRAM null on this machine | verified | no adapter timing was produced |
+| 100,000-tick ecology of 8 to 14 creatures with 2 to 5 births | verified for `ftl demo soup --long` | that run is not the 1024-individual replacement above |
+
+## Still unmet on this machine
+
+- HW02 stays a fail. The native allocation count across 10,000 world ticks is the number in the oracle note. There is no WASM runtime, so the check cannot pass.
+- 803 of the 825 checks still have no oracle. Milestones M031 through M100 are not in this tree.
+- No frame rate and no VRAM on the RTX 5070 Ti. Alex runs, from the repo root: `powershell -ExecutionPolicy Bypass -File scripts\gpu-report.ps1`. The JSON is `build\gpu-report.json`. `gpu_fps` and `gpu_vram_bytes` stay null when the browser has no adapter. Buffer byte counts are allocations, not a DXGI reading.
+- gcc 14.2 was not installed here. The catalog id and name copies, and the macro name write, no longer use `snprintf` into a shorter buffer. That was G001. This box did not re-run gcc 14.2.
 
 ## Biggest gaps
 

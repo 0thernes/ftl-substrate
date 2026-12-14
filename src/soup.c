@@ -736,6 +736,116 @@ int fsa_soup_long(uint32_t seed, int selection, uint32_t ticks, FsaSoupSample *o
     return 0;
 }
 
+static FsaSoup *moran_soup;
+
+static int moran_cmp(const void *a, const void *b) {
+    int32_t da = moran_soup->c[*(const uint32_t *)a].atp;
+    int32_t db = moran_soup->c[*(const uint32_t *)b].atp;
+    return (da > db) - (da < db);
+}
+
+static void moran_replace(FsaSoup *s, uint32_t victim, uint32_t parent) {
+    if (victim >= s->n || parent >= s->n) return;
+    if (victim == parent) parent = (parent + 1u) % s->n;
+    FsaSoupCreature *p = &s->c[parent];
+    FsaSoupCreature *v = &s->c[victim];
+    if (!p->alive || !p->glen) return;
+    if (v->gcap < p->glen) {
+        uint16_t *g = (uint16_t *)realloc(v->genome, p->glen * sizeof(uint16_t));
+        if (!g) return;
+        v->genome = g;
+        v->gcap = p->glen;
+    }
+    memcpy(v->genome, p->genome, p->glen * sizeof(uint16_t));
+    v->glen = p->glen;
+    v->alive = 1;
+    v->id = s->next_id++;
+    v->parent = p->id;
+    v->age = 0;
+    v->starved = 0;
+    int half = p->atp / 2;
+    if (half < 1) half = 1;
+    if (p->atp > half) p->atp -= half;
+    else half = p->atp > 0 ? p->atp : 1;
+    v->atp = half;
+    v->tissue = p->tissue > 1 ? p->tissue / 2 : 1;
+    mutate(s, v);
+    s->deaths++;
+    s->births++;
+}
+
+int fsa_soup_moran(uint32_t seed, int n, int ticks, int selection, FsaSoupSample *out) {
+    if (n < 2 || ticks < 1) return -1;
+    FsaSoupCfg cfg;
+    fsa_soup_cfg_default(&cfg);
+    cfg.seed = seed ? seed : 1;
+    cfg.n = n;
+    cfg.atp = 24;
+    cfg.tissue = 4;
+    cfg.stores = 1;
+    cfg.patch = n * 2;
+    cfg.genome_len = 4;
+    cfg.selection = selection ? 1 : 0;
+    cfg.feral = 0;
+    FsaSoup s;
+    if (fsa_soup_init(&s, &cfg)) return -1;
+    uint32_t *idx = (uint32_t *)malloc((size_t)n * sizeof(uint32_t));
+    uint64_t *tab = (uint64_t *)calloc(65536, sizeof(uint64_t));
+    if (!idx || !tab) {
+        free(idx);
+        free(tab);
+        fsa_soup_free(&s);
+        return -1;
+    }
+    int novel = 0;
+    int minpop = fsa_soup_living(&s);
+    for (int t = 0; t < ticks; t++) {
+        for (uint32_t i = 0; i < s.n; i++) {
+            if (!s.c[i].alive) continue;
+            fsa_verb_exec(&s, i);
+            if (s.c[i].atp >= 1) s.c[i].atp -= 1;
+            s.c[i].age++;
+        }
+        for (int i = 0; i < n; i++) idx[i] = (uint32_t)i;
+        moran_soup = &s;
+        qsort(idx, (size_t)n, sizeof(uint32_t), moran_cmp);
+        int k = n / 32;
+        if (k < 1) k = 1;
+        if (k > n / 2) k = n / 2;
+        for (int j = 0; j < k; j++) {
+            uint32_t victim, parent;
+            if (selection) {
+                victim = idx[j];
+                parent = idx[(n - 1) - j];
+            } else {
+                victim = fsa_soup_rand(&s, (uint64_t)j + 3, 11) % (uint32_t)n;
+                parent = fsa_soup_rand(&s, (uint64_t)j + 9, 12) % (uint32_t)n;
+            }
+            moran_replace(&s, victim, parent);
+        }
+        int pop = fsa_soup_living(&s);
+        if (pop < minpop) minpop = pop;
+        for (uint32_t i = 0; i < s.n; i++) {
+            if (!s.c[i].alive) continue;
+            if (seen_put(tab, 65536, genome_fnv(&s.c[i]))) novel++;
+        }
+        s.tick++;
+    }
+    if (out) {
+        out->ticks = s.tick;
+        out->pop = fsa_soup_living(&s);
+        out->diversity = fsa_soup_diversity(&s);
+        out->novel = novel;
+        out->births = (int)s.births;
+        out->deaths = (int)s.deaths;
+        out->min_pop = minpop;
+    }
+    free(idx);
+    free(tab);
+    fsa_soup_free(&s);
+    return 0;
+}
+
 int fsa_demo_soup(FILE *out, int feral, const char *dump_path) {
     if (!out) out = stdout;
     int ncat = fsa_catalog_load(0);

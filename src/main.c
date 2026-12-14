@@ -10,6 +10,7 @@ static void usage(void) {
             "  ftl serve [--port N] [--live] [--seed N] [--replay file.ndjson]\n"
             "  ftl bench [--md]\n"
             "  ftl gpu-report [out.json]\n"
+            "  ftl soup-scale [n ticks]\n"
             "  ftl asm <file.fsa>\n"
             "  ftl run <file.fsa>\n"
             "  ftl dis <file.bin> [nwords]\n"
@@ -61,6 +62,25 @@ int main(int argc, char **argv) {
     }
     if (strcmp(argv[1], "checks") == 0) return fsa_checks_run(stdout);
     if (strcmp(argv[1], "oevo") == 0) return fsa_oevo_report(stdout);
+    if (strcmp(argv[1], "soup-scale") == 0) {
+        int n = 1024;
+        int ticks = 200;
+        uint32_t seeds[2] = {11u, 22u};
+        if (argc > 2) n = atoi(argv[2]);
+        if (argc > 3) ticks = atoi(argv[3]);
+        if (n < 2) n = 2;
+        if (ticks < 1) ticks = 1;
+        for (int a = 0; a < 2; a++) {
+            for (int sel = 1; sel >= 0; sel--) {
+                FsaSoupSample sm;
+                memset(&sm, 0, sizeof sm);
+                if (fsa_soup_moran(seeds[a], n, ticks, sel, &sm) != 0) return 1;
+                printf("soup_scale seed %u selection %d n %d ticks %u pop %d min_pop %d diversity %.4f novel %d births %d deaths %d\n",
+                       seeds[a], sel, n, sm.ticks, sm.pop, sm.min_pop, sm.diversity, sm.novel, sm.births, sm.deaths);
+            }
+        }
+        return 0;
+    }
     if (strcmp(argv[1], "serve") == 0) return fsa_serve(argc, argv);
     if (strcmp(argv[1], "gpu-report") == 0) {
         const char *path = argc > 2 ? argv[2] : "build/gpu-report.json";

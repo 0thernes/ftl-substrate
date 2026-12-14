@@ -58,6 +58,7 @@ That builds `ftl.exe` if it is missing, runs `ftl gpu-report` for the CPU refere
 | `ftl oevo` | 4096-individual selection versus drift, 10^6 events |
 | `ftl bench` | the table below, on your CPU |
 | `ftl gpu-report` | CPU cell-step parity at 100 to 100,000 creatures; GPU fields stay null |
+| `ftl soup-scale [n ticks]` | fixed-N verb soup, selection and drift, default 1024 by 200 |
 | `scripts\gpu-report.ps1` | the same, plus a real WebGPU dispatch on Windows |
 | `ftl demo soup` | lab soup, ledger, decode score |
 | `ftl demo soup --feral` | the same with the hardware entropy journal |

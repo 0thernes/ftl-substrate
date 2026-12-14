@@ -33,7 +33,7 @@ enum {
     FSA_MIX_DUP, FSA_MIX_DELETE, FSA_MIX_WARP, FSA_MIX_SYMMETRY, FSA_MIX_GRAFT, FSA_MIX_CSG,
     FSA_MIX_N
 };
-enum { FSA_GENE_NAME = 0, FSA_GENE_PARAM = 1, FSA_GENE_IMPL = 2 };
+enum { FSA_GENE_NAME = 0, FSA_GENE_PARAM = 1, FSA_GENE_IMPL = 2, FSA_GENE_FAMILY = 3 };
 enum { FSA_SCOPE_CREATURE = 0, FSA_SCOPE_PART = 1, FSA_SCOPE_LAYER = 2 };
 
 /* Seed material channels. A starting vocabulary, not a cap. */
@@ -257,10 +257,13 @@ typedef struct {
     int min_pop;
 } FsaSoupSample;
 int fsa_soup_long(uint32_t seed, int selection, uint32_t ticks, FsaSoupSample *out);
+/* Fixed-N replacement on verb genomes. Births equal deaths. The test can fail. */
+int fsa_soup_moran(uint32_t seed, int n, int ticks, int selection, FsaSoupSample *out);
 
 int fsa_style_load(const char *path);
 int fsa_style_count(void);
 void fsa_style_status_counts(int *impl, int *param, int *name_only);
+void fsa_style_tier_counts(int *own, int *family, int *param, int *name_only);
 int fsa_style_status(int index);
 const char *fsa_style_id(int index);
 int fsa_style_find_id(const char *id);
