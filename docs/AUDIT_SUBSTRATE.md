@@ -21,10 +21,10 @@ The 825 checks, the 100 milestones, the 1000 cube cells, and the 929 operators d
 
 ## Biggest gaps
 
-1. 812 of the 825 checks are still `no-oracle-yet`. Thirteen have oracles and pass. See the after table.
+1. 803 of the 825 checks are still `no-oracle-yet`. 21 pass and HW02 fails. See the later tables.
 2. Milestones M025–M100 are still missing. M016–M024 have measured models.
 3. The 48 core verbs and 929 catalog rows execute as chains (docs/VERBS.md). tests/test_verbs.c does not give each row its own oracle. There is no separate style mixer.
-4. There is no viewer, so observer independence, color, glyphs, and the 19 tabs are missing.
+4. `viewer/` is a page and three shaders. It is not the 19-tab center, and a GPU observer-independence run was not done. The world hash still ignores `ui_open`.
 5. Open-endedness, ontogeny, and the Fraser and Omega runtimes are missing.
 6. The opcode enum is generated from `include/fsa_ops.def`. CDCL emits a DRAT add-line and a RUP check. The wide Ozaki pool is still not built.
 7. A CfC is trained on the 1D plant and measured against the two-gain controller. It ties reach at 100/100 and loses on mean error. Speech, peers, and an articulated body are not built.
@@ -63,6 +63,41 @@ The tables below are the score at `ea039d7`, before this batch. They are not rew
 | REQUIREMENTS.csv MISSING | 1642 rows in the prior score | not re-labeled. The rows this batch can move are the new check oracles, M025–M030, and the evolution comparison. The other MISSING rows are still unmet |
 
 The fail on HW02 is an oracle. It is not a pass.
+
+## Package review
+
+`make CC=gcc-14` with the Makefile flags (`-Wall -Wextra -Werror`) built `build/test_ftl` and `build/test_verbs` on gcc 14.2.0. `./build/test_ftl` reported 0 failures. The format-truncation sites in `src/verbs.c` and `src/styles.c` copy bytes into the short id fields instead of using `snprintf`. An unused `call` array in `tests/test_verbs.c` was removed because gcc 14 rejects it under `-Werror`.
+
+`docs/AUDIT_REQUIREMENTS.md` is a fresh status for all 3,475 requirement rows. The prior CSV labels are listed there and were not reused.
+
+Claims from earlier replies that name this repo:
+
+| id | verdict | why |
+| --- | --- | --- |
+| R0062 | verified | 16-bit closed ISA, `docs/ISA.md`, `make test` |
+| R0128 | wrong | The reply said 68 atlas entries and 35 native. `fsa_atlas_selftest` locks 76 entries and native 39 |
+| R0167 | verified | commit `8e2b29a` is on main; LICENSE is PolyForm Noncommercial 1.0.0 |
+| R0183 runner sentence | wrong as a description of current main | A runner exists. `docs/CHECKS.md` is pass 21, fail 1, no-oracle-yet 803 |
+| R0186 | verified | `tests/test_verbs.c` asserts `fsa_style_load` returns 28981 |
+| R0188 tests | verified for `a79e850` | later commits also report `make test` at 0 failures on this machine |
+| R0188 "all 825 have a runner" | verified for the runner, not for oracles | every id gets a status; 803 statuses are no-oracle-yet |
+
+Ranked gaps that belong to this tree:
+
+| rank | state |
+| --- | --- |
+| 1 gcc 14 build | fixed on this machine, gcc 14.2.0, `make CC=gcc-14` |
+| 2 soup of thousands | the verb soup is still a small population. `ftl oevo` holds 4096 for 10^6 events. That is not the verb soup |
+| 3 MSI 275HX bench | not run. This machine is not that CPU |
+| 4 RTX 5070 Ti | not run. No GPU dispatch was added |
+| 5 checks without oracles | 803 remain |
+| 6 statistics gate | the assay selftest in `make test` is N=24, Wilcoxon, Holm. It is not the spec's full multi-arm protocol |
+| 7 milestones | M016–M030 have reduced models. M031–M100 do not |
+| 17 open-endedness metrics | `ftl oevo` reports activity, entropy, depth, branching, change, novelty. Selection does not win ecology |
+| 22 learned policy | the 4-state CfC lost held-out error 1.3572 to 0.8548 and was not kept |
+| 23 public Humunculus doc | left in place. This batch did not edit `docs/HUMUNCULUS.md` |
+
+Items that cannot be done from this machine: a timed run on the Core Ultra 9 275HX, a dispatch on the RTX 5070 Ti, and a WASM `memory.grow` count. HW02 stays a fail until a WASM build exists.
 
 
 ## What was shortened, stubbed, or faked

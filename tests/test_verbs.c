@@ -156,12 +156,7 @@ int main(void) {
     fsa_verb_exec(&s, 0);
     CHECK(s.nv == vocab_before + 1);
     uint64_t mid = s.vocab[s.nv - 1].id;
-    uint16_t call[4];
-    call[0] = FSA_VERB_EXT;
-    call[1] = (uint16_t)((FSA_VX_CALL << 12) | 2);
-    call[2] = (uint16_t)mid;
-    call[3] = (uint16_t)(mid >> 16);
-    /* arg word missing — truncated call is a no-op. Build a full call. */
+    /* A full call includes the argument word. A truncated call is a no-op. */
     uint16_t call2[5];
     call2[0] = FSA_VERB_EXT;
     call2[1] = (uint16_t)((FSA_VX_CALL << 12) | 2);

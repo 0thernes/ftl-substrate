@@ -165,7 +165,14 @@ int fsa_style_load(const char *path) {
         while (*p && *p != '\n') p++;
         if (*p == '\n') p++;
         FsaGene *g = &genes[ngenes];
-        snprintf(g->id, sizeof g->id, "%s", f[0]);
+        {
+            size_t k = 0;
+            while (k + 1 < sizeof g->id && f[0][k]) {
+                g->id[k] = f[0][k];
+                k++;
+            }
+            g->id[k] = 0;
+        }
         g->family = (uint8_t)fam_code(f[1]);
         g->name_off = intern(f[3]);
         uint32_t cp = 0;
