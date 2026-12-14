@@ -19,10 +19,10 @@ Rows: 3475.
 
 | status | rows |
 | --- | --- |
-| verified-pass | 23 |
+| verified-pass | 38 |
 | verified-fail | 1 |
-| partial | 219 |
-| unmet | 2232 |
+| partial | 131 |
+| unmet | 2305 |
 | not-run | 1000 |
 
 verified-pass means an oracle or a named command succeeded. verified-fail means an oracle ran and failed.
@@ -3140,142 +3140,142 @@ not-run means the cube file records a tag and the cell was not executed.
 | R03107 | unmet | no command on this tree decides the row |
 | R03108 | unmet | no command on this tree decides the row |
 | R03109 | unmet | no command on this tree decides the row |
-| R03110 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03111 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03112 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03113 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03114 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03115 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03116 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03117 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03118 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03119 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03120 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03121 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03122 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03123 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03124 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03125 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03126 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03127 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03128 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03129 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03130 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03131 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03132 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03133 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03134 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03135 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03136 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03137 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03138 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03139 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03140 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03141 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03142 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03143 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03144 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03145 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03146 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03147 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03148 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03149 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03150 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03151 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03152 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03153 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03154 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03155 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03156 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03157 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03158 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03159 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03160 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03161 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03162 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03163 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03164 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03165 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03166 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03167 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03168 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03169 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03170 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03171 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03172 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03173 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03174 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03175 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03176 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03177 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03178 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03179 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03180 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03181 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03182 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03183 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03184 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03185 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03186 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03187 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03188 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03189 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03190 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03191 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03192 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03193 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03194 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03195 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03196 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03197 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03198 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03199 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03200 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03201 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03202 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03203 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03204 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03205 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03206 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03207 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03208 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03209 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03210 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03211 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03212 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03213 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03214 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03215 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03216 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03217 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03218 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03219 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03220 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03221 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03222 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03223 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03224 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03225 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03226 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03227 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03228 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03229 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03230 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03231 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03232 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03233 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03234 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03235 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03236 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03237 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03238 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03239 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03240 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03241 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03242 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03243 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03244 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
-| R03245 | partial | make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle |
+| R03110 | partial | Integer and modular ops in the ISA. Not a sexagesimal clock. |
+| R03111 | verified-pass | trit9 pack, add, mul. tests/test_all.c. 9 trits, saturate at +/- 9841. |
+| R03112 | verified-pass | docs/ATLAS.md negabinary, catalog row, atlas selftest. |
+| R03113 | verified-pass | docs/ATLAS.md quater-imaginary, catalog row. |
+| R03114 | partial | Truncated p-adic / 10-adic in the catalog. Not a completed field. |
+| R03115 | verified-pass | Cistercian glyph id, catalog. |
+| R03116 | verified-pass | Kaktovik base 20, catalog. |
+| R03117 | verified-pass | Mayan vigesimal and quipu knot counts, catalog. |
+| R03118 | partial | Church iterator, not a lambda parser. Catalog. |
+| R03119 | partial | PRIMEGAME through 11 inside uint64. Stops before 13. Catalog. |
+| R03120 | verified-pass | Octonion non-associativity and a sedenion zero divisor. Catalog. |
+| R03121 | verified-pass | Tropical min-plus, checksum 554324. Catalog. |
+| R03122 | verified-pass | Dual numbers, catalog. |
+| R03123 | verified-pass | Transreal tags when arith_mode is 1. Integer DIV by zero stays 0. Catalog. |
+| R03124 | partial | Dyadic surreal simplest-between. Not the proper class. Catalog marks the class not computable. |
+| R03125 | partial | Goodstein(1..3). G(4) refused. Catalog. |
+| R03126 | partial | src/atlas_gap.c tetration: 2 up-up 2/3/4 = 4/16/65536, 3 up-up 2 = 27. 2 up-up 5 refused. Graham's number is not stored. |
+| R03127 | unmet | No ordinal collapsing function. |
+| R03128 | partial | BB(2), BB(3), BB(4) in the catalog. BB(745) is not run. |
+| R03129 | unmet | Tarski monster not constructed. |
+| R03130 | partial | Six-term Weierstrass sum. At 0 it is 1.96875. Infinite nowhere-differentiability is not proved. |
+| R03131 | partial | Cantor function, 24 ternary digits. c(0)=0, c(1)=1. |
+| R03132 | unmet | No Berry-Keating operator. |
+| R03133 | partial | The tetration guard refuses 2 up-up 5. Not Nelson's arithmetic. |
+| R03134 | unmet | No incompleteness proof. |
+| R03135 | unmet | No provability logic. |
+| R03136 | unmet | No Berry sentence. |
+| R03137 | partial | One self-membered node. Not Aczel's theory. |
+| R03138 | partial | Two strings, stratified or not. Not NF. |
+| R03139 | unmet | No non-standard model. |
+| R03140 | unmet | No internal set theory. |
+| R03141 | unmet | No Skolem paradox. |
+| R03142 | unmet | No permutation model. |
+| R03143 | unmet | No forcing. |
+| R03144 | unmet | No Reinhardt cardinal and no Laver table. |
+| R03145 | unmet | No absolute infinite. |
+| R03146 | partial | Priest LP, catalog row paraconsistent-lp. Explosion query returns 0. |
+| R03147 | partial | linear-affine catalog row. |
+| R03148 | partial | intuitionism catalog row. No choice sequences. |
+| R03149 | unmet | No orthomodular lattice. |
+| R03150 | partial | hott-transport is the identity on an int. Univalence is not implemented. |
+| R03151 | unmet | No reverse-mathematics subsystem. |
+| R03152 | partial | laws-of-form catalog row. |
+| R03153 | unmet | Catalog row banach-tarski. Free-group words are native and are not a duplicated solid. |
+| R03154 | unmet | No Vitali set. |
+| R03155 | unmet | No circle-squaring. |
+| R03156 | partial | Volume pi*(1-1/n). Surface partial sum grows. src/atlas_gap.c. |
+| R03157 | unmet | No horned sphere. |
+| R03158 | unmet | No Antoine necklace. |
+| R03159 | unmet | No Lakes of Wada. |
+| R03160 | unmet | No sphere eversion. |
+| R03161 | unmet | No exotic 7-sphere. |
+| R03162 | unmet | No Klein bottle. |
+| R03163 | unmet | No locale. |
+| R03164 | unmet | No indecomposable Banach space. |
+| R03165 | partial | CHSH simulated, /S/=2*sqrt(2). Catalog. Not a Bell experiment. |
+| R03166 | partial | Peres-Mermin square, not the 117-ray set. Catalog. |
+| R03167 | unmet | No Wigner's friend. |
+| R03168 | unmet | No delayed choice. |
+| R03169 | partial | Three-box weak values 1, 1, -1. Catalog. Not the full TSVF cluster. |
+| R03170 | partial | Elitzur-Vaidman probabilities. Catalog. |
+| R03171 | partial | Quantum switch amplitudes. Catalog. |
+| R03172 | partial | Zeno survival vs slice count. Catalog. |
+| R03173 | unmet | No quantum Darwinism. |
+| R03174 | unmet | No Mpemba effect. |
+| R03175 | unmet | No many-body localization. |
+| R03176 | unmet | No superoscillation. |
+| R03177 | unmet | No superdeterminism model. |
+| R03178 | unmet | No many-worlds measure. |
+| R03179 | unmet | No holography. |
+| R03180 | partial | bekenstein(1,1) = 2*pi. A formula, not a bound on this machine. |
+| R03181 | unmet | No ER=EPR. |
+| R03182 | unmet | No firewall. |
+| R03183 | unmet | No Hawking-Page transition. |
+| R03184 | unmet | No white hole. |
+| R03185 | unmet | No rotating-universe metric. |
+| R03186 | unmet | No conformal cyclic cosmology. |
+| R03187 | unmet | No cosmic string. |
+| R03188 | partial | unruh(2*pi) = 1. Formula T=a/(2*pi). |
+| R03189 | partial | casimir(1) is negative. Formula, not a measured force. |
+| R03190 | unmet | No vacuum decay. |
+| R03191 | partial | Anyon braid is a symmetric-group image. Catalog. |
+| R03192 | unmet | Alpha is not derived. |
+| R03193 | partial | Landauer helper and a checksum. Not Kolmogorov complexity and not Chaitin's omega. |
+| R03194 | unmet | No spectral-gap undecidability. |
+| R03195 | partial | fsa_quine_ok. A fixed quine check, not Smullyan's automata. |
+| R03196 | partial | Life blinker period 2. Not a universal constructor. |
+| R03197 | unmet | No hypercomputer. |
+| R03198 | verified-pass | 0x5F3759DF one Newton step, within 2% on 4.0. Catalog and exec selftest. |
+| R03199 | partial | NOP sled into ADD. No host ROP and no ring 0. |
+| R03200 | partial | fsa_fork_budget stops at a counter. It does not call fork. |
+| R03201 | partial | Rowhammer is a threshold on a byte. SEU is a stuck-at model. Neither touches DRAM. |
+| R03202 | partial | Dopant stuck-at is a bit forced on a result. Not a foundry change. |
+| R03203 | partial | fsa_landauer_j. A formula. The ledger is not that heat. |
+| R03204 | partial | Meinong catalog row. |
+| R03205 | unmet | No inclosure schema. |
+| R03206 | partial | Quus catalog row. |
+| R03207 | partial | Catuskoti / Belnap catalog row. |
+| R03208 | unmet | No autopoiesis beyond the chemoton counters. |
+| R03209 | unmet | No Level IV universe. |
+| R03210 | unmet | No numogram. |
+| R03211 | unmet | No pataphysics. |
+| R03212 | unmet | No simulacra model. |
+| R03213 | unmet | No hyper-chaos model. |
+| R03214 | partial | Differance catalog row. |
+| R03215 | partial | Zalgo art row. The process does not fault. |
+| R03216 | partial | single-dot and demiurge-segfault art rows. They return. |
+| R03217 | verified-pass | Catalog hyperalgebra row. fsa_atlas_selftest. |
+| R03218 | verified-pass | Catalog hyperalgebra row. |
+| R03219 | verified-pass | Catalog hyperalgebra row. |
+| R03220 | verified-pass | Catalog hyperalgebra row. |
+| R03221 | unmet | No code. |
+| R03222 | partial | Two counters. src/atlas_gap.c d10_ok. Not a cosmology. |
+| R03223 | unmet | No code. |
+| R03224 | unmet | No code. |
+| R03225 | unmet | No code. |
+| R03226 | unmet | No code. |
+| R03227 | partial | 3+(-3)=0. Not a cosmology. |
+| R03228 | partial | A copied value stays put. Not a time model. |
+| R03229 | partial | An erasure counter increments by 1. Not a thermodynamic identity. |
+| R03230 | unmet | No code. |
+| R03231 | partial | 1+2=3. Not a particle model. |
+| R03232 | unmet | No code. |
+| R03233 | unmet | No code. |
+| R03234 | unmet | narrative section, not a numbered D-row with a test |
+| R03235 | unmet | narrative section, not a numbered D-row with a test |
+| R03236 | unmet | narrative section, not a numbered D-row with a test |
+| R03237 | unmet | narrative section, not a numbered D-row with a test |
+| R03238 | unmet | narrative section, not a numbered D-row with a test |
+| R03239 | unmet | narrative section, not a numbered D-row with a test |
+| R03240 | unmet | narrative section, not a numbered D-row with a test |
+| R03241 | unmet | narrative section, not a numbered D-row with a test |
+| R03242 | unmet | narrative section, not a numbered D-row with a test |
+| R03243 | unmet | narrative section, not a numbered D-row with a test |
+| R03244 | unmet | narrative section, not a numbered D-row with a test |
+| R03245 | unmet | narrative section, not a numbered D-row with a test |
 | R03246 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |
 | R03247 | unmet | fsa_hume_selftest does not implement this item |
 | R03248 | partial | fsa_hume_selftest covers a 1D stand-in, not this item's full contract |

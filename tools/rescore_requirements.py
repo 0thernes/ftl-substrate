@@ -41,6 +41,33 @@ def load_cube():
     return out
 
 
+def atlas_table():
+    text = Path("docs/AUDIT_SUBSTRATE.md").read_text()
+    sec = text.split("## Atlas of Reality Glitches", 1)[1].split("## Humunculus", 1)[0]
+    out = {}
+    for m in re.finditer(r"^\| (D\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", sec, re.M):
+        out[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+    return out
+
+
+ATLAS = atlas_table()
+
+
+def f001_status(src):
+    code = ""
+    for tok in src.split():
+        if tok.startswith("D") and "." in tok:
+            code = tok
+    if code not in ATLAS:
+        return "unmet", "narrative section, not a numbered D-row with a test"
+    st, ev = ATLAS[code]
+    if st == "done-verified":
+        return "verified-pass", ev
+    if st in ("partial", "analogue", "simulated"):
+        return "partial", ev
+    return "unmet", ev
+
+
 def f010_status(src):
     if "privacy" in src:
         return "unmet", "docs/HUMUNCULUS.md is still public; this batch was told not to edit it"
@@ -106,7 +133,7 @@ def score(row, checks, cube):
             return "verified-pass", "origin/main of 0thernes/ftl-substrate"
         return "unmet", "no measurement on this tree meets the claim"
     if src.startswith("F001"):
-        return "partial", "make test runs fsa_atlas_selftest (catalog native 39 of 76); this row has no separate oracle"
+        return f001_status(src)
     if "pools_11" in src or "principles_10" in src:
         return "partial", "tests/test_all.c locks the 11-pool ledger and a subset of the principles"
     return "unmet", "no command on this tree decides the row"
