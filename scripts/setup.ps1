@@ -11,7 +11,7 @@ function Invoke-Native {
     $srcs = @(
         "src/sha256.c","src/philox.c","src/posit16.c","src/num.c","src/dot.c","src/dot_avx2.c",
         "src/vm.c","src/asm.c","src/compile.c","src/geom.c","src/cog.c","src/hal.c","src/world.c",
-        "src/demo.c","src/gpu.c","src/schema.c","src/main.c"
+        "src/demo.c","src/gpu.c","src/schema.c","src/atlas.c","src/main.c"
     )
     & gcc -std=c11 -O2 -Wall -Wextra -ffp-contract=off -Iinclude -o build/ftl.exe @srcs -lm
     if ($LASTEXITCODE -ne 0) { throw "gcc failed" }

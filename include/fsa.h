@@ -192,6 +192,11 @@ struct FsaVM {
     int sp;
     int z, n, cflag;
     int sticky_div0, sticky_stack, sticky_sat;
+    /* 0: DIV/MOD by zero write 0 (the default). 1: DIV by zero writes a
+       transreal tag in the destination: +inf 0x40000000, -inf 0x80000000,
+       nullity 0xC0000000. Those three patterns are not integer quotients
+       in this mode. MOD is unchanged. */
+    int arith_mode;
     uint64_t steps, energy;
     uint32_t seed, entity_id, organ_id, tick;
     uint32_t draw_idx[16];
@@ -395,5 +400,42 @@ const char *fsa_schema_json(void);
 
 /* Op energy in abstract energy units (metered; world debits ATP). */
 int fsa_op_cost(int op);
+
+/* ---- Atlas. Classical code, finite analogues, labeled simulations. ---- */
+enum {
+    FSA_ATLAS_NATIVE = 0,
+    FSA_ATLAS_SIMULATED = 1,
+    FSA_ATLAS_ANALOGUE = 2,
+    FSA_ATLAS_ART = 3,
+    FSA_ATLAS_NONCOMPUTABLE = 4
+};
+#define FSA_TR_PINF 0x40000000u
+#define FSA_TR_NINF 0x80000000u
+#define FSA_TR_PHI  0xC0000000u
+
+typedef struct {
+    const char *id;
+    int tier;   /* 1..5 */
+    int domain; /* 1..10 */
+    int status; /* FSA_ATLAS_* */
+} FsaAtlasEntry;
+
+const FsaAtlasEntry *fsa_atlas_catalog(int *n);
+void fsa_atlas_counts(int by_status[5], int by_tier[6], int by_domain[11]);
+int fsa_atlas_selftest(FILE *err);
+int fsa_demo_atlas(FILE *out);
+
+int fsa_levenshtein(const char *a, const char *b);
+/* Pairwise sum over a word list, i < j. Returns 0 on success. */
+int fsa_levenshtein_checksum(const char *path, uint64_t *sum, int *pairs, int *nwords);
+
+/* Landauer kT ln2, joules. A lower bound to report. Not a ledger deposit. */
+double fsa_landauer_j(double bits, double temp_k);
+double fsa_landauer_report(const FsaLedger *L, double bits, double temp_k);
+
+/* 32 data bits -> 39-bit extended Hamming in a uint64 (bits 0..38).
+   Decode status: 0 clean, 1 single-bit corrected, 2 double-bit detected. */
+uint64_t fsa_secded_encode(uint32_t data);
+int fsa_secded_decode(uint64_t code, uint32_t *data);
 
 #endif

@@ -195,8 +195,26 @@ static void step(FsaVM *vm, uint16_t w) {
         uint32_t b = rhs_alu(vm, imm4);
         uint32_t a = vm->r[rs];
         uint32_t d = 0;
-        if (b == 0) { vm->sticky_div0 = 1; d = 0; }
-        else d = (op == FSA_OP_DIV) ? (a / b) : (a % b);
+        if (op == FSA_OP_DIV && vm->arith_mode == 1) {
+            int32_t sa = (int32_t)a;
+            int32_t sb = (int32_t)b;
+            if (sb == 0) {
+                vm->sticky_div0 = 1;
+                if (sa > 0) d = FSA_TR_PINF;
+                else if (sa < 0) d = FSA_TR_NINF;
+                else d = FSA_TR_PHI;
+            } else if (sa == (int32_t)0x80000000u && sb == -1) {
+                vm->sticky_sat = 1;
+                d = 0x7fffffffu;
+            } else {
+                d = (uint32_t)(sa / sb);
+            }
+        } else if (b == 0) {
+            vm->sticky_div0 = 1;
+            d = 0;
+        } else {
+            d = (op == FSA_OP_DIV) ? (a / b) : (a % b);
+        }
         vm->r[rd] = d; flags_u(vm, d); break;
     }
     case FSA_OP_TADD:

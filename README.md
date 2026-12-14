@@ -53,18 +53,23 @@ One run, build VM, `-O2`. The scalar dot is the C loop; the compiler may autovec
 | measurement | value |
 | --- | --- |
 | int8/ternary dot, scalar -O2 | 0.34 ns/mac |
-| int8/ternary dot, AVX2 | 0.072 ns/mac, 13.9 Gmac/s |
-| int8 dot, AVX-VNNI | 0.179 ns/mac, bit-exact, slower (the signed correction is scalar) |
-| posit16 add | 23.8 ns |
+| int8/ternary dot, AVX2 | 0.062 ns/mac, 16.2 Gmac/s |
+| int8 dot, AVX-VNNI | 0.176 ns/mac, bit-exact, slower (the signed correction is scalar) |
+| posit16 add | 23.9 ns |
 | Philox4x32-10 | 9.1 ns/draw |
-| Life 128×128 × 8 generations | 1.48 ms |
-| Levenshtein kitten/sitting | distance 3, 13115 interpreter cycles, about 0.07 ms |
-| multirate microbench | ideal work ratio 0.222, measured speedup about 3.8× |
+| Life 128×128 × 8 generations | 1.50 ms |
+| Levenshtein kitten/sitting | distance 3, 13115 interpreter cycles, 0.053 ms |
+| Levenshtein pair checksum | 554324 over 2556 pairs, 68.7 ms |
+| SECDED encode+decode | 305 ns/op |
+| Landauer, 1 bit at 300 K | 2.871×10⁻²¹ J, reported, not deposited |
+| multirate microbench | ideal work ratio 0.222, measured speedup 3.87× |
 | 9-trit adder, iCE40 HX1K | 218 / 1280 logic cells (17%), 27.39 MHz, 36.5 ns |
 
 The FPGA path is register to register, Yosys `synth_ice40` and nextpnr-ice40, critical path 13.6 ns logic and 22.9 ns routing. 36.5 ns is the period that corresponds to 27.39 MHz. A sub-nanosecond add would be a different silicon process and has not been run.
 
 The Levenshtein interpreter is the reference. It is not competitive with FTL-via-gcc, or with a native C loop. That is the point of having a reference and a fast kernel as separate things.
+
+`docs/ATLAS.md` is the rest of the named map: transreal division, tropical checksum 554324, duals, FRACTRAN, SECDED, Busy Beaver 2–4, and the finite analogues and classical simulations around them. `ftl demo atlas` prints the coverage counts. Quantum rows are arithmetic on this CPU. Art rows do not abort. Integer division by zero still writes 0.
 
 ## Layout
 
@@ -78,6 +83,7 @@ The Levenshtein interpreter is the reference. It is not competitive with FTL-via
 | `docs/COGNITION.md` | which mechanisms exist, with the papers they follow |
 | `docs/LADDER.md` | rungs that already run, and the ones that do not |
 | `docs/HAL.md` | host calls, and the UEFI sketch |
+| `docs/ATLAS.md` | 68 atlas rows: native, simulated, analogue, art, or not computable |
 | `docs/CUBE.md` | generated from the v3 cube CSV |
 | `sim/` is the C sources under `src/` | VM, numbers, world |
 | `asm/` is `src/asm.c` | assembler and disassembler |

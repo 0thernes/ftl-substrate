@@ -249,6 +249,8 @@ int main(void) {
     int ne = fsa_watts_strogatz(8, 2, 0, 1, edges);
     CHECK(ne == 8);
 
+    CHECK(fsa_atlas_selftest(stderr) == 0);
+
     printf("tests failed: %d\n", fails);
     fsa_vm_free(&vm);
     return fails ? 1 : 0;

@@ -46,7 +46,11 @@ Branch offsets are in bytes, relative to the instruction after the branch. The a
 
 ## Integer and bitwise
 
-ADD, SUB, AND, OR, XOR, MUL wrap modulo 2^32. DIV and MOD by zero write 0 and set the sticky bit. SHL and SHR mask the count to 5 bits. CMP writes `rs - rhs` and sets Z and N from the two's-complement result. NEG is two's-complement negate (negating the minimum int32 wraps). MOV copies. LI writes the latch or the sign-extended nibble.
+ADD, SUB, AND, OR, XOR, MUL wrap modulo 2^32. DIV and MOD by zero write 0 and set the sticky bit. That default does not change. `arith_mode = 1` is a separate transreal mode: DIV by zero writes `0x40000000` (+∞), `0x80000000` (−∞), or `0xC0000000` (nullity). Those three patterns are the tags, so they are not available as quotients while the mode is on. MOD is still the integer rule. SHL and SHR mask the count to 5 bits. CMP writes `rs - rhs` and sets Z and N from the two's-complement result. NEG is two's-complement negate (negating the minimum int32 wraps). MOV copies. LI writes the latch or the sign-extended nibble.
+
+There is no 65th opcode. Transreal division, tropical arithmetic, dual numbers, and the atlas simulators are host functions, not new instructions.
+
+Every address is a legal instruction, so a return-oriented sequence can be built inside the arena. The closed encoding does not prevent that. What it prevents is a host syscall: the program has no instruction that leaves the memory mask, and the ledger moves only through `EMOVE`. A flipped bit is still a program. SECDED and the snapshot hash, in `src/atlas.c`, are how a host notices.
 
 When L is set, the right-hand side is the immediate. When L is clear, it is `r[imm4 & 7]`.
 

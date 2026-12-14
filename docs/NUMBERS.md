@@ -130,4 +130,22 @@ and the gate is `< 1e-12`. `E_heat_phys` and `E_diss_num` accept deposits and re
 
 ## Q register
 
-`fsa_q_bytes(q)` accepts an integer q in 0..10 and returns `16 * 2^q` bytes, which is `2 * 2^q` FP64 complex amplitudes. q = 10 is 16384 bytes. q = -1, 32, and any non-integer (the API is `int`) are rejected before any shift. The test exists because `1 << 32` in C is not a safe way to write `2^32` (BUG-04). No quantum state is simulated.
+`fsa_q_bytes(q)` accepts an integer q in 0..10 and returns `16 * 2^q` bytes, which is `2 * 2^q` FP64 complex amplitudes. q = 10 is 16384 bytes. q = -1, 32, and any non-integer (the API is `int`) are rejected before any shift. The test exists because `1 << 32` in C is not a safe way to write `2^32` (BUG-04). This helper does not allocate a state vector.
+
+## Atlas number modes
+
+These live in `src/atlas.c`. They are not ISA opcodes. Integer DIV by zero still writes 0 unless the VM's `arith_mode` is set to 1.
+
+**Transreal / wheel.** A value is a real, +∞, −∞, or nullity Φ. `1/0 = +∞`, `−2/0 = −∞`, `0/0 = Φ`, `∞ − ∞ = Φ`, `0 · ∞ = Φ`, and Φ absorbs addition and multiplication. Posit NaR (`0x8000`) maps to Φ, and any non-real transreal maps back to NaR. NaR is one point; the wheel keeps three.
+
+**Tropical min-plus.** Addition is `min`, multiplication is `+`. A sentinel at `2^62` is the additive identity. Shortest paths and the Levenshtein recurrence are this semiring. The pairwise checksum of `examples/levenshtein-words.txt` (72 words, 2556 pairs, i < j) is 554324. `kitten`/`sitting` is 3.
+
+**Dual numbers.** `a + bε` with `ε² = 0`. The `ε` part of `x³ − 2x` at `x = 3` is the derivative 25. A central difference at `h = 10⁻⁴` agrees with it to well under `10⁻⁴`. The dual is exact for polynomials; the difference is an approximation.
+
+**Negabinary, base 2i, truncated p-adics.** Negabinary digits are forced into `{0,1}` (C's `%` is not enough). Quater-imaginary uses base −4 on the real part and on `im/2`, plus a fractional digit 2 when the imaginary part is odd (`i = 10.2₂ᵢ`, `4 = 10300₂ᵢ`). All-nines of n digits (n ≤ 18) plus one is 0 mod `10ⁿ`, so that string is −1 in the truncated 10-adics. All-ones of n bits (n ≤ 31) plus one is 0 mod `2ⁿ`.
+
+**Octonions and sedenions.** Built by Cayley–Dickson doubling, integer coefficients. `e₁² = −1`. `(e₁e₂)e₄ ≠ e₁(e₂e₄)`. The sedenion pair `(e₁+e₁₀)(e₅+e₁₄)` is a zero divisor. This is the multiplication table, not a geometric claim about the world.
+
+**Finite surreals and Goodstein.** `fsa` only builds the simplest dyadic strictly between two integers: `{−1|1} = 0`, `{0|1} = 1/2`, `{0|2} = 1`. The proper class of all surreals is not a data structure; see `docs/ATLAS.md`. Goodstein is the hereditary base bump. G(1), G(2), and G(3) reach 0 in 1, 3, and 5 steps. G(4) is not run.
+
+**Landauer.** `k_B T ln 2` at 300 K is about `2.87×10⁻²¹` J/bit. `fsa_landauer_report` returns that number and does not add it to any of the eleven pools. The pools are kilojoule-scale biological accounts; a 10⁻²¹ joule bound is a different unit of claim.

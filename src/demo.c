@@ -288,6 +288,21 @@ int fsa_bench(FILE *out, int markdown) {
     }
     uint64_t t8 = fsa_now_ns();
     double R = 0, gn = 0, sn = 0, sp = fsa_multirate_bench(&R, &gn, &sn);
+    uint64_t lev_sum = 0, tlev0, tlev1;
+    int lev_pairs = 0, lev_words = 0, lev_rc;
+    uint64_t tsec0, tsec1;
+    uint32_t sec_acc = 0;
+    tlev0 = fsa_now_ns();
+    lev_rc = fsa_levenshtein_checksum("examples/levenshtein-words.txt", &lev_sum, &lev_pairs, &lev_words);
+    tlev1 = fsa_now_ns();
+    tsec0 = fsa_now_ns();
+    for (int si = 0; si < 100000; si++) {
+        uint64_t code = fsa_secded_encode((uint32_t)si * 0x9E3779B9u);
+        uint32_t back = 0;
+        fsa_secded_decode(code, &back);
+        sec_acc ^= back;
+    }
+    tsec1 = fsa_now_ns();
     FsaHostInfo host;
     fsa_host_info(&host);
     double ns_scalar = (double)(t1 - t0) / (double)N;
@@ -309,13 +324,25 @@ int fsa_bench(FILE *out, int markdown) {
                 LW, LH, LG, (double)(t8 - t7) / 1e6, (LW * (double)LH * LG) / 1e6);
         fprintf(out, "| multirate microbench | ideal work ratio %.3f, measured speedup %.2fx |\n", R, sp);
         fprintf(out, "| fpga trit add | see `make hw` log; not a sub-ns claim |\n");
+        fprintf(out, "| levenshtein pair sum | %llu over %d pairs (%d words) in %.2f ms, %s |\n",
+                (unsigned long long)lev_sum, lev_pairs, lev_words, (double)(tlev1 - tlev0) / 1e6,
+                (lev_rc == 0 && lev_sum == 554324ull) ? "checksum 554324" : "CHECKSUM FAIL");
+        fprintf(out, "| secded encode+decode | %.1f ns/op (100k), sink %u |\n",
+                (double)(tsec1 - tsec0) / 100000.0, sec_acc);
+        fprintf(out, "| Landauer 300 K | %.3e J/bit, reported bound, not a ledger deposit |\n",
+                fsa_landauer_j(1, 300));
     } else {
         fprintf(out, "dot N=%d scalar %.2f ns  avx2 %.3f ns (%.2f Gmac/s) vnni %s %.3f ns match %d\n",
                 N, ns_scalar, ns_avx, gops_avx, used ? "on" : "off", ns_vnni, savx == sref && sv == sref);
         fprintf(out, "posit16 %.1f ns  philox %.1f ns  life %.2f ms  multirate %.2fx (R=%.3f)\n",
                 (double)(t5 - t4) / 200000.0, (double)(t6 - t5) / 200000.0,
                 (double)(t8 - t7) / 1e6, sp, R);
-        fprintf(out, "sink %lld\n", (long long)(sref ^ o[0] ^ p ^ g0[0]));
+        fprintf(out, "lev sum %llu pairs %d words %d %.2f ms %s\n", (unsigned long long)lev_sum,
+                lev_pairs, lev_words, (double)(tlev1 - tlev0) / 1e6,
+                (lev_rc == 0 && lev_sum == 554324ull) ? "ok" : "FAIL");
+        fprintf(out, "secded %.1f ns  landauer %.3e J/bit\n", (double)(tsec1 - tsec0) / 100000.0,
+                fsa_landauer_j(1, 300));
+        fprintf(out, "sink %lld\n", (long long)(sref ^ o[0] ^ p ^ g0[0] ^ sec_acc));
     }
     fsa_alloc_free(a);
     fsa_alloc_free(b);
