@@ -251,6 +251,12 @@ int main(void) {
 
     CHECK(fsa_atlas_selftest(stderr) == 0);
     CHECK(fsa_hume_selftest(stderr) == 0);
+    CHECK(fsa_soft_selftest(stderr) == 0);
+    CHECK(fsa_assay_selftest(stderr) == 0);
+    CHECK(fsa_hume2_selftest(stderr) == 0);
+    CHECK(fsa_harvest_selftest(stderr) == 0);
+    CHECK(fsa_atlasgap_selftest(stderr) == 0);
+    CHECK(fsa_lineage_selftest(stderr) == 0);
 
     printf("tests failed: %d\n", fails);
     fsa_vm_free(&vm);

@@ -476,4 +476,12 @@ void fsa_hume_bench_line(FILE *out, int markdown);
 /* Verb sub-ISA, soup, feral entropy. See docs/VERBS.md, docs/SOUP.md. */
 #include "fsa_verbs.h"
 
+int fsa_soft_selftest(FILE *err);
+int fsa_assay_selftest(FILE *err);
+int fsa_hume2_selftest(FILE *err);
+int fsa_harvest_selftest(FILE *err);
+int fsa_atlasgap_selftest(FILE *err);
+int fsa_lineage_selftest(FILE *err);
+int fsa_demo_gaps(FILE *out);
+
 #endif

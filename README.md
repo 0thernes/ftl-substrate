@@ -44,6 +44,8 @@ docker run --rm ftl-substrate
 | `ftl demo lev examples/levenshtein.ftl0` | edit distance 3 |
 | `ftl run examples/count.fsa` | r7 = 10 |
 | `ftl schema` | JSON description of the machine |
+| `ftl demo hume` | 1D follow, adaptation, checkpoint hash |
+| `ftl demo gaps` | soft body, assay, router, harvest, atlas gaps, lineage |
 | `ftl bench` | the table below, on your CPU |
 | `ftl demo soup` | lab soup, ledger, decode score |
 | `ftl demo soup --feral` | the same with the hardware entropy journal |
@@ -89,6 +91,7 @@ The Levenshtein interpreter is the reference. It is not competitive with FTL-via
 | `docs/ATLAS.md` | atlas rows: native, simulated, analogue, art, or not computable |
 | `docs/HUMUNCULUS.md` | headless body, policy, and the stage ladder |
 | `docs/CUBE.md` | generated from the v3 cube CSV |
+| `docs/AUDIT_SUBSTRATE.md` | every requirement id, with status and evidence |
 | `sim/` is the C sources under `src/` | VM, numbers, world |
 | `asm/` is `src/asm.c` | assembler and disassembler |
 | `hw/` | Verilog, testbenches, GPU shader |

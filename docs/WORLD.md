@@ -15,14 +15,14 @@ The world is not an operating system. It does not have files, processes, or user
 | M007 | Q ≤ 10 guard | `fsa_q_bytes`; no quantum simulation |
 | M008 | typed organ adapter | creatures have a format tag per layer; not the full `parts()/lesion()` interface |
 | M009 | no cosmetic parts | `fsa_audit_cosmetic` rejects a disconnected probe |
-| M010 | five negative mutants | leak, cosmetic, oracle (`FOOD_X`), frozen, shuffled. Small fixtures, not the full CI gate |
+| M010 | five negative mutants | leak, cosmetic, oracle (`FOOD_X`), frozen, shuffled. `make test` calls the five audits and `fsa_assay_selftest`. That assay is 8 paired seeds and a sign test with Holm, not the spec's N and not a size-matched sham |
 | M011 | chemoton triad | counts A, T, pV. Uptake requires A > 0. Membrane T grows from ATP on gear boundaries. Not Gánti's full stoichiometry |
 | M012 | Michaelis–Menten | `v = Vmax * S / (Km + S)` in integers, so v ≤ Vmax |
 | M013 | three-phase fasting | phase from blood and stores; a separate fixture spares tissue 4.2× when stores can be mobilized (210 vs 50 ticks) |
 | M014 | positive-orthant clamp | z1, z2 ≥ 0, steady error under 1% of setpoint on the fixture in `fsa_antithetic_demo`. This is a clamped integrator plus a partner state, not a proof of Briat perfect adaptation |
 | M015 | TTC foraging | `fsa_ttc_forage` returns true when a falling glucose hits the time-to-crisis threshold. The ring forager uses a direction input, not this scalar, on each tick |
 
-M016 and later (soft hydrostat, XPBD, full sensory bus, the rest of the 825 checks) are roadmap.
+M016 and later are not this sprint. A 6-particle XPBD loop and a four-channel fuse live in `src/softbody.c` and are partial against M021, M022, and M031. The other milestones, and the 825 checks as a suite, are listed one by one in `docs/AUDIT_SUBSTRATE.md`.
 
 ## Tick
 

@@ -6,7 +6,7 @@
 static void usage(void) {
     fprintf(stderr,
             "ftl — FTL Substrate v%s\n"
-            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume|soup [--feral]\n"
+            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume|soup|gaps [--feral]\n"
             "  ftl serve [--port N] [--live] [--seed N] [--replay file.ndjson]\n"
             "  ftl bench [--md]\n"
             "  ftl asm <file.fsa>\n"
@@ -40,6 +40,7 @@ int main(int argc, char **argv) {
             }
             return fsa_demo_soup(stdout, feral, dump);
         }
+        if (strcmp(argv[2], "gaps") == 0) return fsa_demo_gaps(stdout);
         usage();
         return 2;
     }

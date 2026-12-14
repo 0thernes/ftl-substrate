@@ -13,7 +13,9 @@ function Invoke-Native {
         "src/vm.c","src/asm.c","src/compile.c","src/geom.c","src/cog.c","src/hal.c","src/world.c",
         "src/demo.c","src/gpu.c","src/schema.c","src/atlas.c","src/exec.c","src/hume.c",
         "src/feral_shake.c","src/feral_extract.c","src/feral.c","src/verbs.c","src/verbs_body.c",
-        "src/soup.c","src/serve.c","src/visual.c","src/main.c"
+        "src/soup.c","src/serve.c","src/visual.c",
+        "src/softbody.c","src/assay.c","src/hume_next.c","src/harvest.c","src/atlas_gap.c","src/lineage.c",
+        "src/main.c"
     )
     & gcc -std=c11 -O2 -Wall -Wextra -ffp-contract=off -Iinclude -o build/ftl.exe @srcs -lm -lws2_32 -lbcrypt
     if ($LASTEXITCODE -ne 0) { throw "gcc failed" }

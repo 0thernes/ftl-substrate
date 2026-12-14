@@ -163,6 +163,105 @@ A host JIT emits machine code. Silicon microcode is a ROM under an opcode. Neith
 | d7-rowhammer-model | simulated | A caller-supplied byte flips when a hit count reaches a threshold. It does not touch DRAM. |
 | d7-dopant-stuck | analogue | A stuck-at bit on a result word. A model of a transistor fault, not a foundry change. |
 
+## PDF entries after the first catalog
+
+The counts at the top of this file are the locked catalog in `src/atlas.c` (76 rows). The rows below are the PDF's own ids. They do not add catalog rows, and they do not change those counts. A finite demo is named where one exists. A refusal is a status, not a missing page.
+
+### D2.07–D2.14
+
+| id | status | evidence |
+| --- | --- | --- |
+| D2.07 | partial | `tetration` in `src/atlas_gap.c`. Knuth table: 2↑↑2 = 4, 2↑↑3 = 16, 2↑↑4 = 65536, 3↑↑2 = 27. 2↑↑5 and Graham's number return −1. |
+| D2.08 | missing | No ordinal collapsing function. |
+| D2.09 | partial | BB(2), BB(3), BB(4) are native in the catalog (`busy-beaver-2-4`). BB(745) is not run. |
+| D2.10 | missing | The Tarski monster is not constructed. A finite cyclic group is not that group. |
+| D2.11 | partial | Six-term Weierstrass sum. At 0 the sum is 1.96875. Continuity on a 0.001 step is checked. Nowhere-differentiability of the infinite sum is not proved. |
+| D2.12 | partial | Cantor function on the ternary expansion, 24 digits. c(0)=0, c(1)=1, c(1/3) in (0.4, 0.6). |
+| D2.13 | missing | No Berry–Keating operator and no Riemann zeros. |
+| D2.14 | partial | The tetration guard refuses 2↑↑5. That is a bound, not Nelson's predicative arithmetic. |
+
+### D3 entries with no catalog row
+
+Catalog D3 already has linear/affine, Priest LP, Laws of Form, intuitionism, and a HoTT transport analogue. The PDF ids below are the rest.
+
+| id | status | evidence |
+| --- | --- | --- |
+| D3.01 | missing | No incompleteness proof. |
+| D3.02 | missing | No provability logic. |
+| D3.03 | missing | No Berry sentence and no truth predicate. |
+| D3.04 | partial | One node whose only member is itself (`hyperset_loop`). Not Aczel's theory. |
+| D3.05 | partial | The strings `x in y` (stratified) and `x in x` (not) are a syntax check, not NF. |
+| D3.06 | missing | No non-standard model. |
+| D3.07 | missing | No internal set theory. |
+| D3.08 | missing | No Skolem paradox. |
+| D3.09 | missing | No permutation model. |
+| D3.10 | missing | No forcing. |
+| D3.11 | missing | No Reinhardt cardinal and no Laver table. |
+| D3.12 | missing | No absolute infinite. |
+| D3.13 | partial | Priest LP is the catalog row `paraconsistent-lp`. Trivialism is not a mode. |
+| D3.14 | partial | Catalog row `linear-affine`. |
+| D3.15 | partial | Catalog row `intuitionism`. Choice sequences are not built. |
+| D3.16 | missing | No orthomodular lattice. |
+| D3.17 | partial | Catalog row `hott-transport`. Univalence is not implemented. |
+| D3.18 | missing | No Big Five subsystem. |
+| D3.19 | partial | Catalog row `laws-of-form`. |
+
+### D4
+
+| id | status | evidence |
+| --- | --- | --- |
+| D4.01 | not computable | Catalog row `banach-tarski`. Reduced words in F₂ are native (`free-group-words`). They are not a second copy of a solid. |
+| D4.02 | missing | No Vitali set. |
+| D4.03 | missing | No circle-squaring decomposition. |
+| D4.04 | partial | Volume π(1−1/n) stays under π. The lateral-area partial sum grows with the harmonic series (`horn_surface`). |
+| D4.05 | missing | No horned sphere. |
+| D4.06 | missing | No Antoine necklace. |
+| D4.07 | missing | No Lakes of Wada. |
+| D4.08 | missing | No sphere eversion. |
+| D4.09 | missing | No exotic 7-sphere. |
+| D4.10 | missing | No Klein bottle embedding. |
+| D4.11 | missing | No locale. |
+| D4.12 | missing | No indecomposable Banach space. |
+
+### D6
+
+| id | status | evidence |
+| --- | --- | --- |
+| D6.01 | missing | No holography. |
+| D6.02 | simulated | `bekenstein(1,1)` is 2π, about 6.28. Natural units, not a bound on this machine. |
+| D6.03 | missing | No ER=EPR. |
+| D6.04 | missing | No firewall model. |
+| D6.05 | missing | No Hawking–Page transition. |
+| D6.06 | missing | No white hole. |
+| D6.07 | missing | No Gödel metric. |
+| D6.08 | missing | No conformal cyclic cosmology. |
+| D6.09 | missing | No cosmic string. |
+| D6.10 | simulated | `unruh(2π)` is 1. The formula T=a/(2π). Not a detector. |
+| D6.11 | simulated | `casimir(1)` is negative, −π²/(720 a³). Not a lab Casimir force. |
+| D6.12 | missing | No vacuum decay. |
+| D6.13 | partial | Catalog anyon braid is a symmetric-group image, not a quasiparticle. |
+| D6.14 | missing | α is not derived. No lattice-QCD probe. |
+
+### D10, one by one
+
+These are labels for optional experiments. None is a physical claim. `d10_ok` in `src/atlas_gap.c` only locks four arithmetic stand-ins (two clocks, a cancelling pair, a frozen past value, an erasure counter, and a tag sum). The other eight have no code.
+
+| id | name | status | evidence |
+| --- | --- | --- | --- |
+| D10.01 | Chrono-Entropic Compression | missing | no code |
+| D10.02 | Asynchronous Latency | analogue | two counters, 1 and 0.5 per step, differ after 5 steps |
+| D10.03 | Sympathetic Resonance Drift | missing | no code |
+| D10.04 | Retro-Causal Consensus | missing | snapshots reject a bad hash; that is not this framework |
+| D10.05 | Ontological Friction | missing | no code |
+| D10.06 | Parasitic Dimensionality | missing | no code |
+| D10.07 | Recursive Debt | analogue | 3+(−3)=0 |
+| D10.08 | Chronological Crystallization | analogue | a copied value stays 1 after the source becomes 9 |
+| D10.09 | Mnemonic Thermodynamics | analogue | clearing a pattern increments a counter by 1 |
+| D10.10 | Semantic Gravity | missing | no code |
+| D10.11 | Chromatic Syntax | analogue | 1+2=3 |
+| D10.12 | Acoustic Fossilization | missing | no code |
+| D10.13 | Tectonic Solipsism | missing | no code |
+
 ## What is still the old contract
 
 - 64 opcodes, all assigned.
