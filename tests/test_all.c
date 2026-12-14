@@ -250,6 +250,7 @@ int main(void) {
     CHECK(ne == 8);
 
     CHECK(fsa_atlas_selftest(stderr) == 0);
+    CHECK(fsa_hume_selftest(stderr) == 0);
 
     printf("tests failed: %d\n", fails);
     fsa_vm_free(&vm);

@@ -6,7 +6,7 @@ LDFLAGS ?= -lm -lpthread
 
 SRC := src/sha256.c src/philox.c src/posit16.c src/num.c src/dot.c src/dot_avx2.c \
 	src/vm.c src/asm.c src/compile.c src/geom.c src/cog.c src/hal.c src/world.c \
-	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c
+	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c src/hume.c
 OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
 
 .PHONY: all test bench hw demos cube clean
@@ -34,6 +34,7 @@ test: build/test_ftl build/ftl
 	./build/ftl demo geom
 	./build/ftl demo lev examples/levenshtein.ftl0
 	./build/ftl demo atlas
+	./build/ftl demo hume
 
 bench: build/ftl
 	./build/ftl bench

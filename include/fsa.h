@@ -452,4 +452,25 @@ int fsa_rowhammer_model(int hits, int thresh, uint8_t *victim);
 uint32_t fsa_dopant_stuck(uint32_t y, int stuck);
 int fsa_exec_selftest(FILE *err);
 
+/* Humunculus: headless body, policy, and the slow specialists.
+   Inspired by the owner's design study. Not a browser runtime. */
+typedef struct {
+    int reach_n;          /* successes out of 100 unseen episodes */
+    double stuck_mean;
+    double collision_mean;
+    double p95_ms;
+    double miss_rate;
+    int seeds_better;     /* of 5 */
+    double frozen_err[5];
+    double adapted_err[5];
+    int retain_reach;
+    double curve_first, curve_last;
+    char policy_hex[16];
+    double stop_err, follow_err;
+} FsaHumeGates;
+
+int fsa_hume_selftest(FILE *err);
+int fsa_demo_hume(FILE *out);
+void fsa_hume_bench_line(FILE *out, int markdown);
+
 #endif

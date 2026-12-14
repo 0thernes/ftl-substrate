@@ -11,7 +11,7 @@ The core of this stack is not a transformer. A transformer can sit on top as one
 | modern Hopfield | `fsa_hopfield_step`: one softmax settle over at most 32 patterns | X4 | adapter, small |
 | KAN | none | X5 | roadmap |
 | dCaAP | `fsa_dcaap_xor`: an apical bit inverts the basal bit | X6 | adapter. The truth table is the computation Gidon et al. pointed at, not a compartment simulation |
-| active inference | none | X7 | roadmap |
+| active inference | `fsa_hume` factor graph: one sum-product step, variational free energy, expected free energy picks the action. Each evaluation debits ATP | X7 | prototype, two states, not a full Forney graph |
 | VSA / HDC | bind, bundle, permute | X8 | native for bipolar vectors |
 | NCA / chemoton | counters A, T, pV plus a Wang/Life rule | X9 | adapter |
 | JEPA | `fsa_jepa_fit`: linear predictor between two views, latent MSE | not a cube row; it is the world-model shape | prototype, no pixels |

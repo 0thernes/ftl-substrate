@@ -83,7 +83,8 @@ The Levenshtein interpreter is the reference. It is not competitive with FTL-via
 | `docs/COGNITION.md` | which mechanisms exist, with the papers they follow |
 | `docs/LADDER.md` | rungs that already run, and the ones that do not |
 | `docs/HAL.md` | host calls, and the UEFI sketch |
-| `docs/ATLAS.md` | 68 atlas rows: native, simulated, analogue, art, or not computable |
+| `docs/ATLAS.md` | atlas rows: native, simulated, analogue, art, or not computable |
+| `docs/HUMUNCULUS.md` | headless body, policy, and the stage ladder |
 | `docs/CUBE.md` | generated from the v3 cube CSV |
 | `sim/` is the C sources under `src/` | VM, numbers, world |
 | `asm/` is `src/asm.c` | assembler and disassembler |

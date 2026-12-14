@@ -331,6 +331,7 @@ int fsa_bench(FILE *out, int markdown) {
                 (double)(tsec1 - tsec0) / 100000.0, sec_acc);
         fprintf(out, "| Landauer 300 K | %.3e J/bit, reported bound, not a ledger deposit |\n",
                 fsa_landauer_j(1, 300));
+        fsa_hume_bench_line(out, 1);
     } else {
         fprintf(out, "dot N=%d scalar %.2f ns  avx2 %.3f ns (%.2f Gmac/s) vnni %s %.3f ns match %d\n",
                 N, ns_scalar, ns_avx, gops_avx, used ? "on" : "off", ns_vnni, savx == sref && sv == sref);
@@ -342,6 +343,7 @@ int fsa_bench(FILE *out, int markdown) {
                 (lev_rc == 0 && lev_sum == 554324ull) ? "ok" : "FAIL");
         fprintf(out, "secded %.1f ns  landauer %.3e J/bit\n", (double)(tsec1 - tsec0) / 100000.0,
                 fsa_landauer_j(1, 300));
+        fsa_hume_bench_line(out, 0);
         fprintf(out, "sink %lld\n", (long long)(sref ^ o[0] ^ p ^ g0[0] ^ sec_acc));
     }
     fsa_alloc_free(a);

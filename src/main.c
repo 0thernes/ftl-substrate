@@ -6,7 +6,7 @@
 static void usage(void) {
     fprintf(stderr,
             "ftl — FTL Substrate v%s\n"
-            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas [file]\n"
+            "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume [file]\n"
             "  ftl bench [--md]\n"
             "  ftl asm <file.fsa>\n"
             "  ftl run <file.fsa>\n"
@@ -29,6 +29,7 @@ int main(int argc, char **argv) {
         if (strcmp(argv[2], "geom") == 0) return fsa_demo_geom(stdout);
         if (strcmp(argv[2], "lev") == 0) return fsa_demo_lev(stdout, argc > 3 ? argv[3] : 0);
         if (strcmp(argv[2], "atlas") == 0) return fsa_demo_atlas(stdout);
+        if (strcmp(argv[2], "hume") == 0) return fsa_demo_hume(stdout);
         usage();
         return 2;
     }
