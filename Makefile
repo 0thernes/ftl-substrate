@@ -9,7 +9,8 @@ SRC := src/sha256.c src/philox.c src/posit16.c src/num.c src/dot.c src/dot_avx2.
 	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c src/hume.c \
 	src/feral_shake.c src/feral_extract.c src/feral.c src/verbs.c src/verbs_body.c \
 	src/soup.c src/serve.c src/visual.c src/styles.c \
-	src/softbody.c src/assay.c src/hume_next.c src/harvest.c src/atlas_gap.c src/lineage.c
+	src/softbody.c src/assay.c src/hume_next.c src/harvest.c src/atlas_gap.c src/lineage.c \
+	src/climb.c src/hume_rnn.c src/checks.c
 OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
 
 .PHONY: all test bench hw demos cube clean
@@ -44,6 +45,7 @@ test: build/test_ftl build/test_verbs build/ftl
 	./build/ftl demo hume
 	./build/ftl demo soup
 	./build/ftl demo gaps
+	python3 tools/emit_checks.py spec/checks_825.json ./build/ftl docs/CHECKS.md
 
 bench: build/ftl
 	./build/ftl bench

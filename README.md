@@ -46,6 +46,7 @@ docker run --rm ftl-substrate
 | `ftl schema` | JSON description of the machine |
 | `ftl demo hume` | 1D follow, adaptation, checkpoint hash |
 | `ftl demo gaps` | soft body, assay, router, harvest, atlas gaps, lineage |
+| `ftl checks` | oracle lines for the 825-check runner |
 | `ftl bench` | the table below, on your CPU |
 | `ftl demo soup` | lab soup, ledger, decode score |
 | `ftl demo soup --feral` | the same with the hardware entropy journal |

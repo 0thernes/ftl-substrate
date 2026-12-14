@@ -1,0 +1,4952 @@
+[
+ {
+  "id": "RPT-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Recurrent processing",
+  "description": "Signals loop across recurrent local/areal pathways so perceptual state persists and refines after transient stimulus offset (`\u03b4_pair \u2265 0.33` vs feedforward-only ablation)."
+ },
+ {
+  "id": "RPT-2",
+  "suite": "L1_BUTLIN14",
+  "title": "Organised, integrated perception",
+  "description": "Recurrent feedback binds distributed features into figure-ground segregated, conjunctive object representations (`Acc_conj - Acc_ff \u2265 0.15`)."
+ },
+ {
+  "id": "GWT-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Specialist modules",
+  "description": "Multiple quasi-independent specialist subsystems (sensory, memory, visceral, motor) process domain streams in parallel (`modularity Q_mod \u2265 0.35`)."
+ },
+ {
+  "id": "GWT-2",
+  "suite": "L1_BUTLIN14",
+  "title": "Limited-capacity workspace",
+  "description": "Central bottleneck (`K_ws` slots) admits only winning coalitions, producing an **attentional blink maximal at lags 2\u20135 (`100\u2013500 ms` SOA) with lag-1 sparing**."
+ },
+ {
+  "id": "GWT-3",
+  "suite": "L1_BUTLIN14",
+  "title": "Global broadcast",
+  "description": "Workspace ignition broadcasts winning content down-tree to working memory, planning, affect, and motor specialists simultaneously (`\u2265 80%` specialist receiver mutual info lift)."
+ },
+ {
+  "id": "GWT-4",
+  "suite": "L1_BUTLIN14",
+  "title": "State-dependent attention",
+  "description": "Endogenous goals, visceral drives, and current workspace context exert top-down gain modulation over specialist competition and ignition thresholds."
+ },
+ {
+  "id": "HOT-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Generative perception & reality monitoring",
+  "description": "Top-down generative model predicts sensory input and discriminates externally driven signal from endogenous replay/noise (`AUROC \u2265 0.80` vs shuffled monitor)."
+ },
+ {
+  "id": "HOT-2",
+  "suite": "L1_BUTLIN14",
+  "title": "Higher-order meta-representations",
+  "description": "Second-order monitor forms calibrated reliability/belief representations over first-order perceptual and policy states (`ECE \u2264 0.08`, Brier lift vs constant baseline)."
+ },
+ {
+  "id": "HOT-3",
+  "suite": "L1_BUTLIN14",
+  "title": "Belief- & confidence-guided agency",
+  "description": "Higher-order belief updates and calibrated confidence causally arbitrate pragmatic action, active epistemic scanning, and low-confidence opt-out."
+ },
+ {
+  "id": "HOT-4",
+  "suite": "L1_BUTLIN14",
+  "title": "Sparse & smooth quality space",
+  "description": "Perceptual and affective states occupy a structured metric similarity manifold where representational distances systematically predict behavioral generalization (`Spearman \u03c1 \u2265 0.65`)."
+ },
+ {
+  "id": "AST-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Attention schema",
+  "description": "Internal predictive schema tracks, forecasts, and stabilizes the organism's own attentional state (and models conspecific gaze rays when social)."
+ },
+ {
+  "id": "PP-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Predictive processing",
+  "description": "Hierarchical generative layers predict lower-level activity and update beliefs/weights via precision-weighted prediction errors (`residual drop \u2265 30%`)."
+ },
+ {
+  "id": "AE-1",
+  "suite": "L1_BUTLIN14",
+  "title": "Instrumental agency",
+  "description": "Acquires action-outcome contingencies from closed-loop feedback and immediately re-selects policies upon outcome devaluation (`0-trial` revaluation shift)."
+ },
+ {
+  "id": "AE-2",
+  "suite": "L1_BUTLIN14",
+  "title": "Embodied forward self-model",
+  "description": "Sensorimotor efference-copy forward model predicts self-generated sensory consequences and separates own motion from exogenous perturbation (`reafference cancel \u2265 70%`)."
+ },
+ {
+  "id": "F1",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Creativity machine (Thaler)",
+  "description": "Keyed stochastic/REM perturbation generator paired with an internal world-model plausibility & homeostatic value critic discovering novel valid policies."
+ },
+ {
+  "id": "F2",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Integrated Information Motivation / Forked-Snapshot PCI*",
+  "description": "Evaluates joint integration and differentiation via Casali-style **forked-snapshot perturbational Lempel-Ziv complexity (`PCI*`)**\u2014explicitly avoiding intractable `O(2^N)` exact IIT `\u03a6` claims."
+ },
+ {
+  "id": "F3",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Active inference (Friston)",
+  "description": "Policy selection jointly minimizes expected homeostatic divergence (pragmatic risk) and model parameter/state ambiguity (urgency-gated epistemic gain)."
+ },
+ {
+  "id": "F4",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Attention Schema Theory (Graziano)",
+  "description": "Endogenous schema forecasts own attentional transitions and projects peer attentional vectors to predict social competition/cooperation."
+ },
+ {
+  "id": "F5",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Oscillatory phase / traveling-wave routing",
+  "description": "Distributed specialist spheres coordinate communication-through-coherence via PV+ phase-locked gamma windows and cortical traveling waves."
+ },
+ {
+  "id": "F6",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Unlimited Associative Learning (UAL, Ginsburg & Jablonka)",
+  "description": "Demonstrates compound cross-modal feature binding, trace conditioning across silent temporal gaps, and flexible second-order/reversal learning."
+ },
+ {
+  "id": "F7",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Sensorimotor contingency mastery (O'Regan & No\u00eb)",
+  "description": "Learns lawful action-to-sensation Jacobians across soft-body posture shifts and land/water medium transitions."
+ },
+ {
+  "id": "F8",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Projective egocentric perspective (Rudrauf)",
+  "description": "Projects multisensory landmarks and visceral valence into a unified 3D egocentric reference frame supporting detour viewpoint transformation."
+ },
+ {
+  "id": "F9",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Conscious Turing Machine (Blum & Blum)",
+  "description": "Explicit `O(log M_mod)` up-tree competitive chunk tournament with threshold ignition and `O(1)`-hop down-tree broadcast to all specialists."
+ },
+ {
+  "id": "F10",
+  "suite": "L2_FRAMEWORKS10",
+  "title": "Butlin-14 Indicator Profile Scorecard",
+  "description": "Reports the 6-family profile vector `{RPT: x/2, GWT: x/4, HOT: x/4, AST: x/1, PP: x/1, AE: x/2}` plus an optional `14/14` full-suite milestone badge (never conflating distinct theories)."
+ },
+ {
+  "id": "CQM01",
+  "suite": "L3_CQM25",
+  "title": "Heredity",
+  "description": "Offspring inherit genomic/epigenetic parameters and exhibit positive parent-offspring trait heritability (`h\u00b2 > 0.25` above random population draw)."
+ },
+ {
+  "id": "CQM02",
+  "suite": "L3_CQM25",
+  "title": "Open-endedness",
+  "description": "Lineages exhibit non-saturating growth in held-out behavioral niche competence and interaction complexity significantly exceeding neutral-mutation drift controls."
+ },
+ {
+  "id": "CQM03",
+  "suite": "L3_CQM25",
+  "title": "Ecological coupling",
+  "description": "Births, carrying capacity, and survival depend strictly on conserved dome primary production, grazing depletion, and detritus mineralization."
+ },
+ {
+  "id": "CQM04",
+  "suite": "L3_CQM25",
+  "title": "Adaptive morphology",
+  "description": "Heritable soft-body geometry, compliance, and chamber traits trade off energetically across distinct physical niches (`2-niche` fitness crossover)."
+ },
+ {
+  "id": "CQM05",
+  "suite": "L3_CQM25",
+  "title": "Embodied thermodynamic consistency",
+  "description": "11-pool compensated `FP64` ledger closes (`|\u0394E| / (E_0 + E_in,cum) < 1e-12`), `E_diss_num \u2265 0`, and internal ATP/fuel state causally drives behavior."
+ },
+ {
+  "id": "CQM06",
+  "suite": "L3_CQM25",
+  "title": "Perceptual integration",
+  "description": "Multimodal sensory fusion outperforms best unimodal ablation under matched channel noise (`\u03b4_pair \u2265 0.33`)."
+ },
+ {
+  "id": "CQM07",
+  "suite": "L3_CQM25",
+  "title": "Within-lifetime learning",
+  "description": "Online synaptic/state plasticity measurably improves survival and net kJ intake over weight-frozen genetic clones on identical locked seeds."
+ },
+ {
+  "id": "CQM08",
+  "suite": "L3_CQM25",
+  "title": "Continual retention",
+  "description": "Metaplastic cascade consolidation retains Task-A survival competence (`LCB_95% > -0.05`) after acquiring sequential Task-B/C contingencies."
+ },
+ {
+  "id": "CQM09",
+  "suite": "L3_CQM25",
+  "title": "Causal interoceptive model",
+  "description": "Internal visceral forward model forecasts blood/store trajectories and initiates corrective foraging/shade action prior to homeostatic deficit."
+ },
+ {
+  "id": "CQM10",
+  "suite": "L3_CQM25",
+  "title": "Autonomous goal regulation",
+  "description": "Maintains blood glucose, core temperature, and osmolarity within viable bounds via self-selected meal termination, rest, and microclimate choice."
+ },
+ {
+  "id": "CQM11",
+  "suite": "L3_CQM25",
+  "title": "Multi-step planning",
+  "description": "Internal latent rollout or Riemannian geodesic search selects hazard-avoiding detours over myopic Euclidean greedy trajectories."
+ },
+ {
+  "id": "CQM12",
+  "suite": "L3_CQM25",
+  "title": "Compositional transfer",
+  "description": "Recombines factorized learned cue/action primitives to solve held-out compound contingencies zero-shot (`Acc \u2265 0.75` vs `\u2264 0.40` tabular control)."
+ },
+ {
+  "id": "CQM13",
+  "suite": "L3_CQM25",
+  "title": "Metacognition",
+  "description": "Calibrated uncertainty estimate gates active scanning and trap opt-out (direct cross-suite mirror of `HOT-2`; tracked once in de-duplicated tallies)."
+ },
+ {
+  "id": "CQM14",
+  "suite": "L3_CQM25",
+  "title": "Costly signalling game",
+  "description": "Senders pay proportional ATP to emit condition/alarm signals and receivers decode them above phase-shuffled stream controls."
+ },
+ {
+  "id": "CQM15",
+  "suite": "L3_CQM25",
+  "title": "Autopoietic boundary",
+  "description": "Actively synthesizes membrane lipid `T`, pumps ions against osmotic lysis, and clots physical punctures (`SOFT17`, `SOFT21`)."
+ },
+ {
+  "id": "CQM16",
+  "suite": "L3_CQM25",
+  "title": "Proactive self-maintenance",
+  "description": "Acquires enthalpy, water, precursors, and thermal shelter ahead of lethal physiological thresholds (`TTC` margin > 0)."
+ },
+ {
+  "id": "CQM17",
+  "suite": "L3_CQM25",
+  "title": "Closed-loop homeostasis",
+  "description": "Autonomic and endocrine feedback loops reject step disturbances in fuel, O2, and pH with bounded settling time."
+ },
+ {
+  "id": "CQM18",
+  "suite": "L3_CQM25",
+  "title": "Structural resilience",
+  "description": "Recovers viable foraging and homeostasis (`\u2265 70%` intact lifespan) following `20%` random synapse loss or peripheral lobe trauma."
+ },
+ {
+  "id": "CQM19",
+  "suite": "L3_CQM25",
+  "title": "Recurrent persistence",
+  "description": "Maintains task-relevant working state across stimulus-free delays via recurrent dynamics (direct mirror of `RPT-1`)."
+ },
+ {
+  "id": "CQM20",
+  "suite": "L3_CQM25",
+  "title": "Workspace broadcast",
+  "description": "Capacity-limited ignition broadcasts winning coalitions across specialist spheres (direct mirror of `GWT-3`)."
+ },
+ {
+  "id": "CQM21",
+  "suite": "L3_CQM25",
+  "title": "Non-circular integration",
+  "description": "Perturbational complexity `PCI*` drops significantly under inter-module cut or NREM synchrony (direct mirror of `F2`)."
+ },
+ {
+  "id": "CQM22",
+  "suite": "L3_CQM25",
+  "title": "Common-currency valence",
+  "description": "Unified affective arbitration trades off caloric payoff against nociceptive damage and predation risk."
+ },
+ {
+  "id": "CQM23",
+  "suite": "L3_CQM25",
+  "title": "Substrate pluralism",
+  "description": "Canonical `.alifebin` organism snapshot restores and executes consistently across CPU, WASM, and headless CI runtimes."
+ },
+ {
+  "id": "CQM24",
+  "suite": "L3_CQM25",
+  "title": "Deterministic reproducibility",
+  "description": "Identical seed + Tier-1 config yields bit-exact SHA-256 state hash; perturbing any declared causal part diverges trajectory `> \u03b5_noise` in its active regime."
+ },
+ {
+  "id": "CQM25",
+  "suite": "L3_CQM25",
+  "title": "Competence-validated scale",
+  "description": "Scaling neural/morphological capacity produces statistically significant competence lift over a tuned `Competent Simple Baseline` on complex tasks."
+ },
+ {
+  "id": "F-001",
+  "suite": "L4_FREAK100",
+  "title": "Sparse expansion layer (granule-like)",
+  "description": "Random fan-out `D -> 10D` plus `2%` k-WTA threshold rendering nonlinear XOR linearly separable."
+ },
+ {
+  "id": "F-002",
+  "suite": "L4_FREAK100",
+  "title": "Vector-symbolic binding (MAP)",
+  "description": "Elementwise product of bipolar `(+1/-1)` module hypervectors injected into associative cortex."
+ },
+ {
+  "id": "F-003",
+  "suite": "L4_FREAK100",
+  "title": "Holographic reduced representations",
+  "description": "Circular-convolution role-filler binding (`FFT` or permutation) into fixed-width `D_lat` vectors."
+ },
+ {
+  "id": "F-004",
+  "suite": "L4_FREAK100",
+  "title": "Gamma-phase coincidence binding",
+  "description": "Features spiking within one `5\u201315 ms` PV+ gamma window trigger coincidence-detecting readout cells."
+ },
+ {
+  "id": "F-005",
+  "suite": "L4_FREAK100",
+  "title": "Theta-gamma phase multiplexing",
+  "description": "4\u20137 ordered working-memory items maintained in distinct gamma subcycles nested inside one theta wave."
+ },
+ {
+  "id": "F-006",
+  "suite": "L4_FREAK100",
+  "title": "Shunting-inhibition XOR",
+  "description": "Divisive dendritic conductance `I_exc / (g_leak + g_shunt)` peaks on single inputs and attenuates on joint drive."
+ },
+ {
+  "id": "F-007",
+  "suite": "L4_FREAK100",
+  "title": "Single-neuron dCaAP XOR",
+  "description": "Human L2/3-inspired apical calcium potential peaking near threshold and attenuating on stronger dual input (Gidon et al. 2020)."
+ },
+ {
+  "id": "F-008",
+  "suite": "L4_FREAK100",
+  "title": "Gain-field coordinate transform",
+  "description": "Posture/gaze signal multiplicatively modulates sensory tuning curves to map retinotopic to body-centric space."
+ },
+ {
+  "id": "F-009",
+  "suite": "L4_FREAK100",
+  "title": "Sigma-pi dendritic branch clusters",
+  "description": "Local synaptic products along individual dendritic branches summed at soma for conjunctive cue detection."
+ },
+ {
+  "id": "F-010",
+  "suite": "L4_FREAK100",
+  "title": "Mixed-selectivity random reservoir",
+  "description": "Fixed contractive nonlinear projections (`\u2016W\u2016_2 \u2264 0.99`) yielding high linear-readout shatter dimensionality."
+ },
+ {
+  "id": "F-011",
+  "suite": "L4_FREAK100",
+  "title": "Low-rank tensor-product binding",
+  "description": "Rank-`r` outer-product factorization `Sum_{i=1..r} (u_i \u2297 v_i)` avoiding full `O(D_lat\u00b2)` Kronecker blowup."
+ },
+ {
+  "id": "F-012",
+  "suite": "L4_FREAK100",
+  "title": "Conjunctive CA3 place-cue cells",
+  "description": "Sparse recurrent autoassociative units firing selectively only when spatial bump and sensory cue co-occur."
+ },
+ {
+  "id": "F-013",
+  "suite": "L4_FREAK100",
+  "title": "L5 burst-event multiplexing",
+  "description": "Somatic event rate transmits basal feedforward input while high-frequency burst fraction encodes apical feedback."
+ },
+ {
+  "id": "F-014",
+  "suite": "L4_FREAK100",
+  "title": "Time-to-first-spike (TTFS) coding",
+  "description": "Stronger inputs cross threshold earlier in phase, encoding continuous rank-order intensity in 1 spike/unit."
+ },
+ {
+  "id": "F-015",
+  "suite": "L4_FREAK100",
+  "title": "Spiking LTC (sLTC) adaptive units",
+  "description": "Input-modulated liquid conductance warps membrane `\u03c4(x)` inside event-driven spiking units (Vanhalle & Gielen 2025)."
+ },
+ {
+  "id": "F-016",
+  "suite": "L4_FREAK100",
+  "title": "Bounded local multirate substepping",
+  "description": "Fast contact/membrane stiffness transients refine locally (`K_iter \u2264 8`) under conservative flux handoff."
+ },
+ {
+  "id": "F-017",
+  "suite": "L4_FREAK100",
+  "title": "Population dither quantization smoothing",
+  "description": "Keyed independent subthreshold noise linearizes population transfer across coarse `int4`/`b1.58` thresholds."
+ },
+ {
+  "id": "F-018",
+  "suite": "L4_FREAK100",
+  "title": "Hybrid graded + spike transmission",
+  "description": "Local gap/graded synapses transmit continuous somatic `V_m` alongside discrete long-range axonal spikes."
+ },
+ {
+  "id": "F-019",
+  "suite": "L4_FREAK100",
+  "title": "Liquid state machine (LSM) spiking pool",
+  "description": "Contractive excitable spiking reservoir mapping temporal input streams into linearly separable states."
+ },
+ {
+  "id": "F-020",
+  "suite": "L4_FREAK100",
+  "title": "FORCE-stabilized echo-state readout",
+  "description": "Low-rank recursive least-squares readout feedback tames chaotic-edge continuous reservoir trajectories."
+ },
+ {
+  "id": "F-021",
+  "suite": "L4_FREAK100",
+  "title": "Polychronous axonal-delay groups",
+  "description": "Time-locked spike cascades emerging from heterogeneous integer 3D conduction delays + STDP."
+ },
+ {
+  "id": "F-022",
+  "suite": "L4_FREAK100",
+  "title": "Resonate-and-fire damped oscillators",
+  "description": "2D coupled subthreshold variables resonating selectively to matched environmental vibration/call frequencies."
+ },
+ {
+  "id": "F-023",
+  "suite": "L4_FREAK100",
+  "title": "Precision-weighted predictive hierarchy",
+  "description": "Top-down generative predictions cancel expected sensory input; learned inverse-variance weights residuals."
+ },
+ {
+  "id": "F-024",
+  "suite": "L4_FREAK100",
+  "title": "Precision-driven metacognitive opt-out",
+  "description": "Sensory/world-model precision feeds `HOT-2` confidence to trigger active scanning or high-risk trap opt-out."
+ },
+ {
+  "id": "F-025",
+  "suite": "L4_FREAK100",
+  "title": "Interoceptive active inference",
+  "description": "Visceral hunger, osmoregulation, and thermal drives arise from precision-weighted errors against homeostatic priors."
+ },
+ {
+  "id": "F-026",
+  "suite": "L4_FREAK100",
+  "title": "Urgency-gated expected free energy",
+  "description": "Scores rollout policies by homeostatic utility plus survival-margin-gated epistemic information gain."
+ },
+ {
+  "id": "F-027",
+  "suite": "L4_FREAK100",
+  "title": "Apical-minus-basal local error",
+  "description": "Apical predictive expectation subtracted locally from basal sensory drive to guide non-BPTT weight updates."
+ },
+ {
+  "id": "F-028",
+  "suite": "L4_FREAK100",
+  "title": "Glucose time-to-collision (TTC) drive",
+  "description": "Forecasts time-to-hypoglycemia `(Glc - Glc_crit) / max(\u03b5, -dGlc/dt)` to forage prior to energy crisis."
+ },
+ {
+  "id": "F-029",
+  "suite": "L4_FREAK100",
+  "title": "Adaptive interoceptive precision gate",
+  "description": "Calibrated visceral forecast accuracy scales how strongly anticipated deficits override immediate sensory lures."
+ },
+ {
+  "id": "F-030",
+  "suite": "L4_FREAK100",
+  "title": "Integral-feedback glycemic clamp",
+  "description": "Time-integrated blood-glucose error drives insulin/glucagon balance to eliminate steady-state offset."
+ },
+ {
+  "id": "F-031",
+  "suite": "L4_FREAK100",
+  "title": "Antithetic biomolecular integral motif",
+  "description": "Non-negative species `z_1, z_2 \u2265 0` (`\u017c_1 = \u03bc - \u03b7 z_1 z_2`, `\u017c_2 = \u03b8 x - \u03b7 z_1 z_2`) with zero dilution & dual-rail actuation achieving exact adaptation (Briat et al. 2016)."
+ },
+ {
+  "id": "F-032",
+  "suite": "L4_FREAK100",
+  "title": "Three-timescale satiation cascade",
+  "description": "Fast mechanosensitive gut stretch -> medium CCK -> slow systemic leptin/GLP-1 meal termination."
+ },
+ {
+  "id": "F-033",
+  "suite": "L4_FREAK100",
+  "title": "Circadian & seasonal rheostasis",
+  "description": "Smoothly shifts lipid/thermal set-points across photoperiod cycles to pre-accumulate winter reserves."
+ },
+ {
+  "id": "F-034",
+  "suite": "L4_FREAK100",
+  "title": "Workload organ hypertrophy/atrophy",
+  "description": "Sustained mechanical or metabolic demand scales muscle/gill capacity within life at booked amino/ATP cost."
+ },
+ {
+  "id": "F-035",
+  "suite": "L4_FREAK100",
+  "title": "Sub-lethal hormetic conditioning",
+  "description": "Mild toxin or thermal challenge upregulates CYP/chaperone capacity, reducing damage on subsequent acute shock."
+ },
+ {
+  "id": "F-036",
+  "suite": "L4_FREAK100",
+  "title": "Allostatic wear-and-tear integrator",
+  "description": "Chronic stress-axis activation accumulates physiological strain that elevates repair cost and senescence rate."
+ },
+ {
+  "id": "F-037",
+  "suite": "L4_FREAK100",
+  "title": "Uncoupled thermogenic heat valve",
+  "description": "Regulated proton-leak thermogenesis converts lipid stores directly into `E_heat_phys` in cold microclimates."
+ },
+ {
+  "id": "F-038",
+  "suite": "L4_FREAK100",
+  "title": "Astrocyte glycogen-lactate buffer",
+  "description": "Glial glycogen reserve fuels intense local cortical spike bursts and recharges during quiet wake/NREM."
+ },
+ {
+  "id": "F-039",
+  "suite": "L4_FREAK100",
+  "title": "Tripartite astrocyte Ca2+ LTP gate",
+  "description": "Long-term synaptic potentiation requires coincidence of synaptic eligibility with slow glial `Ca\u00b2\u207a` elevation."
+ },
+ {
+  "id": "F-040",
+  "suite": "L4_FREAK100",
+  "title": "Gap-junction glial working memory",
+  "description": "Diffusively coupled astrocyte calcium syncytium bridges multi-second silent trace-conditioning intervals."
+ },
+ {
+  "id": "F-041",
+  "suite": "L4_FREAK100",
+  "title": "Neuromodulator-gated specialist router",
+  "description": "Tonic `DA, NE, 5-HT, ACh` concentrations re-weight Mixture-of-Specialists routing gains without weight churn."
+ },
+ {
+  "id": "F-042",
+  "suite": "L4_FREAK100",
+  "title": "Locus-coeruleus (NE) gain reset",
+  "description": "Phasic `NE` sharpens exploit gain; sustained high tonic `NE` flattens policy temperature to escape depleted patches."
+ },
+ {
+  "id": "F-043",
+  "suite": "L4_FREAK100",
+  "title": "ACh expected vs NE unexpected uncertainty",
+  "description": "`ACh` tracks known observation noise within a regime; `NE` spikes on abrupt latent world-rule switches."
+ },
+ {
+  "id": "F-044",
+  "suite": "L4_FREAK100",
+  "title": "Serotonergic temporal horizon scaling",
+  "description": "Precursor-backed tonic `5-HT` increases effective discount factor `\u03b3` so replete organisms wait for delayed rewards."
+ },
+ {
+  "id": "F-045",
+  "suite": "L4_FREAK100",
+  "title": "Diffusive neuropeptide mood field",
+  "description": "Slow extracellular peptide half-lives (`minutes`) bias defensive vs affiliative circuit tone with zero point wires."
+ },
+ {
+  "id": "F-046",
+  "suite": "L4_FREAK100",
+  "title": "Size-scaled microglial NREM pruning",
+  "description": "Complement-tagged low-utility synapses are pruned in NREM **proportionally to current post-natal synapse count**."
+ },
+ {
+  "id": "F-047",
+  "suite": "L4_FREAK100",
+  "title": "Size-scaled NREM SHY renormalization",
+  "description": "Multiplicative slow-wave weight downscaling preserves relative learned ranks while preventing daytime saturation."
+ },
+ {
+  "id": "F-048",
+  "suite": "L4_FREAK100",
+  "title": "Evolvable ABCD local Hebbian rule",
+  "description": "Heritable regional coefficients `\u0394w = \u03b7(A\u00b7pre + B\u00b7post + C\u00b7pre\u00b7post + D)\u00b7mod` bounded by `\u2016W\u2016_2 \u2264 0.99`."
+ },
+ {
+  "id": "F-049",
+  "suite": "L4_FREAK100",
+  "title": "Behavioral time-scale plasticity (BTSP)",
+  "description": "Apical dendritic plateau potential retroactively writes one-shot episodic associations across `1\u20135 s` traces (Bittner et al. 2017)."
+ },
+ {
+  "id": "F-050",
+  "suite": "L4_FREAK100",
+  "title": "Bounded sparse 3-factor eligibility",
+  "description": " Circular-buffered active `pre \u00d7 post` tags (`\u2264 5%` synapses) converted to `\u0394w` on delayed neuromodulator arrival."
+ },
+ {
+  "id": "F-051",
+  "suite": "L4_FREAK100",
+  "title": "Symmetric e-prop spiking gradients",
+  "description": "Forward-propagated local eligibility vectors approximate recurrent SNN credit assignment in `O(E_syn)` memory (Bellec et al. 2020)."
+ },
+ {
+  "id": "F-052",
+  "suite": "L4_FREAK100",
+  "title": "Sliding-threshold BCM homeostasis",
+  "description": "Postsynaptic firing-rate EMA shifts LTP/LTD crossover threshold to stabilize feature selectivity."
+ },
+ {
+  "id": "F-053",
+  "suite": "L4_FREAK100",
+  "title": "Fan-in normalized UAL updates",
+  "description": "Normalizes associative weight increments by active cue L1 norm so compound cues do not overshoot singletons."
+ },
+ {
+  "id": "F-054",
+  "suite": "L4_FREAK100",
+  "title": "Fusi multi-state cascade synapses",
+  "description": "Discrete metaplastic biochemical depth states yield power-law memory retention against catastrophic forgetting."
+ },
+ {
+  "id": "F-055",
+  "suite": "L4_FREAK100",
+  "title": "Keyed node-perturbation credit",
+  "description": "Correlates keyed exploratory somatic conductances with global reward-prediction error for gradient-free motor tuning."
+ },
+ {
+  "id": "F-056",
+  "suite": "L4_FREAK100",
+  "title": "Broadcast feedback alignment",
+  "description": "Fixed contractive random top-down error projections drive multi-layer credit without symmetric weight transpose."
+ },
+ {
+  "id": "F-057",
+  "suite": "L4_FREAK100",
+  "title": "F\u00f6ldi\u00e1k Hebbian/anti-Hebbian whitening",
+  "description": "Feedforward excitation + plastic lateral inhibition decorrelates redundant multimodal sensory channels."
+ },
+ {
+  "id": "F-058",
+  "suite": "L4_FREAK100",
+  "title": "Coordinate CPPN bauplan generator",
+  "description": "Compact coordinate network evaluated at Gear-4 developmental milestones to paint symmetric body/brain priors."
+ },
+ {
+  "id": "F-059",
+  "suite": "L4_FREAK100",
+  "title": "Gene-regulatory-network (GRN) cleavage",
+  "description": "Small TF interaction matrix (`16\u201364` genes) governs mitotic differentiation, chamber count, and receptor density."
+ },
+ {
+  "id": "F-060",
+  "suite": "L4_FREAK100",
+  "title": "Co-evolved regional plasticity rates",
+  "description": "Genomic neuromodulator gains and regional learning-rate schedules co-adapt alongside soft morphology."
+ },
+ {
+  "id": "F-061",
+  "suite": "L4_FREAK100",
+  "title": "Store- & crowding-gated fecundity",
+  "description": "Autonomous budding/oviposition requires surplus maternal lipid stores and non-saturated local carrying capacity."
+ },
+ {
+  "id": "F-062",
+  "suite": "L4_FREAK100",
+  "title": "Compensated First-Law maternal provisioning",
+  "description": "Exact `FP64` enthalpy transfer from parent `E_stores` into egg yolk `E_stores` + transfer heat (`|\u0394E| < 1e-12`)."
+ },
+ {
+  "id": "F-063",
+  "suite": "L4_FREAK100",
+  "title": "Degenerate repertoire group selection",
+  "description": "Structurally distinct micro-circuits compete for trophic maintenance while serving overlapping survival functions."
+ },
+ {
+  "id": "F-064",
+  "suite": "L4_FREAK100",
+  "title": "Genomic bottleneck innate motifs",
+  "description": "Compressing connectome rules (`< 1 KB` genome -> `> 500K` synapses) forces reusable innate sensorimotor priors."
+ },
+ {
+  "id": "F-065",
+  "suite": "L4_FREAK100",
+  "title": "Turing reaction-diffusion patterning",
+  "description": "Coupled activator-inhibitor PDEs self-organize somatotopic columns and cryptic skin pigmentation."
+ },
+ {
+  "id": "F-066",
+  "suite": "L4_FREAK100",
+  "title": "Gap-junction bioelectric shape memory",
+  "description": "Tissue-wide `V_mem` depolarization gradient stores anterior-posterior anatomical target polarity across injury."
+ },
+ {
+  "id": "F-067",
+  "suite": "L4_FREAK100",
+  "title": "Decay-bounded famine epigenetics",
+  "description": "Maternal starvation sets reversible chromatin-like metabolic thrift marks decaying within `1\u20132` replete generations."
+ },
+ {
+  "id": "F-068",
+  "suite": "L4_FREAK100",
+  "title": "Recorded QRNG / Philox entropy stream",
+  "description": "Immutable recorded hardware QRNG `.sensorlog` (or `Philox4x32-10`) drives exploration; benchmarked vs matched PRNG."
+ },
+ {
+  "id": "F-069",
+  "suite": "L4_FREAK100",
+  "title": "State-dependent parametric weight noise",
+  "description": "Learnable exploration variance shrinks automatically as local prediction residuals converge."
+ },
+ {
+  "id": "F-070",
+  "suite": "L4_FREAK100",
+  "title": "Heavy-tailed L\u00e9vy-walk search",
+  "description": "Truncated power-law run lengths (`\u03bc \u2248 2.0`) accelerate sparse resource patch discovery when local odor vanishes."
+ },
+ {
+  "id": "F-071",
+  "suite": "L4_FREAK100",
+  "title": "Langevin membrane posterior sampling",
+  "description": "Keyed stochastic drift-diffusion dynamics sample multi-modal latent world interpretations under ambiguity."
+ },
+ {
+  "id": "F-072",
+  "suite": "L4_FREAK100",
+  "title": "Capped superposition option register",
+  "description": "Coherent sub-register (`0 \u2264 Q \u2264 8` inside global `Q \u2264 10` cap) interferes action amplitudes; **must beat equal-param classical `SO(2)^Q` control**."
+ },
+ {
+  "id": "F-073",
+  "suite": "L4_FREAK100",
+  "title": "Chaotic itinerancy attractor hopping",
+  "description": "Weakly unstable deterministic low-dimensional trajectories visit candidate behavioral modes without external noise."
+ },
+ {
+  "id": "F-074",
+  "suite": "L4_FREAK100",
+  "title": "Ising/Hopfield instinct relaxation",
+  "description": "Bounded `4-step` spin-glass settling snaps ambiguous predator cues onto low-latency defensive reflexes."
+ },
+ {
+  "id": "F-075",
+  "suite": "L4_FREAK100",
+  "title": "Subthreshold stochastic resonance",
+  "description": "Calibrated background membrane noise lifts weak subthreshold plume/vibration cues into detectable spike timing."
+ },
+ {
+  "id": "F-076",
+  "suite": "L4_FREAK100",
+  "title": "12-Organ closed-loop sensorimotor brain",
+  "description": "Causally wired sensory bus, Hopfield CA3, world model, critic, workspace, affect, brainstem Ring-0, and CPG ganglia."
+ },
+ {
+  "id": "F-077",
+  "suite": "L4_FREAK100",
+  "title": "Predictor-residual metacognitive critic",
+  "description": "World-model prediction residual variance feeds `HOT-2` uncertainty directly without oracle labels."
+ },
+ {
+  "id": "F-078",
+  "suite": "L4_FREAK100",
+  "title": "Cerebellar forward-cancellation sidecar",
+  "description": "Granule sparse expansion + Purkinje error-driven LTD cancels sensory delay and self-reafference."
+ },
+ {
+  "id": "F-079",
+  "suite": "L4_FREAK100",
+  "title": "Striatal D1/D2/STN action race gate",
+  "description": "Direct (`Go`), indirect (`NoGo`), and hyperdirect (`STN` global pause) channels arbitrate specialist motor bids."
+ },
+ {
+  "id": "F-080",
+  "suite": "L4_FREAK100",
+  "title": "Parallel column reference-frame voting",
+  "description": "Cortical-like sensorimotor columns track object-centric pose hypotheses and reach lateral consensus."
+ },
+ {
+  "id": "F-081",
+  "suite": "L4_FREAK100",
+  "title": "Fast Workspace + slow reservoir shadow",
+  "description": "Low-capacity `20 Hz` global broadcast paired with a high-dimensional slow unconscious echo reservoir."
+ },
+ {
+  "id": "F-082",
+  "suite": "L4_FREAK100",
+  "title": "Dual-hemisphere callosal consensus",
+  "description": "Exploit-specialized and novelty-monitoring sub-spheres coordinate across bandwidth-capped callosal fibers."
+ },
+ {
+  "id": "F-083",
+  "suite": "L4_FREAK100",
+  "title": "Mushroom-body Kenyon valence sidecar",
+  "description": "Clean-slate `2%` sparse SDR expansion (**engineering choice inspired by `5\u201310%` fly Kenyon odor sparsity**, Aso et al. 2014) + DA compartment tagging."
+ },
+ {
+  "id": "F-084",
+  "suite": "L4_FREAK100",
+  "title": "Octopus-inspired brachial arm autonomy",
+  "description": "**`~2/3` of total neurons** reside in distributed soft-limb cords (Hochner 2012), solving local wrapping & compliance without central lag."
+ },
+ {
+  "id": "F-085",
+  "suite": "L4_FREAK100",
+  "title": "Algebraic VSA episodic hippocampus",
+  "description": "Binds `(Place \u2297 Cue \u2297 Outcome)` into one queryable hyperdimensional vector supporting cue/place unbinding."
+ },
+ {
+  "id": "F-086",
+  "suite": "L4_FREAK100",
+  "title": "Visceral-to-cortical gain hypernetwork",
+  "description": "Slow endocrine/visceral vector generates low-rank multiplicative gain masks for fast sensorimotor spheres."
+ },
+ {
+  "id": "F-087",
+  "suite": "L4_FREAK100",
+  "title": "Decaying outer-product fast weights",
+  "description": "Short-lived Hebbian scratchpad matrix `A(t)` binds temporary relational variables within multi-step episodes."
+ },
+ {
+  "id": "F-088",
+  "suite": "L4_FREAK100",
+  "title": "Phase-coincidence spike routing",
+  "description": "Query-key spike phase alignment gates value packet transfer across hub bottlenecks without dense softmax."
+ },
+ {
+  "id": "F-089",
+  "suite": "L4_FREAK100",
+  "title": "Modern continuous Hopfield settling",
+  "description": "Log-sum-exp energy landscape retrieves sharp full-episode latents from `\u2265 50%` masked cues in `\u2264 3` steps."
+ },
+ {
+  "id": "F-090",
+  "suite": "L4_FREAK100",
+  "title": "Tolman-Eichenbaum factorized map",
+  "description": "Factorizes abstract transition topology (toroidal grid) from sensory landmark identities (`CA3` bind)."
+ },
+ {
+  "id": "F-091",
+  "suite": "L4_FREAK100",
+  "title": "Ephaptic local extracellular coupling",
+  "description": "Local mean-field voltage gradient weakly phase-couples adjacent packed units without point synapses."
+ },
+ {
+  "id": "F-092",
+  "suite": "L4_FREAK100",
+  "title": "Capped dipole beat-frequency clock",
+  "description": "Internal phase-oscillator bank (`Q \u2264 6`); **must beat parameter-matched classical Kuramoto oscillator bank**."
+ },
+ {
+  "id": "F-093",
+  "suite": "L4_FREAK100",
+  "title": "Spine-neck electrical compartmentalization",
+  "description": "Activity-dependent per-synapse conductance scalar gates local dendritic plateau cooperativity."
+ },
+ {
+  "id": "F-094",
+  "suite": "L4_FREAK100",
+  "title": "Adaptive axonal conduction-delay tuning",
+  "description": "Myelin-like velocity adjustment aligns arrival latencies of convergent sensory pathways onto coincidence cells."
+ },
+ {
+  "id": "F-095",
+  "suite": "L4_FREAK100",
+  "title": "PV+ gap-junction inhibitory syncytium",
+  "description": "Resistive coupling across fast-spiking interneurons stabilizes crisp `40 Hz` gamma windows."
+ },
+ {
+  "id": "F-096",
+  "suite": "L4_FREAK100",
+  "title": "Homeostatic branching-ratio criticality",
+  "description": "Gain homeostasis tunes avalanche branching ratio near `\u03c3 \u2248 0.98\u20131.00` to maximize dynamic range without seizure."
+ },
+ {
+  "id": "F-097",
+  "suite": "L4_FREAK100",
+  "title": "Synaptic tag-and-capture consolidation",
+  "description": "Intrinsic excitability bias + protein-synthesis resource pool converts transient tags into durable engrams."
+ },
+ {
+  "id": "F-098",
+  "suite": "L4_FREAK100",
+  "title": "Microbiome-vagal precursor coupling",
+  "description": "Symbiotic gut fermentation products modulate host tryptophan/5-HT availability and nutrient-specific appetite."
+ },
+ {
+  "id": "F-099",
+  "suite": "L4_FREAK100",
+  "title": "Circadian-gated anabolic/catabolic plasticity",
+  "description": "Waking phase favors tag formation & LTP; NREM slow-wave window unlocks complement pruning & `SHY`."
+ },
+ {
+  "id": "F-100",
+  "suite": "L4_FREAK100",
+  "title": "Morphology-as-inference soft remodeling",
+  "description": "Slow viscoelastic rest-length and stiffness adaptation reduces chronic sensorimotor prediction error at ATP cost."
+ },
+ {
+  "id": "LIFE-L001-A1",
+  "suite": "L5_LIFE500",
+  "title": "Metabolism \u2014 Attr 1",
+  "description": "5 nutrient compartments (gut, blood, liver, fat, muscle)"
+ },
+ {
+  "id": "LIFE-L001-A2",
+  "suite": "L5_LIFE500",
+  "title": "Metabolism \u2014 Attr 2",
+  "description": "11-pool FP64 Kahan-Neumaier ledger (<1e-12)"
+ },
+ {
+  "id": "LIFE-L001-A3",
+  "suite": "L5_LIFE500",
+  "title": "Metabolism \u2014 Attr 3",
+  "description": "Glycogen, lipo-, keto- & gluconeogenesis flux"
+ },
+ {
+  "id": "LIFE-L001-A4",
+  "suite": "L5_LIFE500",
+  "title": "Metabolism \u2014 Attr 4",
+  "description": "ATP currency gating spikes & motors"
+ },
+ {
+  "id": "LIFE-L001-A5",
+  "suite": "L5_LIFE500",
+  "title": "Metabolism \u2014 Attr 5",
+  "description": "Heritable traits paid from same ATP/mass budget"
+ },
+ {
+  "id": "LIFE-L002-A1",
+  "suite": "L5_LIFE500",
+  "title": "Feeding / appetite \u2014 Attr 1",
+  "description": "Ghrelin, leptin & insulin-like signals"
+ },
+ {
+  "id": "LIFE-L002-A2",
+  "suite": "L5_LIFE500",
+  "title": "Feeding / appetite \u2014 Attr 2",
+  "description": "Deficit drive suppressed by post-absorptive insulin"
+ },
+ {
+  "id": "LIFE-L002-A3",
+  "suite": "L5_LIFE500",
+  "title": "Feeding / appetite \u2014 Attr 3",
+  "description": "Motor foraging act harvesting patch mass"
+ },
+ {
+  "id": "LIFE-L002-A4",
+  "suite": "L5_LIFE500",
+  "title": "Feeding / appetite \u2014 Attr 4",
+  "description": "3-timescale satiation cascade"
+ },
+ {
+  "id": "LIFE-L002-A5",
+  "suite": "L5_LIFE500",
+  "title": "Feeding / appetite \u2014 Attr 5",
+  "description": "Macronutrient-selective taste choice"
+ },
+ {
+  "id": "LIFE-L003-A1",
+  "suite": "L5_LIFE500",
+  "title": "Digestion \u2014 Attr 1",
+  "description": "Lumen chyme transit & Michaelis-Menten absorption"
+ },
+ {
+  "id": "LIFE-L003-A2",
+  "suite": "L5_LIFE500",
+  "title": "Digestion \u2014 Attr 2",
+  "description": "Autonomous enteric motility rhythm"
+ },
+ {
+  "id": "LIFE-L003-A3",
+  "suite": "L5_LIFE500",
+  "title": "Digestion \u2014 Attr 3",
+  "description": "Vagal nutrient/stretch afferents"
+ },
+ {
+  "id": "LIFE-L003-A4",
+  "suite": "L5_LIFE500",
+  "title": "Digestion \u2014 Attr 4",
+  "description": "Symbiotic gut flora fermentation"
+ },
+ {
+  "id": "LIFE-L003-A5",
+  "suite": "L5_LIFE500",
+  "title": "Digestion \u2014 Attr 5",
+  "description": "Ingested toxin emesis / malabsorption"
+ },
+ {
+  "id": "LIFE-L004-A1",
+  "suite": "L5_LIFE500",
+  "title": "Excretion / waste \u2014 Attr 1",
+  "description": "Nitrogenous waste from protein catabolism"
+ },
+ {
+  "id": "LIFE-L004-A2",
+  "suite": "L5_LIFE500",
+  "title": "Excretion / waste \u2014 Attr 2",
+  "description": "Excreted mass debited from internal ledger"
+ },
+ {
+  "id": "LIFE-L004-A3",
+  "suite": "L5_LIFE500",
+  "title": "Excretion / waste \u2014 Attr 3",
+  "description": "Detritus deposited into local world grid"
+ },
+ {
+  "id": "LIFE-L004-A4",
+  "suite": "L5_LIFE500",
+  "title": "Excretion / waste \u2014 Attr 4",
+  "description": "Osmotic water & ion clearance"
+ },
+ {
+  "id": "LIFE-L004-A5",
+  "suite": "L5_LIFE500",
+  "title": "Excretion / waste \u2014 Attr 5",
+  "description": "Conspecific scent cue from waste marks"
+ },
+ {
+  "id": "LIFE-L005-A1",
+  "suite": "L5_LIFE500",
+  "title": "Thermoregulation \u2014 Attr 1",
+  "description": "Metabolic & damping heat booked to E_heat_phys"
+ },
+ {
+  "id": "LIFE-L005-A2",
+  "suite": "L5_LIFE500",
+  "title": "Thermoregulation \u2014 Attr 2",
+  "description": "Adaptive thermogenesis under cold/deficit"
+ },
+ {
+  "id": "LIFE-L005-A3",
+  "suite": "L5_LIFE500",
+  "title": "Thermoregulation \u2014 Attr 3",
+  "description": "Surface & core temperature sensed"
+ },
+ {
+  "id": "LIFE-L005-A4",
+  "suite": "L5_LIFE500",
+  "title": "Thermoregulation \u2014 Attr 4",
+  "description": "Uncoupled thermogenic lipid buffer"
+ },
+ {
+  "id": "LIFE-L005-A5",
+  "suite": "L5_LIFE500",
+  "title": "Thermoregulation \u2014 Attr 5",
+  "description": "Behavioral shade / sun-basking microclimate choice"
+ },
+ {
+  "id": "LIFE-L006-A1",
+  "suite": "L5_LIFE500",
+  "title": "Circulation \u2014 Attr 1",
+  "description": "Cardiac flow scaled by autonomic tone"
+ },
+ {
+  "id": "LIFE-L006-A2",
+  "suite": "L5_LIFE500",
+  "title": "Circulation \u2014 Attr 2",
+  "description": "Perfusion rate bounds cortical glucose/O2 delivery"
+ },
+ {
+  "id": "LIFE-L006-A3",
+  "suite": "L5_LIFE500",
+  "title": "Circulation \u2014 Attr 3",
+  "description": "Multi-solute blood vector (glc, FFA, AA, ketones)"
+ },
+ {
+  "id": "LIFE-L006-A4",
+  "suite": "L5_LIFE500",
+  "title": "Circulation \u2014 Attr 4",
+  "description": "Body-plan vascular perfusion topology"
+ },
+ {
+  "id": "LIFE-L006-A5",
+  "suite": "L5_LIFE500",
+  "title": "Circulation \u2014 Attr 5",
+  "description": "Intrinsic Ring-0 cardiac pacemaker oscillator"
+ },
+ {
+  "id": "LIFE-L007-A1",
+  "suite": "L5_LIFE500",
+  "title": "Respiration / gas exchange \u2014 Attr 1",
+  "description": "Dissolved/ambient O2 resource pool"
+ },
+ {
+  "id": "LIFE-L007-A2",
+  "suite": "L5_LIFE500",
+  "title": "Respiration / gas exchange \u2014 Attr 2",
+  "description": "Ring-0 respiratory CPG rhythm"
+ },
+ {
+  "id": "LIFE-L007-A3",
+  "suite": "L5_LIFE500",
+  "title": "Respiration / gas exchange \u2014 Attr 3",
+  "description": "Chemoreceptive hypoxia/hypercapnia drive"
+ },
+ {
+  "id": "LIFE-L007-A4",
+  "suite": "L5_LIFE500",
+  "title": "Respiration / gas exchange \u2014 Attr 4",
+  "description": "High-yield aerobic vs lactate anaerobic switch"
+ },
+ {
+  "id": "LIFE-L007-A5",
+  "suite": "L5_LIFE500",
+  "title": "Respiration / gas exchange \u2014 Attr 5",
+  "description": "Coupled dome O2/CO2 gas balance"
+ },
+ {
+  "id": "LIFE-L008-A1",
+  "suite": "L5_LIFE500",
+  "title": "Homeostasis \u2014 Attr 1",
+  "description": "Closed-loop glycemic set-point clamp"
+ },
+ {
+  "id": "LIFE-L008-A2",
+  "suite": "L5_LIFE500",
+  "title": "Homeostasis \u2014 Attr 2",
+  "description": "Forward interoceptive glucose TTC slope"
+ },
+ {
+  "id": "LIFE-L008-A3",
+  "suite": "L5_LIFE500",
+  "title": "Homeostasis \u2014 Attr 3",
+  "description": "Zero steady-state error integral clamp"
+ },
+ {
+  "id": "LIFE-L008-A4",
+  "suite": "L5_LIFE500",
+  "title": "Homeostasis \u2014 Attr 4",
+  "description": "Circadian/seasonal rheostatic set-point shift"
+ },
+ {
+  "id": "LIFE-L008-A5",
+  "suite": "L5_LIFE500",
+  "title": "Homeostasis \u2014 Attr 5",
+  "description": "Positive-orthant antithetic biomolecular motif"
+ },
+ {
+  "id": "LIFE-L009-A1",
+  "suite": "L5_LIFE500",
+  "title": "Allostasis / stress load \u2014 Attr 1",
+  "description": "HPA-like stress integrator with hysteresis"
+ },
+ {
+  "id": "LIFE-L009-A2",
+  "suite": "L5_LIFE500",
+  "title": "Allostasis / stress load \u2014 Attr 2",
+  "description": "Glucocorticoid catabolic mobilization"
+ },
+ {
+  "id": "LIFE-L009-A3",
+  "suite": "L5_LIFE500",
+  "title": "Allostasis / stress load \u2014 Attr 3",
+  "description": "Cumulative allostatic wear-and-tear state"
+ },
+ {
+  "id": "LIFE-L009-A4",
+  "suite": "L5_LIFE500",
+  "title": "Allostasis / stress load \u2014 Attr 4",
+  "description": "Pre-deficit anticipatory shelter/foraging"
+ },
+ {
+  "id": "LIFE-L009-A5",
+  "suite": "L5_LIFE500",
+  "title": "Allostasis / stress load \u2014 Attr 5",
+  "description": "Parasympathetic post-threat recovery"
+ },
+ {
+  "id": "LIFE-L010-A1",
+  "suite": "L5_LIFE500",
+  "title": "Injury / damage \u2014 Attr 1",
+  "description": "Structural tissue integrity pool"
+ },
+ {
+  "id": "LIFE-L010-A2",
+  "suite": "L5_LIFE500",
+  "title": "Injury / damage \u2014 Attr 2",
+  "description": "Nociceptive afferents into visceral insula"
+ },
+ {
+  "id": "LIFE-L010-A3",
+  "suite": "L5_LIFE500",
+  "title": "Injury / damage \u2014 Attr 3",
+  "description": "World mechanical/predator hazards cause tears"
+ },
+ {
+  "id": "LIFE-L010-A4",
+  "suite": "L5_LIFE500",
+  "title": "Injury / damage \u2014 Attr 4",
+  "description": "Segment-localized soft-tissue damage"
+ },
+ {
+  "id": "LIFE-L010-A5",
+  "suite": "L5_LIFE500",
+  "title": "Injury / damage \u2014 Attr 5",
+  "description": "Traumatic lobe/appendage loss"
+ },
+ {
+  "id": "LIFE-L011-A1",
+  "suite": "L5_LIFE500",
+  "title": "Repair / healing \u2014 Attr 1",
+  "description": "Amino-acid + ATP-debited tissue synthesis"
+ },
+ {
+  "id": "LIFE-L011-A2",
+  "suite": "L5_LIFE500",
+  "title": "Repair / healing \u2014 Attr 2",
+  "description": "Targeted wound coagulation & repair"
+ },
+ {
+  "id": "LIFE-L011-A3",
+  "suite": "L5_LIFE500",
+  "title": "Repair / healing \u2014 Attr 3",
+  "description": "Fast stiff scar vs slow compliant regeneration"
+ },
+ {
+  "id": "LIFE-L011-A4",
+  "suite": "L5_LIFE500",
+  "title": "Repair / healing \u2014 Attr 4",
+  "description": "Blastema regrowth of lost soft appendage"
+ },
+ {
+  "id": "LIFE-L011-A5",
+  "suite": "L5_LIFE500",
+  "title": "Repair / healing \u2014 Attr 5",
+  "description": "Central autonomic triage of repair perfusion"
+ },
+ {
+  "id": "LIFE-L012-A1",
+  "suite": "L5_LIFE500",
+  "title": "Immunity \u2014 Attr 1",
+  "description": "Cytokine inflammation state"
+ },
+ {
+  "id": "LIFE-L012-A2",
+  "suite": "L5_LIFE500",
+  "title": "Immunity \u2014 Attr 2",
+  "description": "Stochastic world pathogen exposure"
+ },
+ {
+  "id": "LIFE-L012-A3",
+  "suite": "L5_LIFE500",
+  "title": "Immunity \u2014 Attr 3",
+  "description": "Adaptive sickness lethargy & anorexia"
+ },
+ {
+  "id": "LIFE-L012-A4",
+  "suite": "L5_LIFE500",
+  "title": "Immunity \u2014 Attr 4",
+  "description": "Transmissible dome pathogen entities"
+ },
+ {
+  "id": "LIFE-L012-A5",
+  "suite": "L5_LIFE500",
+  "title": "Immunity \u2014 Attr 5",
+  "description": "Faster secondary clearance via immune memory"
+ },
+ {
+  "id": "LIFE-L013-A1",
+  "suite": "L5_LIFE500",
+  "title": "Pain / nociception \u2014 Attr 1",
+  "description": "Tissue tear/strain drives nociceptors"
+ },
+ {
+  "id": "LIFE-L013-A2",
+  "suite": "L5_LIFE500",
+  "title": "Pain / nociception \u2014 Attr 2",
+  "description": "One-trial place/object avoidance from harm"
+ },
+ {
+  "id": "LIFE-L013-A3",
+  "suite": "L5_LIFE500",
+  "title": "Pain / nociception \u2014 Attr 3",
+  "description": "Nociception elevates defensive fear state"
+ },
+ {
+  "id": "LIFE-L013-A4",
+  "suite": "L5_LIFE500",
+  "title": "Pain / nociception \u2014 Attr 4",
+  "description": "Fast A-delta withdrawal vs slow C guarding"
+ },
+ {
+  "id": "LIFE-L013-A5",
+  "suite": "L5_LIFE500",
+  "title": "Pain / nociception \u2014 Attr 5",
+  "description": "Endogenous descending analgesia under crisis"
+ },
+ {
+  "id": "LIFE-L014-A1",
+  "suite": "L5_LIFE500",
+  "title": "Disease / dysregulation \u2014 Attr 1",
+  "description": "Learned-helplessness / hypo-dopaminergic lock"
+ },
+ {
+  "id": "LIFE-L014-A2",
+  "suite": "L5_LIFE500",
+  "title": "Disease / dysregulation \u2014 Attr 2",
+  "description": "Runaway incentive sensitization trap"
+ },
+ {
+  "id": "LIFE-L014-A3",
+  "suite": "L5_LIFE500",
+  "title": "Disease / dysregulation \u2014 Attr 3",
+  "description": "Homeostatic neuromodulator drift failure mode"
+ },
+ {
+  "id": "LIFE-L014-A4",
+  "suite": "L5_LIFE500",
+  "title": "Disease / dysregulation \u2014 Attr 4",
+  "description": "Post-sensitization withdrawal deficit"
+ },
+ {
+  "id": "LIFE-L014-A5",
+  "suite": "L5_LIFE500",
+  "title": "Disease / dysregulation \u2014 Attr 5",
+  "description": "Chronic organ fibrosis / insufficiency"
+ },
+ {
+  "id": "LIFE-L015-A1",
+  "suite": "L5_LIFE500",
+  "title": "Ageing / senescence \u2014 Attr 1",
+  "description": "Monotone biological age state"
+ },
+ {
+  "id": "LIFE-L015-A2",
+  "suite": "L5_LIFE500",
+  "title": "Ageing / senescence \u2014 Attr 2",
+  "description": "Cumulative oxidative/allostatic damage"
+ },
+ {
+  "id": "LIFE-L015-A3",
+  "suite": "L5_LIFE500",
+  "title": "Ageing / senescence \u2014 Attr 3",
+  "description": "Age-declining regeneration efficiency"
+ },
+ {
+  "id": "LIFE-L015-A4",
+  "suite": "L5_LIFE500",
+  "title": "Ageing / senescence \u2014 Attr 4",
+  "description": "Disposable-soma lifespan vs fecundity trade-off"
+ },
+ {
+  "id": "LIFE-L015-A5",
+  "suite": "L5_LIFE500",
+  "title": "Ageing / senescence \u2014 Attr 5",
+  "description": "Mitotic division-limit telomere counter"
+ },
+ {
+  "id": "LIFE-L016-A1",
+  "suite": "L5_LIFE500",
+  "title": "Death \u2014 Attr 1",
+  "description": "Lethal neuroglycopenic/ATP collapse"
+ },
+ {
+  "id": "LIFE-L016-A2",
+  "suite": "L5_LIFE500",
+  "title": "Death \u2014 Attr 2",
+  "description": "Terminal Phase-III proteolysis organ failure"
+ },
+ {
+  "id": "LIFE-L016-A3",
+  "suite": "L5_LIFE500",
+  "title": "Death \u2014 Attr 3",
+  "description": "Structured cause-of-death manifest log"
+ },
+ {
+  "id": "LIFE-L016-A4",
+  "suite": "L5_LIFE500",
+  "title": "Death \u2014 Attr 4",
+  "description": "Irreversible transition to world carcass entity"
+ },
+ {
+  "id": "LIFE-L016-A5",
+  "suite": "L5_LIFE500",
+  "title": "Death \u2014 Attr 5",
+  "description": "Lethal predation / exsanguination"
+ },
+ {
+  "id": "LIFE-L017-A1",
+  "suite": "L5_LIFE500",
+  "title": "Decay / decomposition \u2014 Attr 1",
+  "description": "Carcass persists spatially and mineralizes"
+ },
+ {
+  "id": "LIFE-L017-A2",
+  "suite": "L5_LIFE500",
+  "title": "Decay / decomposition \u2014 Attr 2",
+  "description": "Labile N/C nutrients returned to soil grid"
+ },
+ {
+  "id": "LIFE-L017-A3",
+  "suite": "L5_LIFE500",
+  "title": "Decay / decomposition \u2014 Attr 3",
+  "description": "Scavenger guild consumption of corpses"
+ },
+ {
+  "id": "LIFE-L017-A4",
+  "suite": "L5_LIFE500",
+  "title": "Decay / decomposition \u2014 Attr 4",
+  "description": "Necromone chemical avoidance/attraction plume"
+ },
+ {
+  "id": "LIFE-L017-A5",
+  "suite": "L5_LIFE500",
+  "title": "Decay / decomposition \u2014 Attr 5",
+  "description": "Exact FP64 body-to-detritus enthalpy handoff"
+ },
+ {
+  "id": "LIFE-L018-A1",
+  "suite": "L5_LIFE500",
+  "title": "Toxicity \u2014 Attr 1",
+  "description": "Bitter/chemical oral & plume chemosense"
+ },
+ {
+  "id": "LIFE-L018-A2",
+  "suite": "L5_LIFE500",
+  "title": "Toxicity \u2014 Attr 2",
+  "description": "Configurable dome toxin concentration field"
+ },
+ {
+  "id": "LIFE-L018-A3",
+  "suite": "L5_LIFE500",
+  "title": "Toxicity \u2014 Attr 3",
+  "description": "ATP-debited hepatic CYP-like clearance"
+ },
+ {
+  "id": "LIFE-L018-A4",
+  "suite": "L5_LIFE500",
+  "title": "Toxicity \u2014 Attr 4",
+  "description": "Low-dose hormetic enzyme upregulation"
+ },
+ {
+  "id": "LIFE-L018-A5",
+  "suite": "L5_LIFE500",
+  "title": "Toxicity \u2014 Attr 5",
+  "description": "Garcia delayed conditioned taste aversion"
+ },
+ {
+  "id": "LIFE-L019-A1",
+  "suite": "L5_LIFE500",
+  "title": "Viability monitoring \u2014 Attr 1",
+  "description": "Continuous physiological distance-to-death metric"
+ },
+ {
+  "id": "LIFE-L019-A2",
+  "suite": "L5_LIFE500",
+  "title": "Viability monitoring \u2014 Attr 2",
+  "description": "Visceral margin readable by internal self-model"
+ },
+ {
+  "id": "LIFE-L019-A3",
+  "suite": "L5_LIFE500",
+  "title": "Viability monitoring \u2014 Attr 3",
+  "description": "Multi-minute trajectory forecast of fuel drop"
+ },
+ {
+  "id": "LIFE-L019-A4",
+  "suite": "L5_LIFE500",
+  "title": "Viability monitoring \u2014 Attr 4",
+  "description": "Multiplicative survival urgency gate"
+ },
+ {
+  "id": "LIFE-L019-A5",
+  "suite": "L5_LIFE500",
+  "title": "Viability monitoring \u2014 Attr 5",
+  "description": "Automated viability guard in CI assays"
+ },
+ {
+  "id": "LIFE-L020-A1",
+  "suite": "L5_LIFE500",
+  "title": "Circadian clock \u2014 Attr 1",
+  "description": "Light-entrained SCN phase oscillator"
+ },
+ {
+  "id": "LIFE-L020-A2",
+  "suite": "L5_LIFE500",
+  "title": "Circadian clock \u2014 Attr 2",
+  "description": "Free-running rhythm abolished by SCN lesion"
+ },
+ {
+  "id": "LIFE-L020-A3",
+  "suite": "L5_LIFE500",
+  "title": "Circadian clock \u2014 Attr 3",
+  "description": "Antiphase cortisol/melatonin-like endocrine wave"
+ },
+ {
+  "id": "LIFE-L020-A4",
+  "suite": "L5_LIFE500",
+  "title": "Circadian clock \u2014 Attr 4",
+  "description": "Entrainment to periodic resource availability"
+ },
+ {
+  "id": "LIFE-L020-A5",
+  "suite": "L5_LIFE500",
+  "title": "Circadian clock \u2014 Attr 5",
+  "description": "Photoperiodic seasonal rheostasis"
+ },
+ {
+  "id": "LIFE-L021-A1",
+  "suite": "L5_LIFE500",
+  "title": "Sleep \u2014 Attr 1",
+  "description": "Two-process adenosine S \u00d7 circadian C drive"
+ },
+ {
+  "id": "LIFE-L021-A2",
+  "suite": "L5_LIFE500",
+  "title": "Sleep \u2014 Attr 2",
+  "description": "High tonic NE delays sleep flip-flop"
+ },
+ {
+  "id": "LIFE-L021-A3",
+  "suite": "L5_LIFE500",
+  "title": "Sleep \u2014 Attr 3",
+  "description": "Thalamic sensory elevation threshold in sleep"
+ },
+ {
+  "id": "LIFE-L021-A4",
+  "suite": "L5_LIFE500",
+  "title": "Sleep \u2014 Attr 4",
+  "description": "Cumulative performance degradation under sleep debt"
+ },
+ {
+  "id": "LIFE-L021-A5",
+  "suite": "L5_LIFE500",
+  "title": "Sleep \u2014 Attr 5",
+  "description": "Bistable wake / NREM / REM flip-flop"
+ },
+ {
+  "id": "LIFE-L022-A1",
+  "suite": "L5_LIFE500",
+  "title": "Dreaming \u2014 Attr 1",
+  "description": "Prioritized NREM sharp-wave episode replay"
+ },
+ {
+  "id": "LIFE-L022-A2",
+  "suite": "L5_LIFE500",
+  "title": "Dreaming \u2014 Attr 2",
+  "description": "REM generative rollouts tagged with epistemic uncertainty"
+ },
+ {
+  "id": "LIFE-L022-A3",
+  "suite": "L5_LIFE500",
+  "title": "Dreaming \u2014 Attr 3",
+  "description": "Quiet-wake planning/consolidation ripples"
+ },
+ {
+  "id": "LIFE-L022-A4",
+  "suite": "L5_LIFE500",
+  "title": "Dreaming \u2014 Attr 4",
+  "description": "Threat-weighted post-trauma replay bias"
+ },
+ {
+  "id": "LIFE-L022-A5",
+  "suite": "L5_LIFE500",
+  "title": "Dreaming \u2014 Attr 5",
+  "description": "Replay trajectory inspectable in Tab 08"
+ },
+ {
+  "id": "LIFE-L023-A1",
+  "suite": "L5_LIFE500",
+  "title": "Synaptic downscaling \u2014 Attr 1",
+  "description": "Size-scaled pruning of low-salience wires"
+ },
+ {
+  "id": "LIFE-L023-A2",
+  "suite": "L5_LIFE500",
+  "title": "Synaptic downscaling \u2014 Attr 2",
+  "description": "Waking activity-dependent re-sprouting"
+ },
+ {
+  "id": "LIFE-L023-A3",
+  "suite": "L5_LIFE500",
+  "title": "Synaptic downscaling \u2014 Attr 3",
+  "description": "Multiplicative NREM SHY renormalization"
+ },
+ {
+  "id": "LIFE-L023-A4",
+  "suite": "L5_LIFE500",
+  "title": "Synaptic downscaling \u2014 Attr 4",
+  "description": "Complement-like microglial tag stripping"
+ },
+ {
+  "id": "LIFE-L023-A5",
+  "suite": "L5_LIFE500",
+  "title": "Synaptic downscaling \u2014 Attr 5",
+  "description": "NREM clearance of accumulated metabolic byproducts"
+ },
+ {
+  "id": "LIFE-L024-A1",
+  "suite": "L5_LIFE500",
+  "title": "Ultradian / interval timing \u2014 Attr 1",
+  "description": "Multi-scale oscillator bank on sensory bus"
+ },
+ {
+  "id": "LIFE-L024-A2",
+  "suite": "L5_LIFE500",
+  "title": "Ultradian / interval timing \u2014 Attr 2",
+  "description": "Learnable interval peak-timing expectation"
+ },
+ {
+  "id": "LIFE-L024-A3",
+  "suite": "L5_LIFE500",
+  "title": "Ultradian / interval timing \u2014 Attr 3",
+  "description": "Input-modulated liquid time constants \u03c4(x)"
+ },
+ {
+  "id": "LIFE-L024-A4",
+  "suite": "L5_LIFE500",
+  "title": "Ultradian / interval timing \u2014 Attr 4",
+  "description": "Replayable `.sensorlog` timing-regime cue (0 host wall-clock leak)"
+ },
+ {
+  "id": "LIFE-L024-A5",
+  "suite": "L5_LIFE500",
+  "title": "Ultradian / interval timing \u2014 Attr 5",
+  "description": "Pre-feeding anticipatory activity ramp"
+ },
+ {
+  "id": "LIFE-L025-A1",
+  "suite": "L5_LIFE500",
+  "title": "Body schema \u2014 Attr 1",
+  "description": "Actuated soft limb with motor efference copy"
+ },
+ {
+  "id": "LIFE-L025-A2",
+  "suite": "L5_LIFE500",
+  "title": "Body schema \u2014 Attr 2",
+  "description": "Learned posture-to-contact forward Jacobian"
+ },
+ {
+  "id": "LIFE-L025-A3",
+  "suite": "L5_LIFE500",
+  "title": "Body schema \u2014 Attr 3",
+  "description": "Rapid motor adaptation after lobe loss/growth"
+ },
+ {
+  "id": "LIFE-L025-A4",
+  "suite": "L5_LIFE500",
+  "title": "Body schema \u2014 Attr 4",
+  "description": "3D volumetric / multi-chamber bauplan"
+ },
+ {
+  "id": "LIFE-L025-A5",
+  "suite": "L5_LIFE500",
+  "title": "Body schema \u2014 Attr 5",
+  "description": "Compressed latent proprioceptive body map"
+ },
+ {
+  "id": "LIFE-L026-A1",
+  "suite": "L5_LIFE500",
+  "title": "Locomotion \u2014 Attr 1",
+  "description": "Directed patch-to-patch spatial traversal"
+ },
+ {
+  "id": "LIFE-L026-A2",
+  "suite": "L5_LIFE500",
+  "title": "Locomotion \u2014 Attr 2",
+  "description": "Segmental phase-coupled CPG oscillators"
+ },
+ {
+  "id": "LIFE-L026-A3",
+  "suite": "L5_LIFE500",
+  "title": "Locomotion \u2014 Attr 3",
+  "description": "Speed-dependent gait phase transition"
+ },
+ {
+  "id": "LIFE-L026-A4",
+  "suite": "L5_LIFE500",
+  "title": "Locomotion \u2014 Attr 4",
+  "description": "Exact mechanical work + heat debited from ATP"
+ },
+ {
+  "id": "LIFE-L026-A5",
+  "suite": "L5_LIFE500",
+  "title": "Locomotion \u2014 Attr 5",
+  "description": "Slope, viscosity & deformable-substrate coupling"
+ },
+ {
+  "id": "LIFE-L027-A1",
+  "suite": "L5_LIFE500",
+  "title": "Peripheral limb ganglia \u2014 Attr 1",
+  "description": "Per-segment/lobe autonomous int4 CfC ganglion"
+ },
+ {
+  "id": "LIFE-L027-A2",
+  "suite": "L5_LIFE500",
+  "title": "Peripheral limb ganglia \u2014 Attr 2",
+  "description": "Zero-brain local stretch/nociceptive withdrawal"
+ },
+ {
+  "id": "LIFE-L027-A3",
+  "suite": "L5_LIFE500",
+  "title": "Peripheral limb ganglia \u2014 Attr 3",
+  "description": "Descending central command \u00d7 local reflex fusion"
+ },
+ {
+  "id": "LIFE-L027-A4",
+  "suite": "L5_LIFE500",
+  "title": "Peripheral limb ganglia \u2014 Attr 4",
+  "description": "Local peripheral trace adaptation"
+ },
+ {
+  "id": "LIFE-L027-A5",
+  "suite": "L5_LIFE500",
+  "title": "Peripheral limb ganglia \u2014 Attr 5",
+  "description": "Distributed segment strain & contact sensors"
+ },
+ {
+  "id": "LIFE-L028-A1",
+  "suite": "L5_LIFE500",
+  "title": "Manipulation / appendages \u2014 Attr 1",
+  "description": "Deformable hydrostatic tentacle / gripper lobe"
+ },
+ {
+  "id": "LIFE-L028-A2",
+  "suite": "L5_LIFE500",
+  "title": "Manipulation / appendages \u2014 Attr 2",
+  "description": "Online compensation for external shear loads"
+ },
+ {
+  "id": "LIFE-L028-A3",
+  "suite": "L5_LIFE500",
+  "title": "Manipulation / appendages \u2014 Attr 3",
+  "description": "Conformable friction grasp & object transport"
+ },
+ {
+  "id": "LIFE-L028-A4",
+  "suite": "L5_LIFE500",
+  "title": "Manipulation / appendages \u2014 Attr 4",
+  "description": "Stone/barrier displacement to unlock food caches"
+ },
+ {
+  "id": "LIFE-L028-A5",
+  "suite": "L5_LIFE500",
+  "title": "Manipulation / appendages \u2014 Attr 5",
+  "description": "100% original non-copied appendage geometry"
+ },
+ {
+  "id": "LIFE-L029-A1",
+  "suite": "L5_LIFE500",
+  "title": "Eyes / active vision \u2014 Attr 1",
+  "description": "Agent-perspective ray/retina field sampling"
+ },
+ {
+  "id": "LIFE-L029-A2",
+  "suite": "L5_LIFE500",
+  "title": "Eyes / active vision \u2014 Attr 2",
+  "description": "Contrast & looming-motion edge channels"
+ },
+ {
+  "id": "LIFE-L029-A3",
+  "suite": "L5_LIFE500",
+  "title": "Eyes / active vision \u2014 Attr 3",
+  "description": "Original non-anthropomorphic log-polar / multi-eye array"
+ },
+ {
+  "id": "LIFE-L029-A4",
+  "suite": "L5_LIFE500",
+  "title": "Eyes / active vision \u2014 Attr 4",
+  "description": "Active saccadic & motion-parallax peering"
+ },
+ {
+  "id": "LIFE-L029-A5",
+  "suite": "L5_LIFE500",
+  "title": "Eyes / active vision \u2014 Attr 5",
+  "description": "Ambient irradiance & photoperiod transduction"
+ },
+ {
+  "id": "LIFE-L030-A1",
+  "suite": "L5_LIFE500",
+  "title": "Morphing / variable geometry \u2014 Attr 1",
+  "description": "Dynamic hydrostatic aspect-ratio state"
+ },
+ {
+  "id": "LIFE-L030-A2",
+  "suite": "L5_LIFE500",
+  "title": "Morphing / variable geometry \u2014 Attr 2",
+  "description": "Defensive inflation / posture expansion"
+ },
+ {
+  "id": "LIFE-L030-A3",
+  "suite": "L5_LIFE500",
+  "title": "Morphing / variable geometry \u2014 Attr 3",
+  "description": "Aperture compression through narrow crevices"
+ },
+ {
+  "id": "LIFE-L030-A4",
+  "suite": "L5_LIFE500",
+  "title": "Morphing / variable geometry \u2014 Attr 4",
+  "description": "Slow morphology-as-inference stiffness remodeling"
+ },
+ {
+  "id": "LIFE-L030-A5",
+  "suite": "L5_LIFE500",
+  "title": "Morphing / variable geometry \u2014 Attr 5",
+  "description": "ATP + pressure-work cost booked per morph"
+ },
+ {
+  "id": "LIFE-L031-A1",
+  "suite": "L5_LIFE500",
+  "title": "Camouflage & signaling skin \u2014 Attr 1",
+  "description": "Controllable surface pigment/pattern vector"
+ },
+ {
+  "id": "LIFE-L031-A2",
+  "suite": "L5_LIFE500",
+  "title": "Camouflage & signaling skin \u2014 Attr 2",
+  "description": "Batesian/social pattern matching"
+ },
+ {
+  "id": "LIFE-L031-A3",
+  "suite": "L5_LIFE500",
+  "title": "Camouflage & signaling skin \u2014 Attr 3",
+  "description": "Adaptive substrate luminance/spatial-frequency crypsis"
+ },
+ {
+  "id": "LIFE-L031-A4",
+  "suite": "L5_LIFE500",
+  "title": "Camouflage & signaling skin \u2014 Attr 4",
+  "description": "Cost-constrained deceptive display dynamics"
+ },
+ {
+  "id": "LIFE-L031-A5",
+  "suite": "L5_LIFE500",
+  "title": "Camouflage & signaling skin \u2014 Attr 5",
+  "description": "Reinforcement-tuned crypsis vs courtship switch"
+ },
+ {
+  "id": "LIFE-L032-A1",
+  "suite": "L5_LIFE500",
+  "title": "Ontogenetic growth \u2014 Attr 1",
+  "description": "Connectome grown from compact GRN/CPPN genome"
+ },
+ {
+  "id": "LIFE-L032-A2",
+  "suite": "L5_LIFE500",
+  "title": "Ontogenetic growth \u2014 Attr 2",
+  "description": "Nutrient-funded somatic mass accretion"
+ },
+ {
+  "id": "LIFE-L032-A3",
+  "suite": "L5_LIFE500",
+  "title": "Ontogenetic growth \u2014 Attr 3",
+  "description": "Discrete developmental stage transitions"
+ },
+ {
+  "id": "LIFE-L032-A4",
+  "suite": "L5_LIFE500",
+  "title": "Ontogenetic growth \u2014 Attr 4",
+  "description": "Kleiber M^0.75 metabolic allometry"
+ },
+ {
+  "id": "LIFE-L032-A5",
+  "suite": "L5_LIFE500",
+  "title": "Ontogenetic growth \u2014 Attr 5",
+  "description": "Growth arrest under caloric scarcity"
+ },
+ {
+  "id": "LIFE-L033-A1",
+  "suite": "L5_LIFE500",
+  "title": "Continuum skin / boundary \u2014 Attr 1",
+  "description": "Distributed surface contact pressure sheet"
+ },
+ {
+  "id": "LIFE-L033-A2",
+  "suite": "L5_LIFE500",
+  "title": "Continuum skin / boundary \u2014 Attr 2",
+  "description": "Affiliative conspecific contact transduction"
+ },
+ {
+  "id": "LIFE-L033-A3",
+  "suite": "L5_LIFE500",
+  "title": "Continuum skin / boundary \u2014 Attr 3",
+  "description": "Dynamic chromatophore array"
+ },
+ {
+  "id": "LIFE-L033-A4",
+  "suite": "L5_LIFE500",
+  "title": "Continuum skin / boundary \u2014 Attr 4",
+  "description": "Mucosal/cuticle pathogen & toxin barrier"
+ },
+ {
+  "id": "LIFE-L033-A5",
+  "suite": "L5_LIFE500",
+  "title": "Continuum skin / boundary \u2014 Attr 5",
+  "description": "Surface conductive heat-flux sensing"
+ },
+ {
+  "id": "LIFE-L034-A1",
+  "suite": "L5_LIFE500",
+  "title": "Unified sensory bus \u2014 Attr 1",
+  "description": "Typed multi-modality SoA channel arena"
+ },
+ {
+  "id": "LIFE-L034-A2",
+  "suite": "L5_LIFE500",
+  "title": "Unified sensory bus \u2014 Attr 2",
+  "description": "2% sparse random projection whitening"
+ },
+ {
+  "id": "LIFE-L034-A3",
+  "suite": "L5_LIFE500",
+  "title": "Unified sensory bus \u2014 Attr 3",
+  "description": "Top-down predictive residual encoding"
+ },
+ {
+  "id": "LIFE-L034-A4",
+  "suite": "L5_LIFE500",
+  "title": "Unified sensory bus \u2014 Attr 4",
+  "description": "Precision-weighted cross-modal fusion"
+ },
+ {
+  "id": "LIFE-L034-A5",
+  "suite": "L5_LIFE500",
+  "title": "Unified sensory bus \u2014 Attr 5",
+  "description": "Heritable modality allocation & ray budget"
+ },
+ {
+  "id": "LIFE-L035-A1",
+  "suite": "L5_LIFE500",
+  "title": "Interoception \u2014 Attr 1",
+  "description": "Dedicated visceral state vector on bus"
+ },
+ {
+  "id": "LIFE-L035-A2",
+  "suite": "L5_LIFE500",
+  "title": "Interoception \u2014 Attr 2",
+  "description": "Insular homeostatic error integration"
+ },
+ {
+  "id": "LIFE-L035-A3",
+  "suite": "L5_LIFE500",
+  "title": "Interoception \u2014 Attr 3",
+  "description": "Vagal/humoral afferent signaling"
+ },
+ {
+  "id": "LIFE-L035-A4",
+  "suite": "L5_LIFE500",
+  "title": "Interoception \u2014 Attr 4",
+  "description": "Hidden-state trajectory-curvature caution signal"
+ },
+ {
+  "id": "LIFE-L035-A5",
+  "suite": "L5_LIFE500",
+  "title": "Interoception \u2014 Attr 5",
+  "description": "Learned visceral forecast precision"
+ },
+ {
+  "id": "LIFE-L036-A1",
+  "suite": "L5_LIFE500",
+  "title": "Chemosense / olfaction \u2014 Attr 1",
+  "description": "Advected-diffused food plume gradients"
+ },
+ {
+  "id": "LIFE-L036-A2",
+  "suite": "L5_LIFE500",
+  "title": "Chemosense / olfaction \u2014 Attr 2",
+  "description": "Volatile conspecific pheromone field"
+ },
+ {
+  "id": "LIFE-L036-A3",
+  "suite": "L5_LIFE500",
+  "title": "Chemosense / olfaction \u2014 Attr 3",
+  "description": "Persistent stigmergic substrate scent marks"
+ },
+ {
+  "id": "LIFE-L036-A4",
+  "suite": "L5_LIFE500",
+  "title": "Chemosense / olfaction \u2014 Attr 4",
+  "description": "Combinatorial receptor tuning bank"
+ },
+ {
+  "id": "LIFE-L036-A5",
+  "suite": "L5_LIFE500",
+  "title": "Chemosense / olfaction \u2014 Attr 5",
+  "description": "Oral nutritive vs bitter-toxin gustation"
+ },
+ {
+  "id": "LIFE-L037-A1",
+  "suite": "L5_LIFE500",
+  "title": "Audition & vibrations \u2014 Attr 1",
+  "description": "Distance-attenuated dome acoustic wavefield"
+ },
+ {
+  "id": "LIFE-L037-A2",
+  "suite": "L5_LIFE500",
+  "title": "Audition & vibrations \u2014 Attr 2",
+  "description": "Log-spaced cochlear spectral filterbank"
+ },
+ {
+  "id": "LIFE-L037-A3",
+  "suite": "L5_LIFE500",
+  "title": "Audition & vibrations \u2014 Attr 3",
+  "description": "Conspecific call detection & decoding"
+ },
+ {
+  "id": "LIFE-L037-A4",
+  "suite": "L5_LIFE500",
+  "title": "Audition & vibrations \u2014 Attr 4",
+  "description": "Proprioceptive feedback of own acoustic emission"
+ },
+ {
+  "id": "LIFE-L037-A5",
+  "suite": "L5_LIFE500",
+  "title": "Audition & vibrations \u2014 Attr 5",
+  "description": "Binaural / phase-lag azimuth localization"
+ },
+ {
+  "id": "LIFE-L038-A1",
+  "suite": "L5_LIFE500",
+  "title": "Touch & proprioception \u2014 Attr 1",
+  "description": "Agent-agent compliant contact force"
+ },
+ {
+  "id": "LIFE-L038-A2",
+  "suite": "L5_LIFE500",
+  "title": "Touch & proprioception \u2014 Attr 2",
+  "description": "Segmental curvature & chamber-extension angles"
+ },
+ {
+  "id": "LIFE-L038-A3",
+  "suite": "L5_LIFE500",
+  "title": "Touch & proprioception \u2014 Attr 3",
+  "description": "Efference-subtracted active touch residual"
+ },
+ {
+  "id": "LIFE-L038-A4",
+  "suite": "L5_LIFE500",
+  "title": "Touch & proprioception \u2014 Attr 4",
+  "description": "Continuous surface normal/shear stress sheet"
+ },
+ {
+  "id": "LIFE-L038-A5",
+  "suite": "L5_LIFE500",
+  "title": "Touch & proprioception \u2014 Attr 5",
+  "description": "Substrate Rayleigh-like vibration pickup"
+ },
+ {
+  "id": "LIFE-L039-A1",
+  "suite": "L5_LIFE500",
+  "title": "Electro- & magnetoreception \u2014 Attr 1",
+  "description": "Global dipole compass vector field"
+ },
+ {
+  "id": "LIFE-L039-A2",
+  "suite": "L5_LIFE500",
+  "title": "Electro- & magnetoreception \u2014 Attr 2",
+  "description": "Hazard / thermal-vent electric gradient"
+ },
+ {
+  "id": "LIFE-L039-A3",
+  "suite": "L5_LIFE500",
+  "title": "Electro- & magnetoreception \u2014 Attr 3",
+  "description": "Short-range peer bioelectric dipole sensing"
+ },
+ {
+  "id": "LIFE-L039-A4",
+  "suite": "L5_LIFE500",
+  "title": "Electro- & magnetoreception \u2014 Attr 4",
+  "description": "ATP-debited active electrolocation pulses"
+ },
+ {
+  "id": "LIFE-L039-A5",
+  "suite": "L5_LIFE500",
+  "title": "Electro- & magnetoreception \u2014 Attr 5",
+  "description": "Plastic spatial orientation to field reversals"
+ },
+ {
+  "id": "LIFE-L040-A1",
+  "suite": "L5_LIFE500",
+  "title": "Quantum-inspired internal sense \u2014 Attr 1",
+  "description": "Born-rule readout from Q\u226410 internal register"
+ },
+ {
+  "id": "LIFE-L040-A2",
+  "suite": "L5_LIFE500",
+  "title": "Quantum-inspired internal sense \u2014 Attr 2",
+  "description": "Fubini-Study state-change sensitivity"
+ },
+ {
+  "id": "LIFE-L040-A3",
+  "suite": "L5_LIFE500",
+  "title": "Quantum-inspired internal sense \u2014 Attr 3",
+  "description": "Neuromodulator-steered unitary rotation gates"
+ },
+ {
+  "id": "LIFE-L040-A4",
+  "suite": "L5_LIFE500",
+  "title": "Quantum-inspired internal sense \u2014 Attr 4",
+  "description": "Deterministic statevector backend (no 1<<32 bug)"
+ },
+ {
+  "id": "LIFE-L040-A5",
+  "suite": "L5_LIFE500",
+  "title": "Quantum-inspired internal sense \u2014 Attr 5",
+  "description": "Demonstrated lift OR parity disclosure vs equal-param classical control"
+ },
+ {
+  "id": "LIFE-L041-A1",
+  "suite": "L5_LIFE500",
+  "title": "Replayable substrate transducers \u2014 Attr 1",
+  "description": "Immutable `.sensorlog` recorded transducer tap"
+ },
+ {
+  "id": "LIFE-L041-A2",
+  "suite": "L5_LIFE500",
+  "title": "Replayable substrate transducers \u2014 Attr 2",
+  "description": "Practice-only sandboxed live IMU/mic/cam stream"
+ },
+ {
+  "id": "LIFE-L041-A3",
+  "suite": "L5_LIFE500",
+  "title": "Replayable substrate transducers \u2014 Attr 3",
+  "description": "Simulated step-budget load cue (replay-locked)"
+ },
+ {
+  "id": "LIFE-L041-A4",
+  "suite": "L5_LIFE500",
+  "title": "Replayable substrate transducers \u2014 Attr 4",
+  "description": "In-world physics regime dial sensors"
+ },
+ {
+  "id": "LIFE-L041-A5",
+  "suite": "L5_LIFE500",
+  "title": "Replayable substrate transducers \u2014 Attr 5",
+  "description": "Mandatory temporal-shuffle causal control"
+ },
+ {
+  "id": "LIFE-L042-A1",
+  "suite": "L5_LIFE500",
+  "title": "Long-range attenuated field sense \u2014 Attr 1",
+  "description": "Inverse-square attenuated distant patch wavefield"
+ },
+ {
+  "id": "LIFE-L042-A2",
+  "suite": "L5_LIFE500",
+  "title": "Long-range attenuated field sense \u2014 Attr 2",
+  "description": "High noise floor + explicit ATP/tick receptor cost"
+ },
+ {
+  "id": "LIFE-L042-A3",
+  "suite": "L5_LIFE500",
+  "title": "Long-range attenuated field sense \u2014 Attr 3",
+  "description": "Learned spatial integration over noisy samples"
+ },
+ {
+  "id": "LIFE-L042-A4",
+  "suite": "L5_LIFE500",
+  "title": "Long-range attenuated field sense \u2014 Attr 4",
+  "description": "Strict Shannon channel capacity ceiling"
+ },
+ {
+  "id": "LIFE-L042-A5",
+  "suite": "L5_LIFE500",
+  "title": "Long-range attenuated field sense \u2014 Attr 5",
+  "description": "Drops to chance under stream shuffle (0 oracle cheat)"
+ },
+ {
+  "id": "LIFE-L043-A1",
+  "suite": "L5_LIFE500",
+  "title": "Bioelectric / acoustic social link \u2014 Attr 1",
+  "description": "Short-range physical broadcast field between peers"
+ },
+ {
+  "id": "LIFE-L043-A2",
+  "suite": "L5_LIFE500",
+  "title": "Bioelectric / acoustic social link \u2014 Attr 2",
+  "description": "Affective arousal coupling across field"
+ },
+ {
+  "id": "LIFE-L043-A3",
+  "suite": "L5_LIFE500",
+  "title": "Bioelectric / acoustic social link \u2014 Attr 3",
+  "description": "Phase-locked collective rhythm entrainment"
+ },
+ {
+  "id": "LIFE-L043-A4",
+  "suite": "L5_LIFE500",
+  "title": "Bioelectric / acoustic social link \u2014 Attr 4",
+  "description": "Emergent learned codebook (0 hardcoded symbols)"
+ },
+ {
+  "id": "LIFE-L043-A5",
+  "suite": "L5_LIFE500",
+  "title": "Bioelectric / acoustic social link \u2014 Attr 5",
+  "description": "Sender ATP debit proportional to broadcast power"
+ },
+ {
+  "id": "LIFE-L044-A1",
+  "suite": "L5_LIFE500",
+  "title": "Spiking cortical sheet \u2014 Attr 1",
+  "description": "Balanced E/I LIF/AdEx/sLTC sheet"
+ },
+ {
+  "id": "LIFE-L044-A2",
+  "suite": "L5_LIFE500",
+  "title": "Spiking cortical sheet \u2014 Attr 2",
+  "description": "Causal 3-factor spike-timing plasticity"
+ },
+ {
+  "id": "LIFE-L044-A3",
+  "suite": "L5_LIFE500",
+  "title": "Spiking cortical sheet \u2014 Attr 3",
+  "description": "Slow NMDA-like plateau voltage persistence"
+ },
+ {
+  "id": "LIFE-L044-A4",
+  "suite": "L5_LIFE500",
+  "title": "Spiking cortical sheet \u2014 Attr 4",
+  "description": "Topographic thalamocortical projection"
+ },
+ {
+  "id": "LIFE-L044-A5",
+  "suite": "L5_LIFE500",
+  "title": "Spiking cortical sheet \u2014 Attr 5",
+  "description": "Tiled CSR scaling to 50K\u2013100K units (Tier D/W)"
+ },
+ {
+  "id": "LIFE-L045-A1",
+  "suite": "L5_LIFE500",
+  "title": "Thalamic gating hub \u2014 Attr 1",
+  "description": "Arousal/sleep-stage sensory gate"
+ },
+ {
+  "id": "LIFE-L045-A2",
+  "suite": "L5_LIFE500",
+  "title": "Thalamic gating hub \u2014 Attr 2",
+  "description": "Top-down attentional gain spotlight"
+ },
+ {
+  "id": "LIFE-L045-A3",
+  "suite": "L5_LIFE500",
+  "title": "Thalamic gating hub \u2014 Attr 3",
+  "description": "Corticothalamic feedback loop"
+ },
+ {
+  "id": "LIFE-L045-A4",
+  "suite": "L5_LIFE500",
+  "title": "Thalamic gating hub \u2014 Attr 4",
+  "description": "Pulvinar-like predictive precision routing"
+ },
+ {
+  "id": "LIFE-L045-A5",
+  "suite": "L5_LIFE500",
+  "title": "Thalamic gating hub \u2014 Attr 5",
+  "description": "Salience-triggered burst wakeup"
+ },
+ {
+  "id": "LIFE-L046-A1",
+  "suite": "L5_LIFE500",
+  "title": "Basal-ganglia action gate \u2014 Attr 1",
+  "description": "Striatal D1-Go / D2-NoGo race competition"
+ },
+ {
+  "id": "LIFE-L046-A2",
+  "suite": "L5_LIFE500",
+  "title": "Basal-ganglia action gate \u2014 Attr 2",
+  "description": "DA-modulated 3-factor action value update"
+ },
+ {
+  "id": "LIFE-L046-A3",
+  "suite": "L5_LIFE500",
+  "title": "Basal-ganglia action gate \u2014 Attr 3",
+  "description": "Phasic RPE burst / dip signaling"
+ },
+ {
+  "id": "LIFE-L046-A4",
+  "suite": "L5_LIFE500",
+  "title": "Basal-ganglia action gate \u2014 Attr 4",
+  "description": "Hyperdirect STN-like pre-motor pause/veto"
+ },
+ {
+  "id": "LIFE-L046-A5",
+  "suite": "L5_LIFE500",
+  "title": "Basal-ganglia action gate \u2014 Attr 5",
+  "description": "Multi-specialist motor bid arbitration"
+ },
+ {
+  "id": "LIFE-L047-A1",
+  "suite": "L5_LIFE500",
+  "title": "Hippocampal episodic system \u2014 Attr 1",
+  "description": "Localized spatial place-bump units"
+ },
+ {
+  "id": "LIFE-L047-A2",
+  "suite": "L5_LIFE500",
+  "title": "Hippocampal episodic system \u2014 Attr 2",
+  "description": "Prioritized NREM trajectory replay"
+ },
+ {
+  "id": "LIFE-L047-A3",
+  "suite": "L5_LIFE500",
+  "title": "Hippocampal episodic system \u2014 Attr 3",
+  "description": "Toroidal hex-grid path integration"
+ },
+ {
+  "id": "LIFE-L047-A4",
+  "suite": "L5_LIFE500",
+  "title": "Hippocampal episodic system \u2014 Attr 4",
+  "description": "Theta-ordered sequence ring buffer"
+ },
+ {
+  "id": "LIFE-L047-A5",
+  "suite": "L5_LIFE500",
+  "title": "Hippocampal episodic system \u2014 Attr 5",
+  "description": "One-shot BTSP plateau episode writing"
+ },
+ {
+  "id": "LIFE-L048-A1",
+  "suite": "L5_LIFE500",
+  "title": "7-Channel neuromodulation \u2014 Attr 1",
+  "description": "Precursor-backed DA, 5-HT, NE, ACh, Glu, GABA, eCB"
+ },
+ {
+  "id": "LIFE-L048-A2",
+  "suite": "L5_LIFE500",
+  "title": "7-Channel neuromodulation \u2014 Attr 2",
+  "description": "Phasic NE modulates workspace ignition gain"
+ },
+ {
+  "id": "LIFE-L048-A3",
+  "suite": "L5_LIFE500",
+  "title": "7-Channel neuromodulation \u2014 Attr 3",
+  "description": "ACh/NE expected vs unexpected uncertainty split"
+ },
+ {
+  "id": "LIFE-L048-A4",
+  "suite": "L5_LIFE500",
+  "title": "7-Channel neuromodulation \u2014 Attr 4",
+  "description": "Slow neuropeptide affective volume bus"
+ },
+ {
+  "id": "LIFE-L048-A5",
+  "suite": "L5_LIFE500",
+  "title": "7-Channel neuromodulation \u2014 Attr 5",
+  "description": "Oxytocin-like kin/affiliative gain modulator"
+ },
+ {
+  "id": "LIFE-L049-A1",
+  "suite": "L5_LIFE500",
+  "title": "Biophysical cell diversity \u2014 Attr 1",
+  "description": "Dale's-law excitatory & inhibitory classes"
+ },
+ {
+  "id": "LIFE-L049-A2",
+  "suite": "L5_LIFE500",
+  "title": "Biophysical cell diversity \u2014 Attr 2",
+  "description": "Intrinsic enteric ganglion units"
+ },
+ {
+  "id": "LIFE-L049-A3",
+  "suite": "L5_LIFE500",
+  "title": "Biophysical cell diversity \u2014 Attr 3",
+  "description": "Opponent sympathetic vs parasympathetic drives"
+ },
+ {
+  "id": "LIFE-L049-A4",
+  "suite": "L5_LIFE500",
+  "title": "Biophysical cell diversity \u2014 Attr 4",
+  "description": "Fast myelinated vs slow unmyelinated delays"
+ },
+ {
+  "id": "LIFE-L049-A5",
+  "suite": "L5_LIFE500",
+  "title": "Biophysical cell diversity \u2014 Attr 5",
+  "description": "Resistive gap-junction electrical syncytia"
+ },
+ {
+  "id": "LIFE-L050-A1",
+  "suite": "L5_LIFE500",
+  "title": "Glial-vascular support \u2014 Attr 1",
+  "description": "Tripartite astrocyte Ca2+ LTP gate"
+ },
+ {
+  "id": "LIFE-L050-A2",
+  "suite": "L5_LIFE500",
+  "title": "Glial-vascular support \u2014 Attr 2",
+  "description": "Slow glial working-memory persistence"
+ },
+ {
+  "id": "LIFE-L050-A3",
+  "suite": "L5_LIFE500",
+  "title": "Glial-vascular support \u2014 Attr 3",
+  "description": "Glycogen-lactate burst shuttle"
+ },
+ {
+  "id": "LIFE-L050-A4",
+  "suite": "L5_LIFE500",
+  "title": "Glial-vascular support \u2014 Attr 4",
+  "description": "Size-scaled microglial NREM pruning"
+ },
+ {
+  "id": "LIFE-L050-A5",
+  "suite": "L5_LIFE500",
+  "title": "Glial-vascular support \u2014 Attr 5",
+  "description": "Activity-tuned axonal delay plasticity"
+ },
+ {
+  "id": "LIFE-L051-A1",
+  "suite": "L5_LIFE500",
+  "title": "Multi-timescale plasticity \u2014 Attr 1",
+  "description": "Reward/novelty-gated 3-factor STDP"
+ },
+ {
+  "id": "LIFE-L051-A2",
+  "suite": "L5_LIFE500",
+  "title": "Multi-timescale plasticity \u2014 Attr 2",
+  "description": "Surprise-modulated meta-learning rate"
+ },
+ {
+  "id": "LIFE-L051-A3",
+  "suite": "L5_LIFE500",
+  "title": "Multi-timescale plasticity \u2014 Attr 3",
+  "description": "Bounded sparse eligibility ring (`\u22645%` syn)"
+ },
+ {
+  "id": "LIFE-L051-A4",
+  "suite": "L5_LIFE500",
+  "title": "Multi-timescale plasticity \u2014 Attr 4",
+  "description": "Heritable regional ABCD plasticity parameters"
+ },
+ {
+  "id": "LIFE-L051-A5",
+  "suite": "L5_LIFE500",
+  "title": "Multi-timescale plasticity \u2014 Attr 5",
+  "description": "Fusi cascade consolidation against forgetting"
+ },
+ {
+  "id": "LIFE-L052-A1",
+  "suite": "L5_LIFE500",
+  "title": "Multi-tier brain scaling \u2014 Attr 1",
+  "description": "Live byte & syn-events/s profiler in Tab 19"
+ },
+ {
+  "id": "LIFE-L052-A2",
+  "suite": "L5_LIFE500",
+  "title": "Multi-tier brain scaling \u2014 Attr 2",
+  "description": "Batched Tier-2 WebGPU/CUDA population kernels"
+ },
+ {
+  "id": "LIFE-L052-A3",
+  "suite": "L5_LIFE500",
+  "title": "Multi-tier brain scaling \u2014 Attr 3",
+  "description": "2% SDR expansion into packed CSR blocks"
+ },
+ {
+  "id": "LIFE-L052-A4",
+  "suite": "L5_LIFE500",
+  "title": "Multi-tier brain scaling \u2014 Attr 4",
+  "description": "Nested brains-in-brains S2S hierarchy"
+ },
+ {
+  "id": "LIFE-L052-A5",
+  "suite": "L5_LIFE500",
+  "title": "Multi-tier brain scaling \u2014 Attr 5",
+  "description": "Validated scaling path to 10^8 focal synapses (Tier W)"
+ },
+ {
+  "id": "LIFE-L053-A1",
+  "suite": "L5_LIFE500",
+  "title": "Decentralized ganglia \u2014 Attr 1",
+  "description": "Autonomous digestive enteric ring"
+ },
+ {
+  "id": "LIFE-L053-A2",
+  "suite": "L5_LIFE500",
+  "title": "Decentralized ganglia \u2014 Attr 2",
+  "description": "Segmental soft-limb reflex cords"
+ },
+ {
+  "id": "LIFE-L053-A3",
+  "suite": "L5_LIFE500",
+  "title": "Decentralized ganglia \u2014 Attr 3",
+  "description": "Dual-hemisphere callosal consensus"
+ },
+ {
+  "id": "LIFE-L053-A4",
+  "suite": "L5_LIFE500",
+  "title": "Decentralized ganglia \u2014 Attr 4",
+  "description": "Parallel reference-frame column voting"
+ },
+ {
+  "id": "LIFE-L053-A5",
+  "suite": "L5_LIFE500",
+  "title": "Decentralized ganglia \u2014 Attr 5",
+  "description": "Intrinsic cardiac & respiratory Ring-0 pacemakers"
+ },
+ {
+  "id": "LIFE-L054-A1",
+  "suite": "L5_LIFE500",
+  "title": "Generative world model \u2014 Attr 1",
+  "description": "One-step multi-modal sensory forecast"
+ },
+ {
+  "id": "LIFE-L054-A2",
+  "suite": "L5_LIFE500",
+  "title": "Generative world model \u2014 Attr 2",
+  "description": "Bus residual predictive coding"
+ },
+ {
+  "id": "LIFE-L054-A3",
+  "suite": "L5_LIFE500",
+  "title": "Generative world model \u2014 Attr 3",
+  "description": "Unified visceral + exteroceptive latent RSSM/JEPA"
+ },
+ {
+  "id": "LIFE-L054-A4",
+  "suite": "L5_LIFE500",
+  "title": "Generative world model \u2014 Attr 4",
+  "description": "Multi-layer hierarchical error passing"
+ },
+ {
+  "id": "LIFE-L054-A5",
+  "suite": "L5_LIFE500",
+  "title": "Generative world model \u2014 Attr 5",
+  "description": "Compositional VSA latent transitions"
+ },
+ {
+  "id": "LIFE-L055-A1",
+  "suite": "L5_LIFE500",
+  "title": "Global workspace \u2014 Attr 1",
+  "description": "Nonlinear competitive ignition threshold"
+ },
+ {
+  "id": "LIFE-L055-A2",
+  "suite": "L5_LIFE500",
+  "title": "Global workspace \u2014 Attr 2",
+  "description": "Down-tree broadcast writing to episodic memory"
+ },
+ {
+  "id": "LIFE-L055-A3",
+  "suite": "L5_LIFE500",
+  "title": "Global workspace \u2014 Attr 3",
+  "description": "Explicit metabolic ATP cost per ignition burst"
+ },
+ {
+  "id": "LIFE-L055-A4",
+  "suite": "L5_LIFE500",
+  "title": "Global workspace \u2014 Attr 4",
+  "description": "High-dimensional non-ignited echo reservoir"
+ },
+ {
+  "id": "LIFE-L055-A5",
+  "suite": "L5_LIFE500",
+  "title": "Global workspace \u2014 Attr 5",
+  "description": "Sustained recurrent workspace buffer (`K_ws` slots)"
+ },
+ {
+  "id": "LIFE-L056-A1",
+  "suite": "L5_LIFE500",
+  "title": "Selective attention \u2014 Attr 1",
+  "description": "Goal- & drive-modulated top-down gain"
+ },
+ {
+  "id": "LIFE-L056-A2",
+  "suite": "L5_LIFE500",
+  "title": "Selective attention \u2014 Attr 2",
+  "description": "Precision-weighted sensory selection"
+ },
+ {
+  "id": "LIFE-L056-A3",
+  "suite": "L5_LIFE500",
+  "title": "Selective attention \u2014 Attr 3",
+  "description": "Learned endogenous Attention Schema (`AST-1`)"
+ },
+ {
+  "id": "LIFE-L056-A4",
+  "suite": "L5_LIFE500",
+  "title": "Selective attention \u2014 Attr 4",
+  "description": "Bottom-up looming/surprise breakthrough"
+ },
+ {
+  "id": "LIFE-L056-A5",
+  "suite": "L5_LIFE500",
+  "title": "Selective attention \u2014 Attr 5",
+  "description": "Covert internal spotlight shift vs overt gaze saccade"
+ },
+ {
+  "id": "LIFE-L057-A1",
+  "suite": "L5_LIFE500",
+  "title": "Metacognition \u2014 Attr 1",
+  "description": "Second-order reliability monitor (`HOT-2`)"
+ },
+ {
+  "id": "LIFE-L057-A2",
+  "suite": "L5_LIFE500",
+  "title": "Metacognition \u2014 Attr 2",
+  "description": "Trajectory-divergence / ensemble uncertainty"
+ },
+ {
+  "id": "LIFE-L057-A3",
+  "suite": "L5_LIFE500",
+  "title": "Metacognition \u2014 Attr 3",
+  "description": "Adaptive trap opt-out & information-seeking scan"
+ },
+ {
+  "id": "LIFE-L057-A4",
+  "suite": "L5_LIFE500",
+  "title": "Metacognition \u2014 Attr 4",
+  "description": "Sensory precision propagated to decision confidence"
+ },
+ {
+  "id": "LIFE-L057-A5",
+  "suite": "L5_LIFE500",
+  "title": "Metacognition \u2014 Attr 5",
+  "description": "Well-calibrated Brier / ECE confidence readouts"
+ },
+ {
+  "id": "LIFE-L058-A1",
+  "suite": "L5_LIFE500",
+  "title": "Decision & policy search \u2014 Attr 1",
+  "description": "Pragmatic value + urgency-gated epistemic bonus"
+ },
+ {
+  "id": "LIFE-L058-A2",
+  "suite": "L5_LIFE500",
+  "title": "Decision & policy search \u2014 Attr 2",
+  "description": "Langevin / ensemble posterior policy sampling"
+ },
+ {
+  "id": "LIFE-L058-A3",
+  "suite": "L5_LIFE500",
+  "title": "Decision & policy search \u2014 Attr 3",
+  "description": "Keyed Philox / recorded QRNG exploration"
+ },
+ {
+  "id": "LIFE-L058-A4",
+  "suite": "L5_LIFE500",
+  "title": "Decision & policy search \u2014 Attr 4",
+  "description": "Multi-step expected-free-energy rollout"
+ },
+ {
+  "id": "LIFE-L058-A5",
+  "suite": "L5_LIFE500",
+  "title": "Decision & policy search \u2014 Attr 5",
+  "description": "State-dependent metabolic risk aversion"
+ },
+ {
+  "id": "LIFE-L059-A1",
+  "suite": "L5_LIFE500",
+  "title": "Curiosity & exploration \u2014 Attr 1",
+  "description": "Prediction-error / novelty intrinsic drive"
+ },
+ {
+  "id": "LIFE-L059-A2",
+  "suite": "L5_LIFE500",
+  "title": "Curiosity & exploration \u2014 Attr 2",
+  "description": "Multiplicative fuel-margin safety gate (`CNF-01`)"
+ },
+ {
+  "id": "LIFE-L059-A3",
+  "suite": "L5_LIFE500",
+  "title": "Curiosity & exploration \u2014 Attr 3",
+  "description": "Truncated L\u00e9vy-walk sparse search"
+ },
+ {
+  "id": "LIFE-L059-A4",
+  "suite": "L5_LIFE500",
+  "title": "Curiosity & exploration \u2014 Attr 4",
+  "description": "Deterministic chaotic-itinerancy mode switching"
+ },
+ {
+  "id": "LIFE-L059-A5",
+  "suite": "L5_LIFE500",
+  "title": "Curiosity & exploration \u2014 Attr 5",
+  "description": "Expected information-gain eye/antenna scanning"
+ },
+ {
+  "id": "LIFE-L060-A1",
+  "suite": "L5_LIFE500",
+  "title": "Embodied self-model \u2014 Attr 1",
+  "description": "Persistent recurrent visceral-postural self latent"
+ },
+ {
+  "id": "LIFE-L060-A2",
+  "suite": "L5_LIFE500",
+  "title": "Embodied self-model \u2014 Attr 2",
+  "description": "Forward prediction of own metabolic & motor trajectory"
+ },
+ {
+  "id": "LIFE-L060-A3",
+  "suite": "L5_LIFE500",
+  "title": "Embodied self-model \u2014 Attr 3",
+  "description": "Preventive risk avoidance from forecasted harm"
+ },
+ {
+  "id": "LIFE-L060-A4",
+  "suite": "L5_LIFE500",
+  "title": "Embodied self-model \u2014 Attr 4",
+  "description": "Efference-copy self vs conspecific distinction"
+ },
+ {
+  "id": "LIFE-L060-A5",
+  "suite": "L5_LIFE500",
+  "title": "Embodied self-model \u2014 Attr 5",
+  "description": "Autobiographical episode continuity across days"
+ },
+ {
+  "id": "LIFE-L061-A1",
+  "suite": "L5_LIFE500",
+  "title": "In-world regime inference \u2014 Attr 1",
+  "description": "Latent context detection of dome physics switches"
+ },
+ {
+  "id": "LIFE-L061-A2",
+  "suite": "L5_LIFE500",
+  "title": "In-world regime inference \u2014 Attr 2",
+  "description": "Suppresses destructive weight churn on unlearnable noise"
+ },
+ {
+  "id": "LIFE-L061-A3",
+  "suite": "L5_LIFE500",
+  "title": "In-world regime inference \u2014 Attr 3",
+  "description": "Discovers legal rate-limited physical world levers"
+ },
+ {
+  "id": "LIFE-L061-A4",
+  "suite": "L5_LIFE500",
+  "title": "In-world regime inference \u2014 Attr 4",
+  "description": "100% sandboxed within dome API (0 host escape)"
+ },
+ {
+  "id": "LIFE-L061-A5",
+  "suite": "L5_LIFE500",
+  "title": "In-world regime inference \u2014 Attr 5",
+  "description": "Causal clustering of hidden environmental regimes"
+ },
+ {
+  "id": "LIFE-L062-A1",
+  "suite": "L5_LIFE500",
+  "title": "Latent state geometry \u2014 Attr 1",
+  "description": "Intrinsic curvature of neural state trajectories"
+ },
+ {
+  "id": "LIFE-L062-A2",
+  "suite": "L5_LIFE500",
+  "title": "Latent state geometry \u2014 Attr 2",
+  "description": "Curvature coupled into interoceptive caution channel"
+ },
+ {
+  "id": "LIFE-L062-A3",
+  "suite": "L5_LIFE500",
+  "title": "Latent state geometry \u2014 Attr 3",
+  "description": "Learned danger-weighted Riemannian metric"
+ },
+ {
+  "id": "LIFE-L062-A4",
+  "suite": "L5_LIFE500",
+  "title": "Latent state geometry \u2014 Attr 4",
+  "description": "Geodesic divergence warning near chaotic saddles"
+ },
+ {
+  "id": "LIFE-L062-A5",
+  "suite": "L5_LIFE500",
+  "title": "Latent state geometry \u2014 Attr 5",
+  "description": "Optional Fubini-Study metric control comparison"
+ },
+ {
+  "id": "LIFE-L063-A1",
+  "suite": "L5_LIFE500",
+  "title": "Imagination & recombination \u2014 Attr 1",
+  "description": "Offline REM counterfactual episode synthesis"
+ },
+ {
+  "id": "LIFE-L063-A2",
+  "suite": "L5_LIFE500",
+  "title": "Imagination & recombination \u2014 Attr 2",
+  "description": "Generator-critic novel action screening (`F1`)"
+ },
+ {
+  "id": "LIFE-L063-A3",
+  "suite": "L5_LIFE500",
+  "title": "Imagination & recombination \u2014 Attr 3",
+  "description": "Pre-action latent trajectory simulation"
+ },
+ {
+  "id": "LIFE-L063-A4",
+  "suite": "L5_LIFE500",
+  "title": "Imagination & recombination \u2014 Attr 4",
+  "description": "Zero-shot compositional policy recombination"
+ },
+ {
+  "id": "LIFE-L063-A5",
+  "suite": "L5_LIFE500",
+  "title": "Imagination & recombination \u2014 Attr 5",
+  "description": "Surplus-energy juvenile locomotor/object play"
+ },
+ {
+  "id": "LIFE-L064-A1",
+  "suite": "L5_LIFE500",
+  "title": "Associative learning \u2014 Attr 1",
+  "description": "Patch caloric/toxin value conditioning"
+ },
+ {
+  "id": "LIFE-L064-A2",
+  "suite": "L5_LIFE500",
+  "title": "Associative learning \u2014 Attr 2",
+  "description": "Elemental + configural (`AB-`) cue learning"
+ },
+ {
+  "id": "LIFE-L064-A3",
+  "suite": "L5_LIFE500",
+  "title": "Associative learning \u2014 Attr 3",
+  "description": "Multi-second silent-gap trace conditioning"
+ },
+ {
+  "id": "LIFE-L064-A4",
+  "suite": "L5_LIFE500",
+  "title": "Associative learning \u2014 Attr 4",
+  "description": "Second-order cue-to-cue value propagation"
+ },
+ {
+  "id": "LIFE-L064-A5",
+  "suite": "L5_LIFE500",
+  "title": "Associative learning \u2014 Attr 5",
+  "description": "Role-filler compositional generalization"
+ },
+ {
+  "id": "LIFE-L065-A1",
+  "suite": "L5_LIFE500",
+  "title": "Working memory \u2014 Attr 1",
+  "description": "Persistent recurrent / NMDA-like maintenance"
+ },
+ {
+  "id": "LIFE-L065-A2",
+  "suite": "L5_LIFE500",
+  "title": "Working memory \u2014 Attr 2",
+  "description": "Input-gated liquid / SSM slow time constants"
+ },
+ {
+  "id": "LIFE-L065-A3",
+  "suite": "L5_LIFE500",
+  "title": "Working memory \u2014 Attr 3",
+  "description": "4\u20137 slot theta-gamma phase buffer"
+ },
+ {
+  "id": "LIFE-L065-A4",
+  "suite": "L5_LIFE500",
+  "title": "Working memory \u2014 Attr 4",
+  "description": "Predictable capacity-limit eviction curve"
+ },
+ {
+  "id": "LIFE-L065-A5",
+  "suite": "L5_LIFE500",
+  "title": "Working memory \u2014 Attr 5",
+  "description": "Glial slow calcium context bridge"
+ },
+ {
+  "id": "LIFE-L066-A1",
+  "suite": "L5_LIFE500",
+  "title": "Causal agency \u2014 Attr 1",
+  "description": "Closed-loop action-outcome contingency tracker"
+ },
+ {
+  "id": "LIFE-L066-A2",
+  "suite": "L5_LIFE500",
+  "title": "Causal agency \u2014 Attr 2",
+  "description": "Positive competence lift vs lesion & passive controls"
+ },
+ {
+  "id": "LIFE-L066-A3",
+  "suite": "L5_LIFE500",
+  "title": "Causal agency \u2014 Attr 3",
+  "description": "Pre-motor visceral veto (`Free Won't`, `M068`)"
+ },
+ {
+  "id": "LIFE-L066-A4",
+  "suite": "L5_LIFE500",
+  "title": "Causal agency \u2014 Attr 4",
+  "description": "Efference-prediction match agency readout"
+ },
+ {
+  "id": "LIFE-L066-A5",
+  "suite": "L5_LIFE500",
+  "title": "Causal agency \u2014 Attr 5",
+  "description": "Temporal compression of perceived action-outcome delay"
+ },
+ {
+  "id": "LIFE-L067-A1",
+  "suite": "L5_LIFE500",
+  "title": "Non-linguistic communication \u2014 Attr 1",
+  "description": "Persistent chemical substrate scent marks"
+ },
+ {
+  "id": "LIFE-L067-A2",
+  "suite": "L5_LIFE500",
+  "title": "Non-linguistic communication \u2014 Attr 2",
+  "description": "Modulated acoustic/vibrational calls"
+ },
+ {
+  "id": "LIFE-L067-A3",
+  "suite": "L5_LIFE500",
+  "title": "Non-linguistic communication \u2014 Attr 3",
+  "description": "Receiver contingency learned online (0 fixed table)"
+ },
+ {
+  "id": "LIFE-L067-A4",
+  "suite": "L5_LIFE500",
+  "title": "Non-linguistic communication \u2014 Attr 4",
+  "description": "Zahavi ATP-costly honest vs bluff dynamics"
+ },
+ {
+  "id": "LIFE-L067-A5",
+  "suite": "L5_LIFE500",
+  "title": "Non-linguistic communication \u2014 Attr 5",
+  "description": "Allopatric group signal dialect divergence"
+ },
+ {
+  "id": "LIFE-L068-A1",
+  "suite": "L5_LIFE500",
+  "title": "Spatial cognition \u2014 Attr 1",
+  "description": "Topological patch-transition graph"
+ },
+ {
+  "id": "LIFE-L068-A2",
+  "suite": "L5_LIFE500",
+  "title": "Spatial cognition \u2014 Attr 2",
+  "description": "Continuous-attractor dead-reckoning integration"
+ },
+ {
+  "id": "LIFE-L068-A3",
+  "suite": "L5_LIFE500",
+  "title": "Spatial cognition \u2014 Attr 3",
+  "description": "Metric + relational cognitive shortcut map"
+ },
+ {
+  "id": "LIFE-L068-A4",
+  "suite": "L5_LIFE500",
+  "title": "Spatial cognition \u2014 Attr 4",
+  "description": "Tolman-Eichenbaum structural schema transfer"
+ },
+ {
+  "id": "LIFE-L068-A5",
+  "suite": "L5_LIFE500",
+  "title": "Spatial cognition \u2014 Attr 5",
+  "description": "Visual/olfactory/slope landmark phase reset"
+ },
+ {
+  "id": "LIFE-L069-A1",
+  "suite": "L5_LIFE500",
+  "title": "Discrete affective modes \u2014 Attr 1",
+  "description": "Rapid defensive freeze/flight fear"
+ },
+ {
+  "id": "LIFE-L069-A2",
+  "suite": "L5_LIFE500",
+  "title": "Discrete affective modes \u2014 Attr 2",
+  "description": "Post-nutritive consummatory relief/reward"
+ },
+ {
+  "id": "LIFE-L069-A3",
+  "suite": "L5_LIFE500",
+  "title": "Discrete affective modes \u2014 Attr 3",
+  "description": "Blocked-goal invigoration & strategy shift"
+ },
+ {
+  "id": "LIFE-L069-A4",
+  "suite": "L5_LIFE500",
+  "title": "Discrete affective modes \u2014 Attr 4",
+  "description": "Parasympathetic safe-rest quiescence"
+ },
+ {
+  "id": "LIFE-L069-A5",
+  "suite": "L5_LIFE500",
+  "title": "Discrete affective modes \u2014 Attr 5",
+  "description": "Toxin disgust, territorial defense, kin-loss protest & care"
+ },
+ {
+  "id": "LIFE-L070-A1",
+  "suite": "L5_LIFE500",
+  "title": "Slow mood baselines \u2014 Attr 1",
+  "description": "2D fast valence \u00d7 arousal state"
+ },
+ {
+  "id": "LIFE-L070-A2",
+  "suite": "L5_LIFE500",
+  "title": "Slow mood baselines \u2014 Attr 2",
+  "description": "Slow neuropeptide mood EMA (`minutes\u2013hours`)"
+ },
+ {
+  "id": "LIFE-L070-A3",
+  "suite": "L5_LIFE500",
+  "title": "Slow mood baselines \u2014 Attr 3",
+  "description": "Bounded hysteresis without pathological lock"
+ },
+ {
+  "id": "LIFE-L070-A4",
+  "suite": "L5_LIFE500",
+  "title": "Slow mood baselines \u2014 Attr 4",
+  "description": "Positive mood widens safe exploratory radius"
+ },
+ {
+  "id": "LIFE-L070-A5",
+  "suite": "L5_LIFE500",
+  "title": "Slow mood baselines \u2014 Attr 5",
+  "description": "Gut precursor / microbiome modulation of mood tone"
+ },
+ {
+  "id": "LIFE-L071-A1",
+  "suite": "L5_LIFE500",
+  "title": "Visceral feeling readouts \u2014 Attr 1",
+  "description": "Trajectory-instability caution signal"
+ },
+ {
+  "id": "LIFE-L071-A2",
+  "suite": "L5_LIFE500",
+  "title": "Visceral feeling readouts \u2014 Attr 2",
+  "description": "Affiliative vs noxious surface contact valence"
+ },
+ {
+  "id": "LIFE-L071-A3",
+  "suite": "L5_LIFE500",
+  "title": "Visceral feeling readouts \u2014 Attr 3",
+  "description": "Topographic organ-deficit insula map"
+ },
+ {
+  "id": "LIFE-L071-A4",
+  "suite": "L5_LIFE500",
+  "title": "Visceral feeling readouts \u2014 Attr 4",
+  "description": "Linearly decodable affective quality manifold (`HOT-4`)"
+ },
+ {
+  "id": "LIFE-L071-A5",
+  "suite": "L5_LIFE500",
+  "title": "Visceral feeling readouts \u2014 Attr 5",
+  "description": "Hypoglycemic/osmotic error experienced as drive urgency"
+ },
+ {
+  "id": "LIFE-L072-A1",
+  "suite": "L5_LIFE500",
+  "title": "Incentive motivation \u2014 Attr 1",
+  "description": "Dopaminergic cue-triggered wanting (`incentive salience`)"
+ },
+ {
+  "id": "LIFE-L072-A2",
+  "suite": "L5_LIFE500",
+  "title": "Incentive motivation \u2014 Attr 2",
+  "description": "Hedonic satiation / alliesthesia gain shift"
+ },
+ {
+  "id": "LIFE-L072-A3",
+  "suite": "L5_LIFE500",
+  "title": "Incentive motivation \u2014 Attr 3",
+  "description": "Orexin-like metabolic arousal boost during fasting"
+ },
+ {
+  "id": "LIFE-L072-A4",
+  "suite": "L5_LIFE500",
+  "title": "Incentive motivation \u2014 Attr 4",
+  "description": "Urgency-ordered homeostatic drive arbitration"
+ },
+ {
+  "id": "LIFE-L072-A5",
+  "suite": "L5_LIFE500",
+  "title": "Incentive motivation \u2014 Attr 5",
+  "description": "Deprivation-amplified nutrient-specific seeking"
+ },
+ {
+  "id": "LIFE-L073-A1",
+  "suite": "L5_LIFE500",
+  "title": "Individual temperament \u2014 Attr 1",
+  "description": "4D bold / exploratory / reactive / social axis"
+ },
+ {
+  "id": "LIFE-L073-A2",
+  "suite": "L5_LIFE500",
+  "title": "Individual temperament \u2014 Attr 2",
+  "description": "Experience-dependent developmental canalization"
+ },
+ {
+  "id": "LIFE-L073-A3",
+  "suite": "L5_LIFE500",
+  "title": "Individual temperament \u2014 Attr 3",
+  "description": "Additive + epistatic genomic heritability"
+ },
+ {
+  "id": "LIFE-L073-A4",
+  "suite": "L5_LIFE500",
+  "title": "Individual temperament \u2014 Attr 4",
+  "description": "Keyed developmental micro-variance bet-hedging"
+ },
+ {
+  "id": "LIFE-L073-A5",
+  "suite": "L5_LIFE500",
+  "title": "Individual temperament \u2014 Attr 5",
+  "description": "Frequency-dependent polymorphism across niches"
+ },
+ {
+  "id": "LIFE-L074-A1",
+  "suite": "L5_LIFE500",
+  "title": "Acute stress response \u2014 Attr 1",
+  "description": "Glucocorticoid energy-mobilization cascade"
+ },
+ {
+  "id": "LIFE-L074-A2",
+  "suite": "L5_LIFE500",
+  "title": "Acute stress response \u2014 Attr 2",
+  "description": "Sympathetic cardiac/ventilatory surge"
+ },
+ {
+  "id": "LIFE-L074-A3",
+  "suite": "L5_LIFE500",
+  "title": "Acute stress response \u2014 Attr 3",
+  "description": "Low-detectability immobility freeze"
+ },
+ {
+  "id": "LIFE-L074-A4",
+  "suite": "L5_LIFE500",
+  "title": "Acute stress response \u2014 Attr 4",
+  "description": "High-power escape or defensive counter-strike"
+ },
+ {
+  "id": "LIFE-L074-A5",
+  "suite": "L5_LIFE500",
+  "title": "Acute stress response \u2014 Attr 5",
+  "description": "Active shelter-seeking & social buffering"
+ },
+ {
+  "id": "LIFE-L075-A1",
+  "suite": "L5_LIFE500",
+  "title": "Learned social attitudes \u2014 Attr 1",
+  "description": "Individual-specific peer valence memory"
+ },
+ {
+  "id": "LIFE-L075-A2",
+  "suite": "L5_LIFE500",
+  "title": "Learned social attitudes \u2014 Attr 2",
+  "description": "Outcome-updated trust/avoidance weights"
+ },
+ {
+  "id": "LIFE-L075-A3",
+  "suite": "L5_LIFE500",
+  "title": "Learned social attitudes \u2014 Attr 3",
+  "description": "Kin vs non-kin vs predator stance differentiation"
+ },
+ {
+  "id": "LIFE-L075-A4",
+  "suite": "L5_LIFE500",
+  "title": "Learned social attitudes \u2014 Attr 4",
+  "description": "Approach/avoidance posture modulation"
+ },
+ {
+  "id": "LIFE-L075-A5",
+  "suite": "L5_LIFE500",
+  "title": "Learned social attitudes \u2014 Attr 5",
+  "description": "Rapid attitude reversal following betrayal/aid"
+ },
+ {
+  "id": "LIFE-L076-A1",
+  "suite": "L5_LIFE500",
+  "title": "Reinforcement architecture \u2014 Attr 1",
+  "description": "Signed temporal-difference RPE signal"
+ },
+ {
+  "id": "LIFE-L076-A2",
+  "suite": "L5_LIFE500",
+  "title": "Reinforcement architecture \u2014 Attr 2",
+  "description": "Endogenous action-contingent phasic DA burst"
+ },
+ {
+  "id": "LIFE-L076-A3",
+  "suite": "L5_LIFE500",
+  "title": "Reinforcement architecture \u2014 Attr 3",
+  "description": "Tonic DA vigor / exploration scaling"
+ },
+ {
+  "id": "LIFE-L076-A4",
+  "suite": "L5_LIFE500",
+  "title": "Reinforcement architecture \u2014 Attr 4",
+  "description": "Affiliative contact & kin-survival reward"
+ },
+ {
+  "id": "LIFE-L076-A5",
+  "suite": "L5_LIFE500",
+  "title": "Reinforcement architecture \u2014 Attr 5",
+  "description": "Bounded novelty prediction-error bonus"
+ },
+ {
+  "id": "LIFE-L077-A1",
+  "suite": "L5_LIFE500",
+  "title": "Autonomous reproduction \u2014 Attr 1",
+  "description": "In-world budding / oviposition events"
+ },
+ {
+  "id": "LIFE-L077-A2",
+  "suite": "L5_LIFE500",
+  "title": "Autonomous reproduction \u2014 Attr 2",
+  "description": "Organism-initiated energy-threshold reproductive gate"
+ },
+ {
+  "id": "LIFE-L077-A3",
+  "suite": "L5_LIFE500",
+  "title": "Autonomous reproduction \u2014 Attr 3",
+  "description": "First-Law exact maternal yolk/lactation transfer"
+ },
+ {
+  "id": "LIFE-L077-A4",
+  "suite": "L5_LIFE500",
+  "title": "Autonomous reproduction \u2014 Attr 4",
+  "description": "Crowding-inhibited reproductive rate"
+ },
+ {
+  "id": "LIFE-L077-A5",
+  "suite": "L5_LIFE500",
+  "title": "Autonomous reproduction \u2014 Attr 5",
+  "description": "Meiotic-like crossover & mate recombination"
+ },
+ {
+  "id": "LIFE-L078-A1",
+  "suite": "L5_LIFE500",
+  "title": "Developmental genome \u2014 Attr 1",
+  "description": "Compact indirect developmental genome (`<4 KB`)"
+ },
+ {
+  "id": "LIFE-L078-A2",
+  "suite": "L5_LIFE500",
+  "title": "Developmental genome \u2014 Attr 2",
+  "description": "Heritable temperament & endocrine priors"
+ },
+ {
+  "id": "LIFE-L078-A3",
+  "suite": "L5_LIFE500",
+  "title": "Developmental genome \u2014 Attr 3",
+  "description": "Innate brainstem Ring-0 reflex wiring"
+ },
+ {
+  "id": "LIFE-L078-A4",
+  "suite": "L5_LIFE500",
+  "title": "Developmental genome \u2014 Attr 4",
+  "description": "Genomic bottleneck forcing modular reuse"
+ },
+ {
+  "id": "LIFE-L078-A5",
+  "suite": "L5_LIFE500",
+  "title": "Developmental genome \u2014 Attr 5",
+  "description": "16\u201364 gene developmental GRN matrix"
+ },
+ {
+  "id": "LIFE-L079-A1",
+  "suite": "L5_LIFE500",
+  "title": "Mutational operators \u2014 Attr 1",
+  "description": "Point & block-scale weight/GRN mutation"
+ },
+ {
+  "id": "LIFE-L079-A2",
+  "suite": "L5_LIFE500",
+  "title": "Mutational operators \u2014 Attr 2",
+  "description": "Temperament & time-constant mutation"
+ },
+ {
+  "id": "LIFE-L079-A3",
+  "suite": "L5_LIFE500",
+  "title": "Mutational operators \u2014 Attr 3",
+  "description": "Evolvable regional mutation-rate modifiers"
+ },
+ {
+  "id": "LIFE-L079-A4",
+  "suite": "L5_LIFE500",
+  "title": "Mutational operators \u2014 Attr 4",
+  "description": "Duplication/deletion of sensory rays or soft chambers"
+ },
+ {
+  "id": "LIFE-L079-A5",
+  "suite": "L5_LIFE500",
+  "title": "Mutational operators \u2014 Attr 5",
+  "description": "Keyed Philox / recorded QRNG mutation stream"
+ },
+ {
+  "id": "LIFE-L080-A1",
+  "suite": "L5_LIFE500",
+  "title": "Multicellular ontogeny \u2014 Attr 1",
+  "description": "Axonal/dendritic outgrowth during cleavage"
+ },
+ {
+  "id": "LIFE-L080-A2",
+  "suite": "L5_LIFE500",
+  "title": "Multicellular ontogeny \u2014 Attr 2",
+  "description": "Juvenile synaptogenesis overshoot + sleep pruning"
+ },
+ {
+  "id": "LIFE-L080-A3",
+  "suite": "L5_LIFE500",
+  "title": "Multicellular ontogeny \u2014 Attr 3",
+  "description": "Staged sensory-then-motor maturation waves"
+ },
+ {
+  "id": "LIFE-L080-A4",
+  "suite": "L5_LIFE500",
+  "title": "Multicellular ontogeny \u2014 Attr 4",
+  "description": "Steinberg cell-adhesion chamber morphogenesis"
+ },
+ {
+  "id": "LIFE-L080-A5",
+  "suite": "L5_LIFE500",
+  "title": "Multicellular ontogeny \u2014 Attr 5",
+  "description": "Experience-sensitive juvenile critical window"
+ },
+ {
+  "id": "LIFE-L081-A1",
+  "suite": "L5_LIFE500",
+  "title": "Natural selection & lineages \u2014 Attr 1",
+  "description": "Zero external fitness function\u2014viability & births only"
+ },
+ {
+  "id": "LIFE-L081-A2",
+  "suite": "L5_LIFE500",
+  "title": "Natural selection & lineages \u2014 Attr 2",
+  "description": "Complete phylogenetic DAG provenance log"
+ },
+ {
+  "id": "LIFE-L081-A3",
+  "suite": "L5_LIFE500",
+  "title": "Natural selection & lineages \u2014 Attr 3",
+  "description": "Multi-generation Baldwin genetic assimilation"
+ },
+ {
+  "id": "LIFE-L081-A4",
+  "suite": "L5_LIFE500",
+  "title": "Natural selection & lineages \u2014 Attr 4",
+  "description": "Reproductive/niche divergence into sympatric guilds"
+ },
+ {
+  "id": "LIFE-L081-A5",
+  "suite": "L5_LIFE500",
+  "title": "Natural selection & lineages \u2014 Attr 5",
+  "description": "Matched neutral-selection drift comparison baseline"
+ },
+ {
+  "id": "LIFE-L082-A1",
+  "suite": "L5_LIFE500",
+  "title": "Transgenerational epigenetics \u2014 Attr 1",
+  "description": "Maternal famine metabolic-thrift mark"
+ },
+ {
+  "id": "LIFE-L082-A2",
+  "suite": "L5_LIFE500",
+  "title": "Transgenerational epigenetics \u2014 Attr 2",
+  "description": "Reversible gene-expression gain modifiers"
+ },
+ {
+  "id": "LIFE-L082-A3",
+  "suite": "L5_LIFE500",
+  "title": "Transgenerational epigenetics \u2014 Attr 3",
+  "description": "High-predation maternal defensive priming"
+ },
+ {
+  "id": "LIFE-L082-A4",
+  "suite": "L5_LIFE500",
+  "title": "Transgenerational epigenetics \u2014 Attr 4",
+  "description": "Persistence across F1\u2013F2 before decay"
+ },
+ {
+  "id": "LIFE-L082-A5",
+  "suite": "L5_LIFE500",
+  "title": "Transgenerational epigenetics \u2014 Attr 5",
+  "description": "Rapid erasure upon sustained replete conditions"
+ },
+ {
+  "id": "LIFE-L083-A1",
+  "suite": "L5_LIFE500",
+  "title": "Parental care \u2014 Attr 1",
+  "description": "Trophallaxis / lactation enthalpy transfer"
+ },
+ {
+  "id": "LIFE-L083-A2",
+  "suite": "L5_LIFE500",
+  "title": "Parental care \u2014 Attr 2",
+  "description": "Active predator interception near offspring"
+ },
+ {
+  "id": "LIFE-L083-A3",
+  "suite": "L5_LIFE500",
+  "title": "Parental care \u2014 Attr 3",
+  "description": "Behavioral demonstration slowing for juveniles"
+ },
+ {
+  "id": "LIFE-L083-A4",
+  "suite": "L5_LIFE500",
+  "title": "Parental care \u2014 Attr 4",
+  "description": "Trivers parent-offspring weaning conflict"
+ },
+ {
+  "id": "LIFE-L083-A5",
+  "suite": "L5_LIFE500",
+  "title": "Parental care \u2014 Attr 5",
+  "description": "MHC / odor kin-offspring recognition"
+ },
+ {
+  "id": "LIFE-L084-A1",
+  "suite": "L5_LIFE500",
+  "title": "Juvenile life stage \u2014 Attr 1",
+  "description": "Morphologically distinct small juvenile stage"
+ },
+ {
+  "id": "LIFE-L084-A2",
+  "suite": "L5_LIFE500",
+  "title": "Juvenile life stage \u2014 Attr 2",
+  "description": "Early thermoregulatory/foraging dependency"
+ },
+ {
+  "id": "LIFE-L084-A3",
+  "suite": "L5_LIFE500",
+  "title": "Juvenile life stage \u2014 Attr 3",
+  "description": "Low-stakes locomotor & object play"
+ },
+ {
+  "id": "LIFE-L084-A4",
+  "suite": "L5_LIFE500",
+  "title": "Juvenile life stage \u2014 Attr 4",
+  "description": "Gradual transition to solid patch foraging"
+ },
+ {
+  "id": "LIFE-L084-A5",
+  "suite": "L5_LIFE500",
+  "title": "Juvenile life stage \u2014 Attr 5",
+  "description": "Realistic juvenile predation/starvation selection"
+ },
+ {
+  "id": "LIFE-L085-A1",
+  "suite": "L5_LIFE500",
+  "title": "Ecological resource use \u2014 Attr 1",
+  "description": "Patch grazing with saturating intake"
+ },
+ {
+  "id": "LIFE-L085-A2",
+  "suite": "L5_LIFE500",
+  "title": "Ecological resource use \u2014 Attr 2",
+  "description": "Shared finite dome nutrient standing stock"
+ },
+ {
+  "id": "LIFE-L085-A3",
+  "suite": "L5_LIFE500",
+  "title": "Ecological resource use \u2014 Attr 3",
+  "description": "Local patch depletion & logistic regrowth"
+ },
+ {
+  "id": "LIFE-L085-A4",
+  "suite": "L5_LIFE500",
+  "title": "Ecological resource use \u2014 Attr 4",
+  "description": "Spatial food caching with spoilage tracking"
+ },
+ {
+  "id": "LIFE-L085-A5",
+  "suite": "L5_LIFE500",
+  "title": "Ecological resource use \u2014 Attr 5",
+  "description": "Detritus-fertilized patch niche construction"
+ },
+ {
+  "id": "LIFE-L086-A1",
+  "suite": "L5_LIFE500",
+  "title": "Social organization \u2014 Attr 1",
+  "description": "Spatial encounter & compliant touch"
+ },
+ {
+  "id": "LIFE-L086-A2",
+  "suite": "L5_LIFE500",
+  "title": "Social organization \u2014 Attr 2",
+  "description": "Learned peer-specific approach/avoidance"
+ },
+ {
+  "id": "LIFE-L086-A3",
+  "suite": "L5_LIFE500",
+  "title": "Social organization \u2014 Attr 3",
+  "description": "MHC / lineage kin discrimination"
+ },
+ {
+  "id": "LIFE-L086-A4",
+  "suite": "L5_LIFE500",
+  "title": "Social organization \u2014 Attr 4",
+  "description": "Multi-agent cooperative stone/food task"
+ },
+ {
+  "id": "LIFE-L086-A5",
+  "suite": "L5_LIFE500",
+  "title": "Social organization \u2014 Attr 5",
+  "description": "Emergent dominance hierarchy reducing costly fights"
+ },
+ {
+  "id": "LIFE-L087-A1",
+  "suite": "L5_LIFE500",
+  "title": "Multimodal signaling \u2014 Attr 1",
+  "description": "Decaying substrate pheromone trails"
+ },
+ {
+  "id": "LIFE-L087-A2",
+  "suite": "L5_LIFE500",
+  "title": "Multimodal signaling \u2014 Attr 2",
+  "description": "Pitch/rate-modulated acoustic calls"
+ },
+ {
+  "id": "LIFE-L087-A3",
+  "suite": "L5_LIFE500",
+  "title": "Multimodal signaling \u2014 Attr 3",
+  "description": "Postural & chromatophore state displays"
+ },
+ {
+  "id": "LIFE-L087-A4",
+  "suite": "L5_LIFE500",
+  "title": "Multimodal signaling \u2014 Attr 4",
+  "description": "Predator-class-specific alarm calls"
+ },
+ {
+  "id": "LIFE-L087-A5",
+  "suite": "L5_LIFE500",
+  "title": "Multimodal signaling \u2014 Attr 5",
+  "description": "Socially copied signal sequences"
+ },
+ {
+  "id": "LIFE-L088-A1",
+  "suite": "L5_LIFE500",
+  "title": "Resource competition \u2014 Attr 1",
+  "description": "Zero-sum local patch depletion"
+ },
+ {
+  "id": "LIFE-L088-A2",
+  "suite": "L5_LIFE500",
+  "title": "Resource competition \u2014 Attr 2",
+  "description": "XPBD contact shoving & puncture damage"
+ },
+ {
+  "id": "LIFE-L088-A3",
+  "suite": "L5_LIFE500",
+  "title": "Resource competition \u2014 Attr 3",
+  "description": "Scent-bounded home-range defense"
+ },
+ {
+  "id": "LIFE-L088-A4",
+  "suite": "L5_LIFE500",
+  "title": "Resource competition \u2014 Attr 4",
+  "description": "Cache guarding against pilferers"
+ },
+ {
+  "id": "LIFE-L088-A5",
+  "suite": "L5_LIFE500",
+  "title": "Resource competition \u2014 Attr 5",
+  "description": "Acoustic/display jamming & bluff detection"
+ },
+ {
+  "id": "LIFE-L089-A1",
+  "suite": "L5_LIFE500",
+  "title": "Predator-prey dynamics \u2014 Attr 1",
+  "description": "Spatial predation-risk landscape"
+ },
+ {
+  "id": "LIFE-L089-A2",
+  "suite": "L5_LIFE500",
+  "title": "Predator-prey dynamics \u2014 Attr 2",
+  "description": "Autonomous coevolving predator guild in dome"
+ },
+ {
+  "id": "LIFE-L089-A3",
+  "suite": "L5_LIFE500",
+  "title": "Predator-prey dynamics \u2014 Attr 3",
+  "description": "Protean erratic dodge, crypsis & autotomy"
+ },
+ {
+  "id": "LIFE-L089-A4",
+  "suite": "L5_LIFE500",
+  "title": "Predator-prey dynamics \u2014 Attr 4",
+  "description": "Stalking, ambush & pack interception"
+ },
+ {
+  "id": "LIFE-L089-A5",
+  "suite": "L5_LIFE500",
+  "title": "Predator-prey dynamics \u2014 Attr 5",
+  "description": "Reciprocal morphological/sensory arms race"
+ },
+ {
+  "id": "LIFE-L090-A1",
+  "suite": "L5_LIFE500",
+  "title": "Biosphere physics \u2014 Attr 1",
+  "description": "No scripted narrative\u2014physics & stoichiometry only"
+ },
+ {
+  "id": "LIFE-L090-A2",
+  "suite": "L5_LIFE500",
+  "title": "Biosphere physics \u2014 Attr 2",
+  "description": "Diurnal + seasonal solar irradiance wave"
+ },
+ {
+  "id": "LIFE-L090-A3",
+  "suite": "L5_LIFE500",
+  "title": "Biosphere physics \u2014 Attr 3",
+  "description": "Preregistered temperature, viscosity & toxin dials"
+ },
+ {
+  "id": "LIFE-L090-A4",
+  "suite": "L5_LIFE500",
+  "title": "Biosphere physics \u2014 Attr 4",
+  "description": "Slime corridors, burrows & waste-garden construction"
+ },
+ {
+  "id": "LIFE-L090-A5",
+  "suite": "L5_LIFE500",
+  "title": "Biosphere physics \u2014 Attr 5",
+  "description": "Bounded non-exploding multi-guild Lotka-Volterra cycles"
+ },
+ {
+  "id": "LIFE-L091-A1",
+  "suite": "L5_LIFE500",
+  "title": "Cultural transmission \u2014 Attr 1",
+  "description": "Visual/chemosensory observational foraging"
+ },
+ {
+  "id": "LIFE-L091-A2",
+  "suite": "L5_LIFE500",
+  "title": "Cultural transmission \u2014 Attr 2",
+  "description": "Conformist / payoff-biased peer copying"
+ },
+ {
+  "id": "LIFE-L091-A3",
+  "suite": "L5_LIFE500",
+  "title": "Cultural transmission \u2014 Attr 3",
+  "description": "Multi-generation persistence of non-genetic foraging routes"
+ },
+ {
+  "id": "LIFE-L091-A4",
+  "suite": "L5_LIFE500",
+  "title": "Cultural transmission \u2014 Attr 4",
+  "description": "Diffusion of novel cache-opening techniques"
+ },
+ {
+  "id": "LIFE-L091-A5",
+  "suite": "L5_LIFE500",
+  "title": "Cultural transmission \u2014 Attr 5",
+  "description": "Costly elder demonstration improving juvenile learning"
+ },
+ {
+  "id": "LIFE-L092-A1",
+  "suite": "L5_LIFE500",
+  "title": "Affective contagion & aid \u2014 Attr 1",
+  "description": "Decoding peer distress calls & posture"
+ },
+ {
+  "id": "LIFE-L092-A2",
+  "suite": "L5_LIFE500",
+  "title": "Affective contagion & aid \u2014 Attr 2",
+  "description": "Autonomic arousal coupling across neighbors"
+ },
+ {
+  "id": "LIFE-L092-A3",
+  "suite": "L5_LIFE500",
+  "title": "Affective contagion & aid \u2014 Attr 3",
+  "description": "Targeted food sharing or trap rescue of kin/allies"
+ },
+ {
+  "id": "LIFE-L092-A4",
+  "suite": "L5_LIFE500",
+  "title": "Affective contagion & aid \u2014 Attr 4",
+  "description": "Post-conflict affiliative contact calming"
+ },
+ {
+  "id": "LIFE-L092-A5",
+  "suite": "L5_LIFE500",
+  "title": "Affective contagion & aid \u2014 Attr 5",
+  "description": "Group alarm cascade across sensory horizon"
+ },
+ {
+  "id": "LIFE-L093-A1",
+  "suite": "L5_LIFE500",
+  "title": "Mate choice \u2014 Attr 1",
+  "description": "Complementary mating types / sexes"
+ },
+ {
+  "id": "LIFE-L093-A2",
+  "suite": "L5_LIFE500",
+  "title": "Mate choice \u2014 Attr 2",
+  "description": "Multi-step courtship display & approach"
+ },
+ {
+  "id": "LIFE-L093-A3",
+  "suite": "L5_LIFE500",
+  "title": "Mate choice \u2014 Attr 3",
+  "description": "Condition-dependent ornament preference"
+ },
+ {
+  "id": "LIFE-L093-A4",
+  "suite": "L5_LIFE500",
+  "title": "Mate choice \u2014 Attr 4",
+  "description": "ATP/drag-costly honest Zahavi traits"
+ },
+ {
+  "id": "LIFE-L093-A5",
+  "suite": "L5_LIFE500",
+  "title": "Mate choice \u2014 Attr 5",
+  "description": "Outbred MHC-dissimilar mate preference"
+ },
+ {
+  "id": "LIFE-L094-A1",
+  "suite": "L5_LIFE500",
+  "title": "Collective swarm behavior \u2014 Attr 1",
+  "description": "O(N_pop+C) local alignment/cohesion flocking"
+ },
+ {
+  "id": "LIFE-L094-A2",
+  "suite": "L5_LIFE500",
+  "title": "Collective swarm behavior \u2014 Attr 2",
+  "description": "Quorum-sensing patch migration decisions"
+ },
+ {
+  "id": "LIFE-L094-A3",
+  "suite": "L5_LIFE500",
+  "title": "Collective swarm behavior \u2014 Attr 3",
+  "description": "Phase entrainment to shared in-world solar/acoustic pulses"
+ },
+ {
+  "id": "LIFE-L094-A4",
+  "suite": "L5_LIFE500",
+  "title": "Collective swarm behavior \u2014 Attr 4",
+  "description": "Emergent sentinel, forager & brood-care castes"
+ },
+ {
+  "id": "LIFE-L094-A5",
+  "suite": "L5_LIFE500",
+  "title": "Collective swarm behavior \u2014 Attr 5",
+  "description": "Colonial vascularly linked zooid option (`SOFT39`)"
+ },
+ {
+  "id": "LIFE-L095-A1",
+  "suite": "L5_LIFE500",
+  "title": "Causal wiring integrity \u2014 Attr 1",
+  "description": "Complete machine-readable organ coupling DAG"
+ },
+ {
+  "id": "LIFE-L095-A2",
+  "suite": "L5_LIFE500",
+  "title": "Causal wiring integrity \u2014 Attr 2",
+  "description": "Universal `lesion()` & `shamLesion()` hooks"
+ },
+ {
+  "id": "LIFE-L095-A3",
+  "suite": "L5_LIFE500",
+  "title": "Causal wiring integrity \u2014 Attr 3",
+  "description": "Automated C-NC zero-cosmetic-parts sweep"
+ },
+ {
+  "id": "LIFE-L095-A4",
+  "suite": "L5_LIFE500",
+  "title": "Causal wiring integrity \u2014 Attr 4",
+  "description": "Perturbation -> downstream \u0394trajectory verified"
+ },
+ {
+  "id": "LIFE-L095-A5",
+  "suite": "L5_LIFE500",
+  "title": "Causal wiring integrity \u2014 Attr 5",
+  "description": "AST static audit banning hidden scripted helpers"
+ },
+ {
+  "id": "LIFE-L096-A1",
+  "suite": "L5_LIFE500",
+  "title": "Controlled stochasticity \u2014 Attr 1",
+  "description": "Recorded QRNG / keyed Philox4x32-10 streams"
+ },
+ {
+  "id": "LIFE-L096-A2",
+  "suite": "L5_LIFE500",
+  "title": "Controlled stochasticity \u2014 Attr 2",
+  "description": "WORLD_EXOG vs ENTITY_INT PRNG isolation"
+ },
+ {
+  "id": "LIFE-L096-A3",
+  "suite": "L5_LIFE500",
+  "title": "Controlled stochasticity \u2014 Attr 3",
+  "description": "Bit-exact `.alifebin` snapshot/restore"
+ },
+ {
+  "id": "LIFE-L096-A4",
+  "suite": "L5_LIFE500",
+  "title": "Controlled stochasticity \u2014 Attr 4",
+  "description": "Self-tuned \u03c3\u22481 avalanche criticality"
+ },
+ {
+  "id": "LIFE-L096-A5",
+  "suite": "L5_LIFE500",
+  "title": "Controlled stochasticity \u2014 Attr 5",
+  "description": "Neutral drift & shuffled-stream null models"
+ },
+ {
+  "id": "LIFE-L097-A1",
+  "suite": "L5_LIFE500",
+  "title": "Non-copied xenobiology \u2014 Attr 1",
+  "description": "Original electro/lateral-line/plume sensor mixes"
+ },
+ {
+  "id": "LIFE-L097-A2",
+  "suite": "L5_LIFE500",
+  "title": "Non-copied xenobiology \u2014 Attr 2",
+  "description": "Optional Q\u226410 register tested vs classical baseline"
+ },
+ {
+  "id": "LIFE-L097-A3",
+  "suite": "L5_LIFE500",
+  "title": "Non-copied xenobiology \u2014 Attr 3",
+  "description": "Non-anthropomorphic radial/segmented hydrostats"
+ },
+ {
+  "id": "LIFE-L097-A4",
+  "suite": "L5_LIFE500",
+  "title": "Non-copied xenobiology \u2014 Attr 4",
+  "description": "De-novo organlet differentiation under selection"
+ },
+ {
+  "id": "LIFE-L097-A5",
+  "suite": "L5_LIFE500",
+  "title": "Non-copied xenobiology \u2014 Attr 5",
+  "description": "Configurable non-standard stoichiometric chemistries"
+ },
+ {
+  "id": "LIFE-L098-A1",
+  "suite": "L5_LIFE500",
+  "title": "Volumetric soft mechanics \u2014 Attr 1",
+  "description": "Tracked coelomic volume V(t) (`|\u0394V|/V_0 < 1%`)"
+ },
+ {
+  "id": "LIFE-L098-A2",
+  "suite": "L5_LIFE500",
+  "title": "Volumetric soft mechanics \u2014 Attr 2",
+  "description": "Pressurized defensive body expansion"
+ },
+ {
+  "id": "LIFE-L098-A3",
+  "suite": "L5_LIFE500",
+  "title": "Volumetric soft mechanics \u2014 Attr 3",
+  "description": "ATP-costly narrow-aperture traversal"
+ },
+ {
+  "id": "LIFE-L098-A4",
+  "suite": "L5_LIFE500",
+  "title": "Volumetric soft mechanics \u2014 Attr 4",
+  "description": "Explicit elastic + pressure work ledger booking"
+ },
+ {
+  "id": "LIFE-L098-A5",
+  "suite": "L5_LIFE500",
+  "title": "Volumetric soft mechanics \u2014 Attr 5",
+  "description": "Proprioceptive body-volume & strain readout"
+ },
+ {
+  "id": "LIFE-L099-A1",
+  "suite": "L5_LIFE500",
+  "title": "Sandboxed in-world levers \u2014 Attr 1",
+  "description": "Detects environmental parameter step-changes"
+ },
+ {
+  "id": "LIFE-L099-A2",
+  "suite": "L5_LIFE500",
+  "title": "Sandboxed in-world levers \u2014 Attr 2",
+  "description": "Learns instrumental value of legal physical switches"
+ },
+ {
+  "id": "LIFE-L099-A3",
+  "suite": "L5_LIFE500",
+  "title": "Sandboxed in-world levers \u2014 Attr 3",
+  "description": "Rate-limited & kJ-priced dome mechanics (0 host access)"
+ },
+ {
+  "id": "LIFE-L099-A4",
+  "suite": "L5_LIFE500",
+  "title": "Sandboxed in-world levers \u2014 Attr 4",
+  "description": "Immutable tamper-evident intervention log"
+ },
+ {
+  "id": "LIFE-L099-A5",
+  "suite": "L5_LIFE500",
+  "title": "Sandboxed in-world levers \u2014 Attr 5",
+  "description": "Forecasts consequences of own niche modifications"
+ },
+ {
+  "id": "LIFE-L100-A1",
+  "suite": "L5_LIFE500",
+  "title": "Preregistered lab rigor \u2014 Attr 1",
+  "description": "Written hypothesis & thresholds locked pre-test"
+ },
+ {
+  "id": "LIFE-L100-A2",
+  "suite": "L5_LIFE500",
+  "title": "Preregistered lab rigor \u2014 Attr 2",
+  "description": "Tier-1 cross-OS SHA-256 hash verification"
+ },
+ {
+  "id": "LIFE-L100-A3",
+  "suite": "L5_LIFE500",
+  "title": "Preregistered lab rigor \u2014 Attr 3",
+  "description": "Strict Practice / Tuning / Burn-on-Fail Test split"
+ },
+ {
+  "id": "LIFE-L100-A4",
+  "suite": "L5_LIFE500",
+  "title": "Preregistered lab rigor \u2014 Attr 4",
+  "description": "Headless CI gate (`GATE-01..13`)"
+ },
+ {
+  "id": "LIFE-L100-A5",
+  "suite": "L5_LIFE500",
+  "title": "Preregistered lab rigor \u2014 Attr 5",
+  "description": "Power-sized paired seeds + Holm-Bonferroni FWER"
+ },
+ {
+  "id": "N01",
+  "suite": "L6_NOVEL100",
+  "title": "Berry-phase circadian clock",
+  "description": "Estimates photoperiod phase from geometric phase of a `Q \u2264 4` internal state; benchmarked against parameter-matched classical `SO(2)` phase ring."
+ },
+ {
+  "id": "N02",
+  "suite": "L6_NOVEL100",
+  "title": "Fubini\u2013Study state-change surprise",
+  "description": "Stepwise Fubini\u2013Study angle between internal states drives salience; must match or beat classical cosine-distance surprise at equal FLOPs."
+ },
+ {
+  "id": "N03",
+  "suite": "L6_NOVEL100",
+  "title": "Topological winding-number mood lock",
+  "description": "Discrete integer winding invariant prevents chattering mood flips from subthreshold noise while permitting true bifurcation switches."
+ },
+ {
+  "id": "N04",
+  "suite": "L6_NOVEL100",
+  "title": "Metric-preconditioned natural plasticity",
+  "description": "Updates preconditioned by diagonal/block Fisher or quantum geometric metric reduce overshoot (`\u2265 20%` fewer oscillations vs Euclidean SGD)."
+ },
+ {
+  "id": "N05",
+  "suite": "L6_NOVEL100",
+  "title": "Statistical chance literacy",
+  "description": "Runs/entropy monitor distinguishes pure `50/50` unlearnable noise dials from structured contingencies and suppresses superstitious `\u0394w` churn (`\u2265 60%` churn drop)."
+ },
+ {
+  "id": "N06",
+  "suite": "L6_NOVEL100",
+  "title": "Endogenous measurement-basis control",
+  "description": "Selects readout projection angle of internal state register to modulate exploratory variance intentionally vs fixed-basis ablation."
+ },
+ {
+  "id": "N07",
+  "suite": "L6_NOVEL100",
+  "title": "Non-commuting context order effects",
+  "description": "Sequential evaluation through non-commuting projections reproduces lawful context/framing sensitivity tested on reversed cue pairs."
+ },
+ {
+  "id": "N08",
+  "suite": "L6_NOVEL100",
+  "title": "State-trajectory path-length sleep drive",
+  "description": "Process-S sleep pressure integrates intrinsic manifold path length traveled while awake (`r \u2265 0.70` with post-wake NREM delta need)."
+ },
+ {
+  "id": "N09",
+  "suite": "L6_NOVEL100",
+  "title": "Trajectory-curvature metacognitive brake",
+  "description": "Sharp intrinsic curvature `\u03ba(t)` of hidden neural trajectories triggers hesitation, active gaze scanning, and workspace re-ignition."
+ },
+ {
+  "id": "N10",
+  "suite": "L6_NOVEL100",
+  "title": "Riemannian danger-geodesic planning",
+  "description": "Plans detours along metric-weighted danger geodesics (`cost = d_s \u00b7 (1 + \u03bb\u00b7p_harm)`), reducing hazard damage `\u2265 40%` vs Euclidean shortest path."
+ },
+ {
+  "id": "N11",
+  "suite": "L6_NOVEL100",
+  "title": "Ring-guarded endogenous gain surgery",
+  "description": "Attenuates or boosts `Ring-1` specialist couplings via `WSE-OP01` when internal forward model predicts net survival lift (`Ring-0` untouched)."
+ },
+ {
+  "id": "N12",
+  "suite": "L6_NOVEL100",
+  "title": "Pre-task neuromodulatory self-priming",
+  "description": "Releases bounded preparatory `NE/ACh` gain shift prior to entering known high-predation or high-precision zones."
+ },
+ {
+  "id": "N13",
+  "suite": "L6_NOVEL100",
+  "title": "Visceral pre-motor 'Free Won't' veto",
+  "description": "Cancels initiated motor impulse within `50 ms` when forward visceral predictor forecasts lethal pressure/ATP loss (`M068`)."
+ },
+ {
+  "id": "N14",
+  "suite": "L6_NOVEL100",
+  "title": "Sleep sensitivity-probe tagging",
+  "description": "Injects micro-perturbations during NREM/REM to estimate synapse survival salience and shields top-ranked wires against complement pruning."
+ },
+ {
+  "id": "N15",
+  "suite": "L6_NOVEL100",
+  "title": "ATP-paid cortical checkpoint & rollback",
+  "description": "Spends booked `E_atp` prior to acute hazard to store `< 64 KB` `Ring-1` XOR checkpoint and restores on severe nociceptive trauma (`D_creature` scope)."
+ },
+ {
+  "id": "N16",
+  "suite": "L6_NOVEL100",
+  "title": "Longitudinal weight-drift self-audit",
+  "description": "Monitors cosine divergence of `Ring-1` weights from post-juvenile anchor and elevates caution/consolidation when drift spikes."
+ },
+ {
+  "id": "N17",
+  "suite": "L6_NOVEL100",
+  "title": "Endogenous pre-action calibration commit",
+  "description": "Commits scalar payoff/sensory forecast prior to action execution and down-weights chronically overconfident specialist voters (`ECE \u2264 0.08`)."
+ },
+ {
+  "id": "N18",
+  "suite": "L6_NOVEL100",
+  "title": "Metabolic ATP plasticity auction",
+  "description": "Parallel specialists bid `E_atp` proportional to local TD/prediction surprise for bounded per-step synaptic write bandwidth."
+ },
+ {
+  "id": "N19",
+  "suite": "L6_NOVEL100",
+  "title": "Active extinction of stale superstitions",
+  "description": "Targeted LTD/unbinding clears high-cost defensive Traces after `\u2265 K` safe disconfirmations (`\u2265 50%` faster recovery vs passive decay)."
+ },
+ {
+  "id": "N20",
+  "suite": "L6_NOVEL100",
+  "title": "Dynamic visceral perfusion arbitration",
+  "description": "Allostatic hub reallocates circulating glucose/O2 between brain, gut, and locomotor muscle according to acute survival phase."
+ },
+ {
+  "id": "N21",
+  "suite": "L6_NOVEL100",
+  "title": "Replayable `.sensorlog` step-budget sense",
+  "description": "Reads deterministic recorded step-budget counter from `.sensorlog` (`0` live `performance.now()` calls in Tier-1!) and adapts plan horizon."
+ },
+ {
+  "id": "N22",
+  "suite": "L6_NOVEL100",
+  "title": "Online latent physics-dial estimation",
+  "description": "Continuously infers dome gravity, fluid viscosity, thermal conductivity, and solar period as explicit latent context variables (`R\u00b2 \u2265 0.75`)."
+ },
+ {
+  "id": "N23",
+  "suite": "L6_NOVEL100",
+  "title": "Visceral enthalpy-anomaly avoidance",
+  "description": "Detects mismatch between ingested oral expectation and absorbed `E_gut` enthalpy (`N99`) or corrupted test zones and avoids them."
+ },
+ {
+  "id": "N24",
+  "suite": "L6_NOVEL100",
+  "title": "Snapshot-branch state-recurrence sense",
+  "description": "Detects exact sensory-visceral sequence match against episodic ring after sandbox branch/replay and adapts choice immediately."
+ },
+ {
+  "id": "N25",
+  "suite": "L6_NOVEL100",
+  "title": "Compute-scarcity horizon throttling",
+  "description": "Under recorded high-load regime dials, smoothly truncates planning depth `G_plan` before violating action deadlines."
+ },
+ {
+  "id": "N26",
+  "suite": "L6_NOVEL100",
+  "title": "Logged dome-intervention contingency",
+  "description": "Learns lawful contingencies between display actions and preregistered automated dome-supply dispensers (strictly in-world)."
+ },
+ {
+  "id": "N27",
+  "suite": "L6_NOVEL100",
+  "title": "Post-switch boundary exploration surge",
+  "description": "Elevates epistemic exploration specifically after `NE` unexpected-uncertainty detector flags an environmental rule change."
+ },
+ {
+  "id": "N28",
+  "suite": "L6_NOVEL100",
+  "title": "Multi-dome regime self-localization",
+  "description": "Identifies which archipelago dome biome (`aquatic, arid, high-drag, cold`) it occupies within `\u2264 200` sensory steps."
+ },
+ {
+  "id": "N29",
+  "suite": "L6_NOVEL100",
+  "title": "Blank-episodic / mature-soma adaptation",
+  "description": "When spawned with empty `CA3` episodic buffer inside an adult body, elevates social observation weight from experienced peers."
+ },
+ {
+  "id": "N30",
+  "suite": "L6_NOVEL100",
+  "title": "Self-inspection ATP budgeting",
+  "description": "Accounts for exact `E_atp` cost of active electrolocation, saccades, and `WSE` self-probes, silencing costly probes during fasting."
+ },
+ {
+  "id": "N31",
+  "suite": "L6_NOVEL100",
+  "title": "Coarse cortical-activity interoception",
+  "description": "Reads `O(1)` regional firing-rate & synchrony summary of its own brain as an internal cognitive-effort channel."
+ },
+ {
+  "id": "N32",
+  "suite": "L6_NOVEL100",
+  "title": "Contact-range bioelectric peer reading",
+  "description": "Detects neighbor muscle/spike dipole field at `< 2` body lengths (inverse-cube attenuated) to anticipate lunges or cooperation."
+ },
+ {
+  "id": "N33",
+  "suite": "L6_NOVEL100",
+  "title": "Secreted fatigue-metabolite chemosense",
+  "description": "Detects local peer adenosine/lactate exhalation to coordinate staggered sentinel sleep shifts (`N54`)."
+ },
+ {
+  "id": "N34",
+  "suite": "L6_NOVEL100",
+  "title": "Spatial metabolic-rate zone navigation",
+  "description": "Maps dome temperature/nutrient-regrowth rate gradients (`Q10` zones) to rest in cool refuges and forage in productive warm bands."
+ },
+ {
+  "id": "N35",
+  "suite": "L6_NOVEL100",
+  "title": "Somatic damage-rate radiation avoidance",
+  "description": "Senses elevated cellular ROS / mutation stress in hazardous patches via visceral damage afferents and retreats to shielded cover."
+ },
+ {
+  "id": "N36",
+  "suite": "L6_NOVEL100",
+  "title": "Behavioral photoperiod self-entrainment",
+  "description": "Regulates burrow-shade vs sunlit exposure timing to keep SCN circadian clock phase-locked to brief food blooms."
+ },
+ {
+  "id": "N37",
+  "suite": "L6_NOVEL100",
+  "title": "Topographic slope & substrate-stiffness map",
+  "description": "Uses ground incline and viscoelastic substrate compliance as non-visual dead-reckoning landmarks in total darkness."
+ },
+ {
+  "id": "N38",
+  "suite": "L6_NOVEL100",
+  "title": "Contact MHC / surface-peptide kin assay",
+  "description": "Reads heritable surface-marker cosine similarity upon compliant touch to gate kin altruism and outbred mate choice."
+ },
+ {
+  "id": "N39",
+  "suite": "L6_NOVEL100",
+  "title": "Context-illusion discount learning",
+  "description": "Initially exhibits surround-contrast perceptual bias, then learns top-down precision discounts when payoff feedback disconfirms illusion."
+ },
+ {
+  "id": "N40",
+  "suite": "L6_NOVEL100",
+  "title": "Goal-steered bistable percept switching",
+  "description": "Top-down workspace bias flips interpretation of ambiguous figure-ground/plume mixtures according to current homeostatic need."
+ },
+ {
+  "id": "N41",
+  "suite": "L6_NOVEL100",
+  "title": "Bounded maternal developmental priming",
+  "description": "Validated maternal survival niche biases `1\u20132` low-dimensional epigenetic receptor/gain priors in yolk (**explicitly non-Lamarckian: zero weight-matrix copy**)."
+ },
+ {
+  "id": "N42",
+  "suite": "L6_NOVEL100",
+  "title": "Acoustic/tactile huddle replay cueing",
+  "description": "Co-sleeping kin emit low-amplitude rhythmic cues biasing which shared daytime hazard landmarks undergo NREM replay."
+ },
+ {
+  "id": "N43",
+  "suite": "L6_NOVEL100",
+  "title": "Trauma-proportional threat replay",
+  "description": "Post-predator NREM/REM defensive escape rehearsal frequency scales monotonically with daytime nociceptive/fear load."
+ },
+ {
+  "id": "N44",
+  "suite": "L6_NOVEL100",
+  "title": "Reality-monitored REM rollout steering",
+  "description": "`HOT-1` tags REM rollouts as endogenous (`is_dream = 1`) while steering counterfactual branches toward high-uncertainty map frontiers."
+ },
+ {
+  "id": "N45",
+  "suite": "L6_NOVEL100",
+  "title": "REM epistemic-uncertainty tagging",
+  "description": "REM synthesis writes variance/curiosity tags\u2014never false experienced visit counts\u2014preventing delusional food-patch certainty."
+ },
+ {
+  "id": "N46",
+  "suite": "L6_NOVEL100",
+  "title": "REM-synthesized display motif spread",
+  "description": "Novel call/chromatophore sequences recombined during REM persist and spread culturally if positively reinforced in waking bouts."
+ },
+ {
+  "id": "N47",
+  "suite": "L6_NOVEL100",
+  "title": "Stress-modulated germline variance",
+  "description": "Chronic unresolved allostatic load elevates offspring mutation step-size within safe canalized bounds (`M088`)."
+ },
+ {
+  "id": "N48",
+  "suite": "L6_NOVEL100",
+  "title": "Reversible F1 toxin-caution mark",
+  "description": "Parental acute poisoning elevates F1 juvenile bitter-rejection gain for `1\u20132` generations, decaying cleanly without re-exposure."
+ },
+ {
+  "id": "N49",
+  "suite": "L6_NOVEL100",
+  "title": "Ultra-slow torpor maintenance ticks",
+  "description": "During cryptobiotic/torpor arrest (`< 2%` basal burn), periodic low-energy checkpoints preserve core `Fusi` cascade memories."
+ },
+ {
+  "id": "N50",
+  "suite": "L6_NOVEL100",
+  "title": "Quantum vs PRNG REM diversity audit",
+  "description": "Controlled benchmark comparing `Q \u2264 8` superposition vs `Philox4x32-10` REM rollouts at matched parameters (`parity or lift` honestly reported)."
+ },
+ {
+  "id": "N51",
+  "suite": "L6_NOVEL100",
+  "title": "ATP-settled horizontal skill-packet trade",
+  "description": "In horizontal-plasmid niche mode, mentor emits `< 4 KB` landmark/policy cue vector in exchange for booked caloric trophallaxis."
+ },
+ {
+  "id": "N52",
+  "suite": "L6_NOVEL100",
+  "title": "MHC-gated plasmid validation sandbox",
+  "description": "Evaluates received peer weight/cue packets in Tier-1 shadow rollout and rejects norm-violating (`\u2016W\u2016_2 > 0.99`) or adversarial grafts."
+ },
+ {
+  "id": "N53",
+  "suite": "L6_NOVEL100",
+  "title": "Cryptographic/MHC kin-signature check",
+  "description": "Verifies heritable biochemical kin distance before costly nursing (`M090`) or predator-distraction alarm calls."
+ },
+ {
+  "id": "N54",
+  "suite": "L6_NOVEL100",
+  "title": "Emergent staggered sentinel sleep",
+  "description": "Social clusters self-organize anti-phase sleep schedules so `\u2265 1` waking sentinel maintains predator watch (`\u2265 35%` ambush survival lift)."
+ },
+ {
+  "id": "N55",
+  "suite": "L6_NOVEL100",
+  "title": "Targeted waking-to-juvenile cueing",
+  "description": "Experienced adult slows foraging actions and emits contact cues near naive juveniles, halving juvenile trial-to-competence."
+ },
+ {
+  "id": "N56",
+  "suite": "L6_NOVEL100",
+  "title": "Predator-triggered collective blanket",
+  "description": "Dispersed grazers contract into a high-cohesion defensive ring under alarm plumes, reducing per-capita predation."
+ },
+ {
+  "id": "N57",
+  "suite": "L6_NOVEL100",
+  "title": "Distributed swarm gradient pooling",
+  "description": "Coupled swarm tracks noisy moving resource peaks with `\u2264 0.65\u00d7` estimation RMSE of isolated solo clones."
+ },
+ {
+  "id": "N58",
+  "suite": "L6_NOVEL100",
+  "title": "Allopatric chromatophore/call dialects",
+  "description": "Isolated sub-populations diverge into statistically separable (`F_ST` / classifier `Acc \u2265 0.80`) learned display dialects."
+ },
+ {
+  "id": "N59",
+  "suite": "L6_NOVEL100",
+  "title": "Zahavi ATP-proportional signal honesty",
+  "description": "High-amplitude courtship/dominance calls deduct steep `E_atp` so depleted bluffers cannot sustain deceptive signaling."
+ },
+ {
+  "id": "N60",
+  "suite": "L6_NOVEL100",
+  "title": "Pairwise reciprocity & defector boycott",
+  "description": "Episodic social memory tracks net caloric/aid balance per peer ID and withholds sharing from chronic non-reciprocators."
+ },
+ {
+  "id": "N61",
+  "suite": "L6_NOVEL100",
+  "title": "Inducible mucosal/cuticle toxin shield",
+  "description": "Thickens outer protective barrier under chemical hazard at a measurable locomotor drag and `E_atp` penalty (`CNF-03`)."
+ },
+ {
+  "id": "N62",
+  "suite": "L6_NOVEL100",
+  "title": "Hydrostatic cavity acoustic resonance",
+  "description": "Call fundamental frequency `f_0` scales inversely with coelomic chamber radius, physically anchoring body-size honesty."
+ },
+ {
+  "id": "N63",
+  "suite": "L6_NOVEL100",
+  "title": "Context-switched crypsis vs display",
+  "description": "Suppresses high-contrast courtship patterns within `< 200 ms` of predator looming/wake detection."
+ },
+ {
+  "id": "N64",
+  "suite": "L6_NOVEL100",
+  "title": "Facultative colonial zooid coupling",
+  "description": "Compatible kin hydrostats reversibly link vascular/mucus junctions (`SOFT39`) to share nutrients across patchy gradients."
+ },
+ {
+  "id": "N65",
+  "suite": "L6_NOVEL100",
+  "title": "Bioelectric appendage-primordia count",
+  "description": "Embryonic `V_mem` Turing peaks determine segment/lobe count (`2..6` lobes) from compact GRN rules."
+ },
+ {
+  "id": "N66",
+  "suite": "L6_NOVEL100",
+  "title": "Viscoelastic passive posture memory",
+  "description": "Slow Kelvin-Voigt tissue relaxation holds defensive curl or grip preload for seconds at zero central spike burn."
+ },
+ {
+  "id": "N67",
+  "suite": "L6_NOVEL100",
+  "title": "Booked famine/trap lobe autotomy",
+  "description": "Cleanly severs trapped peripheral lobe along fracture plane (debiting exact biomass to world carcass) and regrows via blastema when fed."
+ },
+ {
+  "id": "N68",
+  "suite": "L6_NOVEL100",
+  "title": "Mechanotransductive strut thickening",
+  "description": "Sustained high-gravity/load strain thickens load-bearing biotensegrity elements within lifetime (`SOFT34`)."
+ },
+ {
+  "id": "N69",
+  "suite": "L6_NOVEL100",
+  "title": "Myoclonic REM forward-model calibration",
+  "description": "Phasic REM muscle twitches sample proprioceptive Jacobians to recalibrate `AE-2` body schema after growth or autotomy."
+ },
+ {
+  "id": "N70",
+  "suite": "L6_NOVEL100",
+  "title": "Active peering motion-parallax rangefinding",
+  "description": "Lateral head/body oscillation computes metric obstacle/prey distance from optic bearing-rate (`RMSE \u2264 12%` of range)."
+ },
+ {
+  "id": "N71",
+  "suite": "L6_NOVEL100",
+  "title": "Local albedo & shade microclimate modification",
+  "description": "Pigmented colonies/structures alter local patch solar absorption and soil moisture retention (`M098`)."
+ },
+ {
+  "id": "N72",
+  "suite": "L6_NOVEL100",
+  "title": "Curriculum-hardened lineage resilience",
+  "description": "Populations evolved across stepped drought/toxin regimes survive held-out compound shocks at `\u2265 2.0\u00d7` naive-stock survival."
+ },
+ {
+  "id": "N73",
+  "suite": "L6_NOVEL100",
+  "title": "Relaxed-selection trait regression",
+  "description": "Lineages maintained for `\u2265 50` generations in benign predator-free abundance downsize costly armor/venom organs (`ATP` economy proof)."
+ },
+ {
+  "id": "N74",
+  "suite": "L6_NOVEL100",
+  "title": "Host-parasite manipulation & bitter meds",
+  "description": "Parasite load biases host risk-taking until host learns prophylactic ingestion of bitter anti-parasitic patches (`M097`)."
+ },
+ {
+  "id": "N75",
+  "suite": "L6_NOVEL100",
+  "title": "Diurnal vs nocturnal temporal partitioning",
+  "description": "Competing sympatric consumers diverge circadian phase preferences to reduce direct interference competition."
+ },
+ {
+  "id": "N76",
+  "suite": "L6_NOVEL100",
+  "title": "Elapsed-time spoilage cache management",
+  "description": "Associates cached food items with circadian age (`episodic what-where-when`), retrieving fresh items before microbial rot."
+ },
+ {
+  "id": "N77",
+  "suite": "L6_NOVEL100",
+  "title": "Hazard-rate storm preparation learner",
+  "description": "Estimates inter-arrival hazard distribution of stochastic thermal/drought shocks and pre-accumulates lipid reserves (`N77` uppercase canonical)."
+ },
+ {
+  "id": "N78",
+  "suite": "L6_NOVEL100",
+  "title": "Three-guild non-exploding persistence",
+  "description": "Autotroph patches, soft grazers, and predators coexist for `\u2265 50,000` ecological seconds without extinction or `NaN`/infinite population."
+ },
+ {
+  "id": "N79",
+  "suite": "L6_NOVEL100",
+  "title": "Enthalpy-conserving archipelago migration",
+  "description": "Organisms crossing inter-dome bridges transfer exact somatic + gut + store `FP64` enthalpy between dome ledgers (`|\u0394E| < 1e-12`)."
+ },
+ {
+  "id": "N80",
+  "suite": "L6_NOVEL100",
+  "title": "Nitrogenous detritus grazing gardens",
+  "description": "Localized waste deposition enriches soil mineral pools, accelerating subsequent primary patch regrowth."
+ },
+ {
+  "id": "N81",
+  "suite": "L6_NOVEL100",
+  "title": "Confidence-gated `WSE` execution",
+  "description": "Blocks endogenous `WSE` self-edits whenever `HOT-2` world-model confidence falls below preregistered safety margin."
+ },
+ {
+  "id": "N82",
+  "suite": "L6_NOVEL100",
+  "title": "Motor-tremor vs external-current separation",
+  "description": "Kalman/predictive filter distinguishes intrinsic actuator noise variance from exogenous fluid current shear."
+ },
+ {
+  "id": "N83",
+  "suite": "L6_NOVEL100",
+  "title": "Nested first- & second-order state readout",
+  "description": "Simultaneously decodes bodily fuel level (`x\u0302`) and calibrated error variance (`\u03c3\u0302\u00b2_x`) from distinct internal populations."
+ },
+ {
+  "id": "N84",
+  "suite": "L6_NOVEL100",
+  "title": "Post-sleep duration & architecture readout",
+  "description": "Waking state accurately encodes elapsed sleep duration and NREM/REM ratio (`R\u00b2 \u2265 0.70` vs time-blind wake control)."
+ },
+ {
+  "id": "N85",
+  "suite": "L6_NOVEL100",
+  "title": "Prodromal organ-decline resting",
+  "description": "Detects early slope degradation in repair/perfusion kinetics and initiates parasympathetic rest prior to acute failure."
+ },
+ {
+  "id": "N86",
+  "suite": "L6_NOVEL100",
+  "title": "Uncertainty-modulated alarm intensity",
+  "description": "Acoustic/skin alarm amplitude reflects calibrated predator-detection certainty, reducing false-panic herd stampedes."
+ },
+ {
+  "id": "N87",
+  "suite": "L6_NOVEL100",
+  "title": "Zero-effort disengagement from pure noise",
+  "description": "Stops paying active-sensing `E_atp` on verified zero-mutual-information decoy channels within `\u2264 500` ticks."
+ },
+ {
+  "id": "N88",
+  "suite": "L6_NOVEL100",
+  "title": "Quantified self-symbol causal loop gain",
+  "description": "Intervening on the compressed self-state vector (`clamp/perturb`) produces lawful downstream shifts in policy risk posture."
+ },
+ {
+  "id": "N89",
+  "suite": "L6_NOVEL100",
+  "title": "Cross-metamorphosis aversion & self remap",
+  "description": "Retains larval conditioned toxin odor aversion (`\u2265 70%` retention, Blackiston 2008) while remapping adult motor kinematics (`SOFT35`, `M084`)."
+ },
+ {
+  "id": "N90",
+  "suite": "L6_NOVEL100",
+  "title": "Unified anomaly caution index",
+  "description": "Fuses visceral ledger residuals, unexpected `NE` regime jumps, and boundary collisions into calibrated exploratory braking."
+ },
+ {
+  "id": "N91",
+  "suite": "L6_NOVEL100",
+  "title": "Photoperiodic pre-winter fattening",
+  "description": "Shortening day-length cue shifts `F-033` rheostatic lipid set-point upward ahead of solar minimum."
+ },
+ {
+  "id": "N92",
+  "suite": "L6_NOVEL100",
+  "title": "Ketotic wide-area search transition",
+  "description": "Phase-II `\u03b2-HB` ketone elevation shifts foraging policy from local exploitation to thrifty wide-area L\u00e9vy search."
+ },
+ {
+  "id": "N93",
+  "suite": "L6_NOVEL100",
+  "title": "Thermally scheduled NREM remodeling",
+  "description": "Concentrates high-cost protein synthesis and morphogenesis inside thermally neutral microclimate windows."
+ },
+ {
+  "id": "N94",
+  "suite": "L6_NOVEL100",
+  "title": "Reversible famine cortical down-clocking",
+  "description": "Silences high-tier associative spheres (`Level 2/3`) during severe Phase-II/III fasting while keeping `Level 1` foraging/brainstem active (`\u2265 35%` ATP save)."
+ },
+ {
+  "id": "N95",
+  "suite": "L6_NOVEL100",
+  "title": "Hormonal half-life affective bridge",
+  "description": "Slow endocrine clearance (`\u03c4 = 30\u2013300 s`) bridges aversive/nutritive context across silent intervals at `0` spike cost."
+ },
+ {
+  "id": "N96",
+  "suite": "L6_NOVEL100",
+  "title": "Cytokine-potentiated one-trial aversion",
+  "description": "Coincident immune fever (`IL-1\u03b2`-like surge) amplifies Garcia taste-aversion learning rate `\u2265 2\u00d7` on novel foods."
+ },
+ {
+  "id": "N97",
+  "suite": "L6_NOVEL100",
+  "title": "Deficit-selective NREM replay prioritization",
+  "description": "Specific amino-acid or mineral deficiency selectively up-weights NREM replay of patches rich in the missing precursor."
+ },
+ {
+  "id": "N98",
+  "suite": "L6_NOVEL100",
+  "title": "Diurnal risk-entropy modulation",
+  "description": "Balances high early-window exploration when reserves/light are favorable with conservative refuge return before dusk."
+ },
+ {
+  "id": "N99",
+  "suite": "L6_NOVEL100",
+  "title": "Post-absorptive caloric honesty check",
+  "description": "Extinguishes preference for sweet zero-enthalpy saccharin-like lures within `\u2264 3` post-absorptive bouts (`M018`)."
+ },
+ {
+  "id": "N100",
+  "suite": "L6_NOVEL100",
+  "title": "Salience-ordered terminal memory shedding",
+  "description": "Under extreme metabolic triage, sheds low-salience peripheral tags first while preserving core foraging/toxin skills (`\u2265 2.0\u00d7` retention vs random drop)."
+ },
+ {
+  "id": "WSE01",
+  "suite": "L7_WSE12",
+  "title": "Typed 10-operator algebra",
+  "description": "Every weight-space edit executes exclusively through `WSE-OP01..10` with declared domain, units, norm preconditions, and ATP cost."
+ },
+ {
+  "id": "WSE02",
+  "suite": "L7_WSE12",
+  "title": "Tokenless tensor/graph native",
+  "description": "Operates directly on `SoA` weight blocks, `structuralMask` bitsets, and 3D coordinates\u2014zero LLM prompts or text tokens."
+ },
+ {
+  "id": "WSE03",
+  "suite": "L7_WSE12",
+  "title": "Forward-model delta prediction",
+  "description": "Internal world/self model logs predicted behavioral & metabolic `\u0394` prior to applying an edit; post-edit calibration error is audited."
+ },
+ {
+  "id": "WSE04",
+  "suite": "L7_WSE12",
+  "title": "Norm-matched weight scaling",
+  "description": "`WSE-OP01` shifts target behavioral gain significantly (`\u03b4_pair \u2265 0.33`) against a Frobenius-norm-matched random-direction sham edit."
+ },
+ {
+  "id": "WSE05",
+  "suite": "L7_WSE12",
+  "title": "Continuous excitability bias field",
+  "description": "`WSE-OP04` paints smooth spatial threshold/gain fields over cortical sheets while keeping rates inside `[0, r_max]`."
+ },
+ {
+  "id": "WSE06",
+  "suite": "L7_WSE12",
+  "title": "3D coordinate & CSR-overlay sculpting",
+  "description": "`WSE-OP03/05` updates 3D unit positions, integer delays, and explicit `CSR` delta overlays (when base blocks are procedural)."
+ },
+ {
+  "id": "WSE07",
+  "suite": "L7_WSE12",
+  "title": "Algebraic VSA / Hopfield relation edit",
+  "description": "`WSE-OP06` binds, unbinds, or reweights associative relations in `O(D_lat)` without retraining unrelated stored episodes."
+ },
+ {
+  "id": "WSE08",
+  "suite": "L7_WSE12",
+  "title": "Compact `< 16 KB` single-edit diff",
+  "description": "Each individual operator application emits a versioned sparse/low-rank delta (`< 16 KB`; vs `< 64 KB` full-creature tick checkpoint in `HW06`)."
+ },
+ {
+  "id": "WSE09",
+  "suite": "L7_WSE12",
+  "title": "Domain-scoped bit-exact rollback",
+  "description": "Reverting an edit restores the exact pre-edit SHA-256 hash within its declared rollback domain (`D_creature`, `D_coupled_patch`, or `D_full_sim`)."
+ },
+ {
+  "id": "WSE10",
+  "suite": "L7_WSE12",
+  "title": "3-Tier contractive verification gate",
+  "description": "Enforces Tier-0 online `\u2016W\u2016_2 \u2264 0.99` + ATP check (`< 0.1 ms`), Tier-1 sleep shadow rollout, and Tier-2 locked non-inferiority (`LCB_95% > -\u0394_NI`)."
+ },
+ {
+  "id": "WSE11",
+  "suite": "L7_WSE12",
+  "title": "Hardware-enforced `Ring-0` immutability",
+  "description": "Endogenous `WSE` writes only `Ring-1/2` buffers at booked ATP cost; `Ring-0` (`brainstem, nociception, ledger, harness`) throws on write."
+ },
+ {
+  "id": "WSE12",
+  "suite": "L7_WSE12",
+  "title": "Lossless audit log & Tab-17/18 export",
+  "description": "Every edit, predicted-vs-realized delta, norm bound, and rollback event streams losslessly to `Tab 15/17` and `.alifebin`/Parquet manifests."
+ },
+ {
+  "id": "SOFT01",
+  "suite": "L8_SOFT40",
+  "title": "Incompressible hydrostatic coelom",
+  "description": "Closed fluid-filled cavity conserving volume (`|\u0394V|/V_0 < 0.01`) so radial muscle contraction drives axial extension."
+ },
+ {
+  "id": "SOFT02",
+  "suite": "L8_SOFT40",
+  "title": "Compliance-scaled XPBD membrane",
+  "description": "Viscoelastic cuticle integrated via `\u03b1\u0303 = \u03b1 / dt\u00b2` (`0` Euler `NaN` blowups under `10\u00d7` nominal impact velocity)."
+ },
+ {
+  "id": "SOFT03",
+  "suite": "L8_SOFT40",
+  "title": "Pre-stressed biotensegrity web",
+  "description": "Continuous tension-cable network + discontinuous compression struts distributing localized impact strain globally."
+ },
+ {
+  "id": "SOFT04",
+  "suite": "L8_SOFT40",
+  "title": "Mutable catch-state stiffness",
+  "description": "Collagen-like rapid compliance modulation (`\u2265 10\u00d7` stiffness dynamic range) trading low-ATP posture lock against squeeze agility."
+ },
+ {
+  "id": "SOFT05",
+  "suite": "L8_SOFT40",
+  "title": "Narrow-aperture compression traversal",
+  "description": "Compresses cross-section to `\u2264 0.55\u00d7` resting diameter at booked `ATP + \u0394P\u00b7dV` cost to traverse crevices blocking rigid clones."
+ },
+ {
+  "id": "SOFT06",
+  "suite": "L8_SOFT40",
+  "title": "First-Law elastic recoil & `E_diss_num`",
+  "description": "Stores reversible strain energy in `E_elastic` (`\u2265 60%` cyclic return) and books positive XPBD numerical damping strictly to `E_diss_num \u2265 0`."
+ },
+ {
+  "id": "SOFT07",
+  "suite": "L8_SOFT40",
+  "title": "Valved multi-chamber pressure routing",
+  "description": "Active inter-chamber sphincters shunt coelomic pressure `P_1..P_k` to extend/curl selected soft lobes independently."
+ },
+ {
+  "id": "SOFT08",
+  "suite": "L8_SOFT40",
+  "title": "Equal-competence neural spike offload",
+  "description": "Once Stage-4 brain is wired, compliant body achieves **`\u2265 50%` fewer central spikes/meter at non-inferior speed & failure rate** vs stiffened `\u03b1\u21920` clone."
+ },
+ {
+  "id": "SOFT09",
+  "suite": "L8_SOFT40",
+  "title": "Conformable soft-pad friction grasp",
+  "description": "High-compliance distal pad conforms around irregular stones/food (`\u2265 2.0\u00d7` contact area & pullout force vs rigid point contact)."
+ },
+ {
+  "id": "SOFT10",
+  "suite": "L8_SOFT40",
+  "title": "Active buoyancy / density regulation",
+  "description": "Adjusts internal gas/lipid ballast to hold depth station in aquatic columns at `\u2264 25%` of continuous-swimming fin ATP cost."
+ },
+ {
+  "id": "SOFT11",
+  "suite": "L8_SOFT40",
+  "title": "Peristaltic retrograde/direct waves",
+  "description": "Traveling axial-radial contraction waves propel soft soma through confined burrows and high-friction substrates."
+ },
+ {
+  "id": "SOFT12",
+  "suite": "L8_SOFT40",
+  "title": "Low- vs high-Reynolds aquatic modes",
+  "description": "Captures non-reciprocal undulatory/ciliary thrust at `Re \u226a 1` and inertial vortex shedding at `Re \u226b 1` under drag laws."
+ },
+ {
+  "id": "SOFT13",
+  "suite": "L8_SOFT40",
+  "title": "Sol-gel amoeboid cytoplasmic crawl",
+  "description": "Front cortical tension release + rear actomyosin-like squeeze drives protrusion and engulfment on flat substrates."
+ },
+ {
+  "id": "SOFT14",
+  "suite": "L8_SOFT40",
+  "title": "ATP-gated wet adhesion & suction",
+  "description": "Switchable mucus adhesion / pressure-cup suction holds station against fluid shear (`\u2265 3.0\u00d7` slip threshold vs un-adhered control)."
+ },
+ {
+  "id": "SOFT15",
+  "suite": "L8_SOFT40",
+  "title": "Viscoelastic stigmergic slime trails",
+  "description": "Secreted mucus modifies local substrate drag (`-20%` follower cost) and carries decaying chemical provenance."
+ },
+ {
+  "id": "SOFT16",
+  "suite": "L8_SOFT40",
+  "title": "Continuum surface strain & slip sheet",
+  "description": "Distributed mechanoreceptor field encodes local stretch `\u03b5`, bending curvature `\u03ba`, normal pressure, and tangential slip."
+ },
+ {
+  "id": "SOFT17",
+  "suite": "L8_SOFT40",
+  "title": "Membrane puncture leak & coagulation",
+  "description": "Sharp hazard breach causes real coelomic `\u0394P` drop and nutrient bleed until ATP/protein coagulation seals the aperture."
+ },
+ {
+  "id": "SOFT18",
+  "suite": "L8_SOFT40",
+  "title": "Emergency fibrous scar vs blastema",
+  "description": "Fast emergency scar seals wounds quickly with `+30%` local stiffness penalty; slow amino-funded blastema restores native compliance."
+ },
+ {
+  "id": "SOFT19",
+  "suite": "L8_SOFT40",
+  "title": "Deformable-substrate burrow excavation",
+  "description": "Displaces granular soil cells at booked mechanical work to construct thermally buffered predator refuges."
+ },
+ {
+  "id": "SOFT20",
+  "suite": "L8_SOFT40",
+  "title": "Hydrodynamic lateral-line wake array",
+  "description": "Surface hair-cell gradient detects unseen moving predator/prey dipole wakes at `\u2265 4` body lengths in total darkness."
+ },
+ {
+  "id": "SOFT21",
+  "suite": "L8_SOFT40",
+  "title": "G\u00e1nti Chemoton 3-cycle polymer closure",
+  "description": "Stoichiometrically locks autocatalytic cycle `A`, membrane lipid `T`, and **template polymer `pV_n` (`n \u2265 N*` division threshold)**."
+ },
+ {
+  "id": "SOFT22",
+  "suite": "L8_SOFT40",
+  "title": "Michaelis-Menten saturating kinetics",
+  "description": "All enzymatic & transporter fluxes obey `v = V_max\u00b7[S]/(K_m + [S])`, guaranteeing finite rates under bolus loads."
+ },
+ {
+  "id": "SOFT23",
+  "suite": "L8_SOFT40",
+  "title": "Allosteric end-product feedback",
+  "description": "Elevated cytosolic `[ATP]/[ADP]` ratio automatically throttles upstream catabolic burn without central neural intervention."
+ },
+ {
+  "id": "SOFT24",
+  "suite": "L8_SOFT40",
+  "title": "Active osmotic pump & lysis boundary",
+  "description": "`Na+/K+`-like ATPase counters Donnan osmotic influx; sustained ATP collapse causes cellular swelling and membrane lysis."
+ },
+ {
+  "id": "SOFT25",
+  "suite": "L8_SOFT40",
+  "title": "Anaerobic lactate & pH buffering",
+  "description": "Burst exertion above O2 delivery accumulates `[H+/lactate]`, reducing contractile force until cleared via post-sprint Cori oxidation."
+ },
+ {
+  "id": "SOFT26",
+  "suite": "L8_SOFT40",
+  "title": "Arrhenius `Q10` & thermal denaturation",
+  "description": "Reaction and channel rates scale via `Q10` (`~1.8\u20132.4`) below `T_opt` and suffer steep reversible/irreversible denaturation above `T_max`."
+ },
+ {
+  "id": "SOFT27",
+  "suite": "L8_SOFT40",
+  "title": "Dietary precursor neurotransmitter caps",
+  "description": "Essential amino/choline intake bounds synthesis pools for `5-HT`, `DA/NE`, and `ACh`, coupling diet quality to neural gain."
+ },
+ {
+  "id": "SOFT28",
+  "suite": "L8_SOFT40",
+  "title": "Aerobic ROS wear vs antioxidant cost",
+  "description": "High mitochondrial oxidative flux generates reactive-oxygen tissue damage mitigated by ATP-costly glutathione/SOD synthesis."
+ },
+ {
+  "id": "SOFT29",
+  "suite": "L8_SOFT40",
+  "title": "Cryptobiotic trehalose vitrification",
+  "description": "Pre-drought/freeze bioprotectant synthesis drops metabolic burn to `< 2%` basal while preserving structural + `Fusi` memory state."
+ },
+ {
+  "id": "SOFT30",
+  "suite": "L8_SOFT40",
+  "title": "Ordered autophagic famine bridge",
+  "description": "Phase-II/III starvation recycles non-vital somatic proteins into amino/ATP pools prior to irreversible Ring-0 organ failure."
+ },
+ {
+  "id": "SOFT31",
+  "suite": "L8_SOFT40",
+  "title": "Yolk-conserved zygote mitotic cleavage",
+  "description": "Multi-chamber soma and neural primordia divide from one founder cell strictly funded by maternal yolk `E_stores` (`|\u0394E| < 1e-12`)."
+ },
+ {
+  "id": "SOFT32",
+  "suite": "L8_SOFT40",
+  "title": "Steinberg differential cadherin sorting",
+  "description": "Cell-type surface-adhesion matrix `J_{\u03b1\u03b2}` self-sorts ectoderm, mesoderm, endoderm, and neural progenitors from perturbed starts."
+ },
+ {
+  "id": "SOFT33",
+  "suite": "L8_SOFT40",
+  "title": "Apoptotic lumen & digit sculpting",
+  "description": "Programmed cell death carves internal gut/coelom cavities and separates appendage lobes with recycled amino recovery."
+ },
+ {
+  "id": "SOFT34",
+  "suite": "L8_SOFT40",
+  "title": "Mechanotransductive `YAP/TAZ` remodeling",
+  "description": "Sustained local tensile/compressive stress upregulates structural fiber deposition along principal load trajectories."
+ },
+ {
+  "id": "SOFT35",
+  "suite": "L8_SOFT40",
+  "title": "Blackiston-assay holometabolous remap",
+  "description": "Larval crawler replaces `\u2265 80%` somatic muscle/motor edges in pupa yet **retains larval conditioned odor-toxin aversion (`\u2265 70%`, Blackiston 2008)**."
+ },
+ {
+  "id": "SOFT36",
+  "suite": "L8_SOFT40",
+  "title": "Ecdysis / molting growth vulnerability",
+  "description": "Cuticle-armored morphs must shed stiff outer layer to expand volume, surviving a high-compliance vulnerable post-molt window."
+ },
+ {
+  "id": "SOFT37",
+  "suite": "L8_SOFT40",
+  "title": "Bioelectric `V_mem` regeneration polarity",
+  "description": "Gap-junction anterior-posterior voltage gradient directs blastema to regrow head sensors anteriorly and propulsors posteriorly."
+ },
+ {
+  "id": "SOFT38",
+  "suite": "L8_SOFT40",
+  "title": "Stoichiometric facultative endosymbiosis",
+  "description": "Maintains internal phototrophic or detox micro-symbionts under First-Law nutrient exchange and host immune regulation."
+ },
+ {
+  "id": "SOFT39",
+  "suite": "L8_SOFT40",
+  "title": "Vascularly linked colonial zooid castes",
+  "description": "Budded kin modules remain fluid-coupled and specialize into feeding, propulsion, and reproductive zooids."
+ },
+ {
+  "id": "SOFT40",
+  "suite": "L8_SOFT40",
+  "title": "Closed carcass biogeochemical lysis",
+  "description": "Post-mortem soft soma mineralizes `100%` of remaining carbon/nitrogen/enthalpy back into dome `E_detritus` (`|\u0394E| < 1e-12`)."
+ },
+ {
+  "id": "HW01",
+  "suite": "L9_HW24",
+  "title": "Flat Structure-of-Arrays (SoA) arenas",
+  "description": "All neuron, synapse, soft-vertex, and chemical states reside in pre-allocated contiguous `TypedArray` arenas (`0` per-synapse heap objects)."
+ },
+ {
+  "id": "HW02",
+  "suite": "L9_HW24",
+  "title": "10,000-tick zero-allocation & fixed WASM",
+  "description": "Profiler verifies **`0` heap allocations, `0` `BigInt` boxes, `0` WASM `memory.grow` calls, and `0` lossless-ring drops** across `10,000` post-warmup ticks."
+ },
+ {
+  "id": "HW03",
+  "suite": "L9_HW24",
+  "title": "Tiled sparse CSR (`5.25 B/syn` FP16)",
+  "description": "Uses tiled `uint16` CSR (`\u2264 65,536` units/tile + base table, `5.25 B/syn`) or `uint32` CSR (`9.25 B/syn`); never dense `4N\u00b2` at sparse `\u03c1 \u2264 10%`."
+ },
+ {
+  "id": "HW04",
+  "suite": "L9_HW24",
+  "title": "32-synapse packed `int4`/`b1.58` + inventory",
+  "description": "Packs 32 synapses into `28 B` (`int4 = 0.875 B/syn`) or `19 B` (`b1.58 = 0.594 B/syn`); budgets `+0.40 B/syn` sparse plasticity ring & `CSR` overlay separately."
+ },
+ {
+  "id": "HW05",
+  "suite": "L9_HW24",
+  "title": "Fixed-capacity circular buffers",
+  "description": "Every spike queue, episodic trace, and telemetry channel uses power-of-two ring buffers with explicit overflow policy (`0` unbounded `.push()`)."
+ },
+ {
+  "id": "HW06",
+  "suite": "L9_HW24",
+  "title": "Bounded `< 64 KB` creature XOR checkpoints",
+  "description": "Full-organism incremental rollback checkpoints compress via sparse XOR delta to `< 64 KB` (while single `WSE` edits stay `< 16 KB`, `WSE08`)."
+ },
+ {
+  "id": "HW07",
+  "suite": "L9_HW24",
+  "title": "`O(N_pop + C_pairs)` broad-phase physics",
+  "description": "Uniform spatial hash / BVH bounds broad-phase world collisions and field queries to `O(N_pop + C_pairs)` (`0` unconditional `O(N_pop\u00b2)` loops)."
+ },
+ {
+  "id": "HW08",
+  "suite": "L9_HW24",
+  "title": "Integer-guarded `0 \u2264 Q \u2264 10` quantum cap",
+  "description": "Validates `Number.isInteger(Q) && Q >= 0 && Q <= 10` before allocating `2 * (2 ** Q)` `Float64` entries (`\u2264 16 KiB`), preventing `1 << 32 === 1` wraparound."
+ },
+ {
+  "id": "HW09",
+  "suite": "L9_HW24",
+  "title": "Event-driven sparse spike rows (`k \u2248 1\u20134%`)",
+  "description": "Gear-1 spike propagation iterates outgoing CSR/packed blocks exclusively for units crossing threshold (`2\u20138 Hz` biological sparse regime)."
+ },
+ {
+  "id": "HW10",
+  "suite": "L9_HW24",
+  "title": "5-Gear Deterministic Multirate Scheduler",
+  "description": "Runs integer-divided gears (`0.5ms, 5ms, 50ms, 1s, 60s`) with explicit ZOH/flux handoff, achieving `\u2265 5\u00d7` measured speedup & `< 1%` step-halving drift."
+ },
+ {
+  "id": "HW11",
+  "suite": "L9_HW24",
+  "title": "Exponential-Euler & implicit stiff solvers",
+  "description": "Integrates linear membrane decay via exact exponential-Euler and stiff nonlinear wet chemistry via bounded backward-Euler/TR-BDF2 (`0` explicit-Euler blowups)."
+ },
+ {
+  "id": "HW12",
+  "suite": "L9_HW24",
+  "title": "Tier-2-only multi-fidelity crowd surrogates",
+  "description": "Optional distant-crowd reduced surrogates execute **exclusively in Tier-2 Adaptive Bulk Mode** under deterministic in-world salience schedules (never Tier-1)."
+ },
+ {
+  "id": "HW13",
+  "suite": "L9_HW24",
+  "title": "Off-main-thread simulation & export workers",
+  "description": "Physics, neural batches, and file encoders run in dedicated Workers/threads so UI interaction never stalls `tick()`."
+ },
+ {
+  "id": "HW14",
+  "suite": "L9_HW24",
+  "title": "Verified `crossOriginIsolated` + 3-retry SeqLock",
+  "description": "Asserts `self.crossOriginIsolated` at startup; Sim->UI `SharedArrayBuffer` uses odd/even `SeqLock` (max `3` reader retries + double-buffer fallback)."
+ },
+ {
+  "id": "HW15",
+  "suite": "L9_HW24",
+  "title": "Two-Tier determinism + core `exp_det`",
+  "description": "Tier-1 CPU/WASM uses core-shipped `exp_det`/`log_det` + `.alifebin` for cross-OS SHA-256 parity; Tier-2 GPU checks preregistered observable distributions."
+ },
+ {
+  "id": "HW16",
+  "suite": "L9_HW24",
+  "title": "`Philox4x32-10` domain-isolated PRNG",
+  "description": "32-bit `Math.imul` `Philox4x32-10` keyed by `(ver, seed, domain, entity, organ, tick, purpose, idx)` isolating `WORLD_EXOG` from `ENTITY_INT`."
+ },
+ {
+  "id": "HW17",
+  "suite": "L9_HW24",
+  "title": "Capability-probed WebGPU / SIMD kernels",
+  "description": "Probes `shader-f16` / SIMD support at boot, selects verified native or unpacked-`f32` software kernels, and logs active backend mode in manifest."
+ },
+ {
+  "id": "HW18",
+  "suite": "L9_HW24",
+  "title": "11-Pool compensated `FP64` ledger worker",
+  "description": "Accumulates all enthalpy/mass pools + `E_diss_num \u2265 0` in CPU/WASM `FP64` Kahan-Neumaier state (never truncated to `WGSL f32` or `Q16.16`)."
+ },
+ {
+  "id": "HW19",
+  "suite": "L9_HW24",
+  "title": "Bounded `\u2264 32 KB/fr` sketch + pull telemetry",
+  "description": "Streams global `O(1)` sketches every frame and pulls subgraph/raster slices strictly for the active inspector target (`ERR-01` cure)."
+ },
+ {
+  "id": "HW20",
+  "suite": "L9_HW24",
+  "title": "10,000-tick zero-observer-effect hash gate",
+  "description": "CI verifies `10,000` Tier-1 ticks with all 19 UI tabs open + active export + Governor Band-3 forcing match headless SHA-256 bit-for-bit."
+ },
+ {
+  "id": "HW21",
+  "suite": "L9_HW24",
+  "title": "Contiguous hysteresis Frame-Time Governor",
+  "description": "EMA `ms/frame` bands (`<0.70B`, `0.70\u20130.90B`, `0.90\u20131.00B`, `>1.00B` of `T_frame(Tier)`) shed render/UI rate only in Tier-1 (`30`-frame hysteresis dwell)."
+ },
+ {
+  "id": "HW22",
+  "suite": "L9_HW24",
+  "title": "Decoupled lossless export + `<500K` XLS shard",
+  "description": "Streams raw tensors losslessly to `Parquet`/`HDF5`/`CSV` and shards `.xls`/`.xlsx` workbooks well below Excel's `1,048,576`-row hard limit."
+ },
+ {
+  "id": "HW23",
+  "suite": "L9_HW24",
+  "title": "Automated Tier-E/L/D/W/C budget smoke gate",
+  "description": "CI measures peak resident RAM/VRAM, synaptic events/s, and p99 step latency against declared Hardware Reference Tier ceilings."
+ },
+ {
+  "id": "HW24",
+  "suite": "L9_HW24",
+  "title": "Non-finite & `85%`-arena watchdog breaker",
+  "description": "Traps any `NaN/Inf`, `\u0394E_diss_num < -1e-15`, or `> 85%` arena water-mark, writes crash `.alifebin` + manifest, and aborts promotion cleanly."
+ }
+]

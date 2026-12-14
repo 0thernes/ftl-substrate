@@ -1,6 +1,5 @@
-/* Audit table for the 64 FSA-1 opcodes. The enum in fsa.h is still the
-   encoding. This file is checked against fsa_op_name. It is not yet the
-   single generator of the assembler. */
+/* Single source for the 64 FSA-1 opcode names.
+   fsa.h builds the enum from these rows. fsa_op_name builds the strings. */
 FSA_OP_ROW(NOP)
 FSA_OP_ROW(HALT)
 FSA_OP_ROW(IMM)

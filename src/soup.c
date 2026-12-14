@@ -262,7 +262,9 @@ static void mutate(FsaSoup *s, FsaSoupCreature *c) {
 int fsa_soup_divide(FsaSoup *s, uint32_t ci) {
     if (ci >= s->n || !s->c[ci].alive) return -1;
     FsaSoupCreature *p = &s->c[ci];
-    if (p->atp < 2 || p->tissue < 2) return -1;
+    /* Same surplus rule as the tick birth gate. A SPLIT word cannot halve
+       a creature that is under the birth threshold. */
+    if (p->atp < 28 || p->tissue < 2) return -1;
     int child_atp = p->atp / 2;
     int child_t = p->tissue / 2;
     p->atp -= child_atp;
@@ -318,6 +320,12 @@ int fsa_soup_tick(FsaSoup *s) {
     for (uint32_t k = 0; k < n0; k++) {
         uint32_t i = s->order[k];
         if (!s->c[i].alive) continue;
+        /* Basal uptake covers the one-quantum maintenance so a cheap genome
+           can persist. Verb costs still spend the surplus. Patch 0 means
+           no uptake, which is how a starved fixture stays starved. */
+        if ((int)fsa_comp_total(s->led.pool[FSA_E_PATCH]) >= 2 &&
+            fsa_ledger_move(&s->led, FSA_E_PATCH, FSA_E_ATP, 2) == 0)
+            s->c[i].atp += 2;
         fsa_eval_look(s, &s->c[i]);
         fsa_verb_exec(s, i);
         if (s->halted) return -1;
@@ -731,4 +739,98 @@ int fsa_demo_soup(FILE *out, int feral, const char *dump_path) {
     fsa_soup_free(&sel);
     fsa_soup_free(&drift);
     return 0;
+}
+
+static uint64_t genome_hash(const FsaSoupCreature *c) {
+    uint64_t h = 1469598103934665603ull;
+    uint32_t i;
+    h ^= c->glen;
+    h *= 1099511628211ull;
+    for (i = 0; i < c->glen && i < 64; i++) {
+        h ^= c->genome[i];
+        h *= 1099511628211ull;
+    }
+    return h;
+}
+
+int fsa_soup_span(uint32_t seed, int ticks, int selection, double *diversity, uint32_t *novelty,
+                  int *pop, double *div_peak, int *extinct_tick) {
+    FsaSoup s;
+    FsaSoupCfg cfg;
+    uint64_t *seen;
+    uint32_t nseen = 0, cap = 8192, t, i;
+    double peak = 0;
+    int extinct = -1;
+    int rc = 0;
+    if (ticks < 1) return -1;
+    seen = (uint64_t *)calloc(cap, sizeof(uint64_t));
+    if (!seen) return -1;
+    fsa_soup_cfg_default(&cfg);
+    cfg.seed = seed ? seed : 1;
+    cfg.n = 8;
+    cfg.selection = selection ? 1 : 0;
+    cfg.patch = 4000;
+    if (fsa_soup_init(&s, &cfg)) {
+        free(seen);
+        return -1;
+    }
+    for (t = 0; t < (uint32_t)ticks; t++) {
+        int live = 0;
+        for (i = 0; i < s.n; i++)
+            if (s.c[i].alive) live++;
+        /* Match the 2-quantum uptake so the patch does not run out and the
+           population does not starve on a long span. */
+        if (live > 0) fsa_ledger_import(&s.led, FSA_E_PATCH, (int64_t)live * 2);
+        /* One bit every 64 ticks. The rest of the genome stays, which is the
+           persistence the verb loop is tuning. */
+        /* About a dozen flips across 100k ticks, so a lineage stays recognizable. */
+        if ((t % 8192u) == 8191u) {
+            for (i = 0; i < s.n; i++) {
+                FsaSoupCreature *c = &s.c[i];
+                uint32_t bit;
+                if (!c->alive || !c->glen) continue;
+                bit = fsa_soup_rand(&s, c->id, 77) % (c->glen * 16u);
+                c->genome[bit / 16u] ^= (uint16_t)(1u << (bit % 16u));
+            }
+        }
+        if (fsa_soup_tick(&s)) {
+            rc = -1;
+            break;
+        }
+        for (i = 0; i < s.n; i++) {
+            uint64_t h;
+            uint32_t k;
+            int found = 0;
+            if (!s.c[i].alive || !s.c[i].glen) continue;
+            h = genome_hash(&s.c[i]);
+            for (k = 0; k < nseen; k++)
+                if (seen[k] == h) {
+                    found = 1;
+                    break;
+                }
+            if (!found && nseen < cap) seen[nseen++] = h;
+        }
+        {
+            double dnow = fsa_soup_diversity(&s);
+            int live_now = 0;
+            for (i = 0; i < s.n; i++)
+                if (s.c[i].alive) live_now++;
+            if (dnow > peak) peak = dnow;
+            if (live_now == 0 && extinct < 0) extinct = (int)t;
+        }
+        if (s.n > 48) break; /* host cap so a birth wave cannot run away */
+    }
+    if (diversity) *diversity = fsa_soup_diversity(&s);
+    if (div_peak) *div_peak = peak;
+    if (extinct_tick) *extinct_tick = extinct;
+    if (novelty) *novelty = nseen;
+    if (pop) {
+        int live = 0;
+        for (i = 0; i < s.n; i++)
+            if (s.c[i].alive) live++;
+        *pop = live;
+    }
+    fsa_soup_free(&s);
+    free(seen);
+    return rc;
 }

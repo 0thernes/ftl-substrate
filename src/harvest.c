@@ -31,15 +31,15 @@ static int z_canon(ZPair *z, int n, uint8_t dig[32]) {
     return m;
 }
 
-static void death_cleanup(FsaLedger *L, int *alive, int *nlocks) {
-    double tissue;
-    int q;
-    if (!alive || !*alive) return;
-    tissue = fsa_comp_total(L->pool[FSA_E_TISSUE]);
-    q = (int)tissue;
-    if (q > 0) fsa_ledger_move(L, FSA_E_TISSUE, FSA_E_DETRITUS, q);
+int fsa_death_cleanup(FsaLedger *L, int *alive, int *nlocks, int quanta) {
+    /* quanta < 0 moves the whole tissue pool (a private body). A positive
+       quanta is that creature's share of a shared dome ledger. */
+    if (!L || !alive || !*alive) return -1;
+    if (quanta < 0) quanta = (int)fsa_comp_total(L->pool[FSA_E_TISSUE]);
+    if (quanta > 0) fsa_ledger_move(L, FSA_E_TISSUE, FSA_E_DETRITUS, quanta);
     *alive = 0;
     if (nlocks) *nlocks = 0;
+    return 0;
 }
 
 static int64_t dot_i8(const int8_t *a, const int8_t *b, int n) {
@@ -189,6 +189,43 @@ static int cdcl(Clause *cs, int nc, int *val) {
     return 0;
 }
 
+/* DRAT add-line. lits are internal (var<<1|neg). Text uses DIMACS signs. */
+static int rup_holds(const Clause *cs, int nc, const int *lit, int nlit) {
+    Clause ext[CD_C];
+    int val[CD_V], i;
+    if (nc + nlit > CD_C) return 0;
+    memset(ext, 0, sizeof ext);
+    for (i = 0; i < nc; i++) ext[i] = cs[i];
+    for (i = 0; i < nlit; i++) {
+        ext[nc + i].n = 1;
+        ext[nc + i].lit[0] = lit[i] ^ 1; /* negate the learned lit */
+    }
+    for (i = 0; i < CD_V; i++) val[i] = -1;
+    /* A learned clause is RUP when the negated clause unit-propagates to conflict.
+       cdcl returns 0 on UNSAT. */
+    return cdcl(ext, nc + nlit, val) == 0;
+}
+
+static int drat_write(char *dst, int cap, const Clause *learned, int n) {
+    int i, k, used = 0;
+    for (i = 0; i < n; i++) {
+        int wr = snprintf(dst + used, (size_t)(cap - used), "a");
+        if (wr < 0 || used + wr >= cap) return -1;
+        used += wr;
+        for (k = 0; k < learned[i].n; k++) {
+            int lit = learned[i].lit[k];
+            int dim = (lit & 1) ? -((lit >> 1) + 1) : ((lit >> 1) + 1);
+            wr = snprintf(dst + used, (size_t)(cap - used), " %d", dim);
+            if (wr < 0 || used + wr >= cap) return -1;
+            used += wr;
+        }
+        wr = snprintf(dst + used, (size_t)(cap - used), " 0\n");
+        if (wr < 0 || used + wr >= cap) return -1;
+        used += wr;
+    }
+    return used;
+}
+
 static int range_sat(int x, int hi) {
     Clause cs[CD_C];
     int val[CD_V], i;
@@ -239,7 +276,7 @@ int fsa_harvest_selftest(FILE *err) {
         pools[FSA_E_TISSUE] = 6;
         pools[FSA_E_ATP] = 4;
         fsa_ledger_init(&L, pools);
-        death_cleanup(&L, &alive, &locks);
+        fsa_death_cleanup(&L, &alive, &locks, -1);
         H(alive == 0 && locks == 0);
         H(fsa_comp_total(L.pool[FSA_E_TISSUE]) < 1);
         H(fsa_comp_total(L.pool[FSA_E_DETRITUS]) >= 6);
@@ -268,6 +305,28 @@ int fsa_harvest_selftest(FILE *err) {
         H(cdcl(cs, 1, val) == 1);
         H(range_sat(1, 2) == 1);
         H(range_sat(3, 2) == 0);
+        /* The UNSAT pair learns a clause. Emit it as a DRAT add-line and
+           check RUP. A second formula distinguishes a real RUP from a bogus one. */
+        H(cs[2].n == 1);
+        {
+            char proof[64];
+            int lit_bad[1];
+            Clause pair[2];
+            H(drat_write(proof, (int)sizeof proof, &cs[2], 1) > 0);
+            H(strstr(proof, "a ") != 0 && strstr(proof, " 0\n") != 0);
+            H(rup_holds(cs, 2, cs[2].lit, cs[2].n) == 1);
+            memset(pair, 0, sizeof pair);
+            pair[0].n = 2;
+            pair[0].lit[0] = 0; /* x0 */
+            pair[0].lit[1] = 2; /* x1 */
+            pair[1].n = 2;
+            pair[1].lit[0] = 1; /* ~x0 */
+            pair[1].lit[1] = 2; /* x1 */
+            lit_bad[0] = 0; /* (x0) is not RUP */
+            H(rup_holds(pair, 2, lit_bad, 1) == 0);
+            lit_bad[0] = 2; /* (x1) is RUP */
+            H(rup_holds(pair, 2, lit_bad, 1) == 1);
+        }
     }
     return fails;
 #undef H

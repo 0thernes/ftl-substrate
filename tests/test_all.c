@@ -257,6 +257,17 @@ int main(void) {
     CHECK(fsa_harvest_selftest(stderr) == 0);
     CHECK(fsa_atlasgap_selftest(stderr) == 0);
     CHECK(fsa_lineage_selftest(stderr) == 0);
+    CHECK(fsa_climb_selftest(stderr) == 0);
+    CHECK(fsa_hume_rnn_selftest(stderr) == 0);
+    {
+        double div = 0;
+        uint32_t novel = 0;
+        int pop = 0;
+        CHECK(fsa_soup_span(11, 400, 1, &div, &novel, &pop, 0, 0) == 0);
+        CHECK(div > 0.01);
+        CHECK(pop >= 2);
+        CHECK(novel >= 2);
+    }
 
     printf("tests failed: %d\n", fails);
     fsa_vm_free(&vm);

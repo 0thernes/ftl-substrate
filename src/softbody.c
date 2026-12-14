@@ -95,6 +95,56 @@ static double bus_fuse(const Sense *obs, const Sense *pred, double *residual) {
     return (1.0 * rp + 0.5 * rc + 0.25 * (obs->ray[0] - pred->ray[0])) / (1.0 + 0.5 + 0.25);
 }
 
+int fsa_soft_measure(double *rel, double *diss_out) {
+    double x[SOFT_N], y[SOFT_N], A0, A1, diss = -1, rest;
+    int i;
+    for (i = 0; i < SOFT_N; i++) {
+        double th = 6.283185307179586 * i / SOFT_N;
+        x[i] = cos(th);
+        y[i] = sin(th);
+    }
+    rest = hypot(x[0] - x[1], y[0] - y[1]);
+    A0 = poly_area(x, y);
+    x[0] += 0.15;
+    if (xpbd_settle(x, y, rest, A0, 1.0 / 60.0, 8, &diss) != 0) return -1;
+    A1 = poly_area(x, y);
+    if (rel) *rel = fabs(A1 - A0) / fabs(A0);
+    if (diss_out) *diss_out = diss;
+    return 0;
+}
+
+/* Squash the polygon on y, then let the area constraint restore volume.
+   The x-extent should grow. A puncture (area target dropped) does not. */
+int fsa_soft_squeeze(double *axial_ratio, double *punct_rel) {
+    double x[SOFT_N], y[SOFT_N], A0, rest, x0, x1, diss;
+    int i;
+    for (i = 0; i < SOFT_N; i++) {
+        double th = 6.283185307179586 * i / SOFT_N;
+        x[i] = cos(th);
+        y[i] = sin(th);
+    }
+    rest = hypot(x[0] - x[1], y[0] - y[1]);
+    A0 = poly_area(x, y);
+    x0 = 0;
+    for (i = 0; i < SOFT_N; i++)
+        if (fabs(x[i]) > x0) x0 = fabs(x[i]);
+    for (i = 0; i < SOFT_N; i++) y[i] *= 0.55;
+    if (xpbd_settle(x, y, rest, A0, 1.0 / 60.0, 12, &diss) != 0) return -1;
+    x1 = 0;
+    for (i = 0; i < SOFT_N; i++)
+        if (fabs(x[i]) > x1) x1 = fabs(x[i]);
+    if (axial_ratio) *axial_ratio = x0 > 0 ? x1 / x0 : 0;
+    for (i = 0; i < SOFT_N; i++) {
+        double th = 6.283185307179586 * i / SOFT_N;
+        x[i] = cos(th);
+        y[i] = sin(th);
+    }
+    x[0] += 0.4;
+    if (xpbd_settle(x, y, rest, A0 * 0.5, 1.0 / 60.0, 8, &diss) != 0) return -1;
+    if (punct_rel) *punct_rel = fabs(poly_area(x, y) - A0) / fabs(A0);
+    return 0;
+}
+
 int fsa_soft_selftest(FILE *err) {
     int fails = 0, i;
     double x[SOFT_N], y[SOFT_N], A0, A1, diss = -1, rest;

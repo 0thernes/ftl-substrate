@@ -21,16 +21,33 @@ The 825 checks, the 100 milestones, the 1000 cube cells, and the 929 operators d
 
 ## Biggest gaps
 
-1. The 825-check suite is not a runner. A handful of fixtures overlap a handful of ids. The other checks have no test.
-2. Milestones M016-M020 and M023-M100 are missing, except the partial soft-body, bus, CfC scalar, XOR table, small Hopfield, and workspace softmax called out by id.
+1. 812 of the 825 checks are still `no-oracle-yet`. Thirteen have oracles and pass. See the after table.
+2. Milestones M025–M100 are still missing. M016–M024 have measured models.
 3. The 48 core verbs and 929 catalog rows execute as chains (docs/VERBS.md). tests/test_verbs.c does not give each row its own oracle. There is no separate style mixer.
 4. There is no viewer, so observer independence, color, glyphs, and the 19 tabs are missing.
 5. Open-endedness, ontogeny, and the Fraser and Omega runtimes are missing.
-6. Feral entropy (RCT/APT, SHAKE256, Toeplitz) is in src/feral.c and covered by tests/test_verbs.c. DRAT, the Ozaki wide pool, and a generative X-macro are still only sketches.
-7. The Humunculus neural policy, learned router, speech, peers, and articulated body are not built. The 1D plant's gates are real for that plant.
+6. The opcode enum is generated from `include/fsa_ops.def`. CDCL emits a DRAT add-line and a RUP check. The wide Ozaki pool is still not built.
+7. A CfC is trained on the 1D plant and measured against the two-gain controller. It ties reach at 100/100 and loses on mean error. Speech, peers, and an articulated body are not built.
 8. Atlas ids outside the 76-row catalog are mostly missing. The new D2-D6 and D10 notes in docs/ATLAS.md say so one by one.
 
 Hardware note: numbers in docs/HAL.md and docs/HUMUNCULUS.md were measured on a build VM, not on the MSI Vector 16.
+
+## After the check runner (this commit)
+
+The tables below are the score at `ea039d7`, before this batch. They are not rewritten in place. The live 825-check score is `docs/CHECKS.md`, produced by `tools/emit_checks.py` from `spec/checks_825.json` and `ftl checks`. A pass exists only when `src/checks.c` has an oracle.
+
+| set | before (`ea039d7`) | after this commit |
+| --- | --- | --- |
+| audit table rows | 4197: done-verified 32, partial 1601, simulated 3, analogue 5, not-computable 1, missing 2555 | the same table, kept as the before snapshot |
+| 825 checks | no runner; treated as missing | pass 13, fail 0, no-oracle-yet 812 |
+| M016–M024 | missing | measured models in `src/climb.c`; gates that the loops meet are locked by `fsa_climb_selftest` |
+| M025–M100 | missing | still missing |
+| Humunculus policy | two gains | CfC trained in-process beside the two-gain controller. Train error 0.2313 vs 0.2148. Held-out 0.2962 vs 0.2632. Reach 100/100 both. The CfC does not beat the two-gain error |
+| assay | N=8, sign test, unread sham | N=24, Wilcoxon, Holm 3.58e-07 / 1 / 3.58e-07, norm-matched sham equals intact (34.292) |
+| soup diversity | 0.0000 because the population was dead | selection, 100000 ticks, seeds 11/23/41: diversity 1.0000, pop 8/4/6, novelty 106/56/80, none extinct. Drift: seed 11 extinct at tick 25; seed 23 diversity 1.0000 pop 3 novelty 44; seed 41 pop 1 so diversity 0, peak 1.0000 |
+| FTL_MASTER_PACKAGE | not in the notes folder | present. `REQUIREMENTS.csv` has 3475 rows with a prior score of MISSING 1642, PARTIAL 1042, NO-REQUIREMENT 483, OUT-OF-SCOPE-WITH-REASON 188, BUILT-VERIFIED 120. This commit does not adopt that score as a measurement. The rows this batch moves are the 13 check passes and M016–M024. The other rows stay unmet |
+
+`BRIEF_GAPS.md` is about briefs that were shortened before they reached a builder. It is not a second spec. This file and `docs/CHECKS.md` are the rescore.
 
 
 ## What was shortened, stubbed, or faked

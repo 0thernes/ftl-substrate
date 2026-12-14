@@ -584,6 +584,7 @@ int fsa_demo_hume(FILE *out) {
     fprintf(out, "adapt seeds %d/5  retain reach %d/100\n", g.seeds_better, g.retain_reach);
     for (i = 0; i < 5; i++)
         fprintf(out, "  seed %d frozen %.4f adapted %.4f\n", i, g.frozen_err[i], g.adapted_err[i]);
+    fsa_hume_rnn_line(out);
     fprintf(out, "gates reach %s  p95 %s  misses %s  adapt %s  retain %s\n",
             g.reach_n >= 90 ? "met" : "not met", g.p95_ms <= 10.0 ? "met" : "not met",
             g.miss_rate < 0.01 ? "met" : "not met", g.seeds_better == 5 ? "met" : "not met",

@@ -62,8 +62,10 @@ static int cost_of(const FsaVerbOp *op) {
 }
 
 static int pay(FsaSoup *s, FsaSoupCreature *c, int q) {
+    /* Eight quanta stay put. Verb prices spend the surplus, so a genome
+       cannot spend the creature into the starvation counter in one tick. */
     if (q <= 0) return 1;
-    if (c->atp < q) { s->verbs_unpaid++; return 0; }
+    if (c->atp - q < 8) { s->verbs_unpaid++; return 0; }
     if (fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_HEAT, q) != 0) {
         s->verbs_unpaid++;
         return 0;

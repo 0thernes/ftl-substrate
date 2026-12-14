@@ -174,8 +174,13 @@ void fsa_world_tick(FsaWorld *w) {
         c->age++;
         c->energy_used += 1;
         if (c->ticks_starved > 80 && pool_i(&w->led, FSA_E_TISSUE) > 0) {
-            fsa_ledger_move(&w->led, FSA_E_TISSUE, FSA_E_DETRITUS, 1);
+            int alive = 1;
+            int q = c->T > 0 ? c->T : 1;
+            int pool = pool_i(&w->led, FSA_E_TISSUE);
+            if (q > pool) q = pool;
+            fsa_death_cleanup(&w->led, &alive, 0, q);
             c->alive = 0;
+            c->T = 0;
         }
     }
 }

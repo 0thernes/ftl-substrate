@@ -34,7 +34,7 @@ Gear 0 is every tick. The other gears record a fire when `tick` is divisible by 
 4. Maintenance: one ATP quantum to heat, or a starvation counter.
 5. A two-layer net reads a bias, the short-way direction to food, an ATP-low bit, and the phase. Weights are ternary, int4, or int8 according to the layer tag. Moving closer to food scores 1. Landing on food moves two quanta from the patch to ATP, scores 2, and jumps the food by 3 cells.
 6. Every 10 ticks, one ATP can become one unit of membrane T.
-7. After 80 starved ticks, one tissue quantum moves to detritus and the creature is dead.
+7. After 80 starved ticks, `fsa_death_cleanup` moves that creature's membrane quanta (`T`) into detritus. It does not empty the shared tissue pool. The creature is then dead.
 
 All of those moves go through `fsa_ledger_move`. After hundreds of ticks the residual is 0 for this integer-quanta schedule, which is a stronger result than the 1e-12 gate and is not evidence that a later XPBD step will close. XPBD dissipation has to be booked to `E_diss_num` when it exists.
 

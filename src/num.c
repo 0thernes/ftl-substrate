@@ -612,16 +612,11 @@ int fsa_op_cost(int op) {
 }
 
 const char *fsa_op_name(int op) {
-    static const char *nm[64] = {
-        "NOP","HALT","IMM","JMP","BRA","BZ","BN","CALL",
-        "RET","YIELD","ADD","SUB","AND","OR","XOR","SHL",
-        "SHR","MOV","LI","CMP","NEG","MUL","DIV","MOD",
-        "TADD","TSUB","TNEG","TMUL","TCMP","TPACK","TUNP","TDOT",
-        "PADD","PMUL","PSUB","PFROMI","PTOI","RADD","RMUL","RFROMI",
-        "RTOI","LD","ST","LD32","ST32","COPY","PC","FORK",
-        "MUT","XOVER","PHX","EMOVE","ESINK","EREAD","SPIKE","NEIGH",
-        "CA","GP","ROT","PERM","BIND","BNDL","TILE","SCAN"
+    static const char *nm[] = {
+#define FSA_OP_ROW(name) #name,
+#include "fsa_ops.def"
+#undef FSA_OP_ROW
     };
-    if (op < 0 || op >= 64) return "NOP";
+    if (op < 0 || op >= (int)(sizeof nm / sizeof nm[0])) return "NOP";
     return nm[op];
 }

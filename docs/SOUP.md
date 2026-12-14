@@ -11,6 +11,23 @@
 - Genomes grow and shrink by insertion and deletion. The population grows until `malloc` fails.
 - Creatures are soft chains of parts. They can emit into the field, absorb it, adhere, and copy a macro.
 
+## Long span
+
+Basal uptake is 2 quanta from the patch each tick. Verb prices cannot spend the last 8 quanta, and `SPLIT` cannot divide a creature under the birth threshold of 28. A long span imports 2 quanta per living creature so the patch does not run out. One genome bit flips every 8192 ticks.
+
+`fsa_soup_span` on 100000 ticks, this VM:
+
+| selection | seed | end diversity | peak diversity | novelty | pop | extinct tick |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 11 | 1.0000 | 1.0000 | 106 | 8 | none |
+| 1 | 23 | 1.0000 | 1.0000 | 56 | 4 | none |
+| 1 | 41 | 1.0000 | 1.0000 | 80 | 6 | none |
+| 0 | 11 | 0.0000 | 1.0000 | 10 | 0 | 25 |
+| 0 | 23 | 1.0000 | 1.0000 | 44 | 3 | none |
+| 0 | 41 | 0.0000 | 1.0000 | 20 | 1 | none |
+
+Diversity is mean normalized Hamming distance. Founder genomes are random words, so a living pair scores 1.0. The old demo printed 0.0000 because every creature was dead by tick 40, and the mean of an empty set is 0. Drift can still wipe a population: a starved creature opens a death slot, and drift spends that slot on a random living creature.
+
 ## Selection and drift
 
 `selection = 1` kills the creatures that met the death rule and divides the ones that met the birth rule.

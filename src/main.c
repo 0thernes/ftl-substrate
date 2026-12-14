@@ -14,7 +14,8 @@ static void usage(void) {
             "  ftl dis <file.bin> [nwords]\n"
             "  ftl compile <file.ftl0>\n"
             "  ftl hal\n"
-            "  ftl schema\n",
+            "  ftl schema\n"
+            "  ftl checks\n",
             FSA_VERSION);
 }
 
@@ -44,6 +45,7 @@ int main(int argc, char **argv) {
         usage();
         return 2;
     }
+    if (strcmp(argv[1], "checks") == 0) return fsa_checks_run(stdout);
     if (strcmp(argv[1], "serve") == 0) return fsa_serve(argc, argv);
     if (strcmp(argv[1], "bench") == 0) {
         int md = argc > 2 && strcmp(argv[2], "--md") == 0;

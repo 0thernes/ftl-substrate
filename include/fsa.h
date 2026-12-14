@@ -13,14 +13,9 @@
 #endif
 
 enum {
-    FSA_OP_NOP = 0x00, FSA_OP_HALT, FSA_OP_IMM, FSA_OP_JMP, FSA_OP_BRA, FSA_OP_BZ, FSA_OP_BN, FSA_OP_CALL,
-    FSA_OP_RET, FSA_OP_YIELD, FSA_OP_ADD, FSA_OP_SUB, FSA_OP_AND, FSA_OP_OR, FSA_OP_XOR, FSA_OP_SHL,
-    FSA_OP_SHR, FSA_OP_MOV, FSA_OP_LI, FSA_OP_CMP, FSA_OP_NEG, FSA_OP_MUL, FSA_OP_DIV, FSA_OP_MOD,
-    FSA_OP_TADD, FSA_OP_TSUB, FSA_OP_TNEG, FSA_OP_TMUL, FSA_OP_TCMP, FSA_OP_TPACK, FSA_OP_TUNP, FSA_OP_TDOT,
-    FSA_OP_PADD, FSA_OP_PMUL, FSA_OP_PSUB, FSA_OP_PFROMI, FSA_OP_PTOI, FSA_OP_RADD, FSA_OP_RMUL, FSA_OP_RFROMI,
-    FSA_OP_RTOI, FSA_OP_LD, FSA_OP_ST, FSA_OP_LD32, FSA_OP_ST32, FSA_OP_COPY, FSA_OP_PC, FSA_OP_FORK,
-    FSA_OP_MUT, FSA_OP_XOVER, FSA_OP_PHX, FSA_OP_EMOVE, FSA_OP_ESINK, FSA_OP_EREAD, FSA_OP_SPIKE, FSA_OP_NEIGH,
-    FSA_OP_CA, FSA_OP_GP, FSA_OP_ROT, FSA_OP_PERM, FSA_OP_BIND, FSA_OP_BNDL, FSA_OP_TILE, FSA_OP_SCAN
+#define FSA_OP_ROW(name) FSA_OP_##name,
+#include "fsa_ops.def"
+#undef FSA_OP_ROW
 };
 #define FSA_OP_COUNT 64
 
@@ -477,11 +472,20 @@ void fsa_hume_bench_line(FILE *out, int markdown);
 #include "fsa_verbs.h"
 
 int fsa_soft_selftest(FILE *err);
+int fsa_soft_measure(double *rel, double *diss_out);
+int fsa_soft_squeeze(double *axial_ratio, double *punct_rel);
 int fsa_assay_selftest(FILE *err);
 int fsa_hume2_selftest(FILE *err);
 int fsa_harvest_selftest(FILE *err);
 int fsa_atlasgap_selftest(FILE *err);
 int fsa_lineage_selftest(FILE *err);
 int fsa_demo_gaps(FILE *out);
+int fsa_death_cleanup(FsaLedger *L, int *alive, int *nlocks, int quanta);
+int fsa_climb_selftest(FILE *err);
+int fsa_hume_rnn_selftest(FILE *err);
+void fsa_hume_rnn_line(FILE *out);
+int fsa_checks_run(FILE *out);
+int fsa_soup_span(uint32_t seed, int ticks, int selection, double *diversity, uint32_t *novelty,
+                  int *pop, double *div_peak, int *extinct_tick);
 
 #endif
