@@ -25,7 +25,15 @@ enum {
 
 enum { FSA_VX_CALL = 0, FSA_VX_PARAM, FSA_VX_DEF, FSA_VX_COLOR, FSA_VX_GLYPH, FSA_VX_NODE, FSA_VX_SKIP, FSA_VX_MACRO };
 
-enum { FSA_NODE_FX = 0, FSA_NODE_MAT = 1, FSA_NODE_STYLE = 2 };
+enum { FSA_NODE_FX = 0, FSA_NODE_MAT = 1, FSA_NODE_STYLE = 2, FSA_NODE_MIX = 3 };
+/* Mixing operators from MIXING.md. Inputs are child nodes. N is unbounded. */
+enum {
+    FSA_MIX_BLEND = 0, FSA_MIX_STACK, FSA_MIX_MASK, FSA_MIX_SPLICE, FSA_MIX_MORPH,
+    FSA_MIX_PARTS, FSA_MIX_ALTERNATE, FSA_MIX_SWITCH, FSA_MIX_NEST, FSA_MIX_MACRO,
+    FSA_MIX_DUP, FSA_MIX_DELETE, FSA_MIX_WARP, FSA_MIX_SYMMETRY, FSA_MIX_GRAFT, FSA_MIX_CSG,
+    FSA_MIX_N
+};
+enum { FSA_GENE_NAME = 0, FSA_GENE_PARAM = 1, FSA_GENE_IMPL = 2 };
 enum { FSA_SCOPE_CREATURE = 0, FSA_SCOPE_PART = 1, FSA_SCOPE_LAYER = 2 };
 
 /* Seed material channels. A starting vocabulary, not a cap. */
@@ -80,6 +88,7 @@ typedef struct {
     uint32_t cls, kind, parent, scope_i;
     uint16_t blend, flags, scope, nparam, nmod;
     int32_t anim, phase;
+    int32_t style_ix; /* catalog row, or -1. Mix nodes use kind as the operator. */
     int32_t *param;
     uint8_t *mod_src;
     int32_t *mod_amt;
@@ -170,6 +179,11 @@ typedef struct FsaSoup {
     uint64_t ui_frames;
     uint32_t *order;
     uint32_t nord;
+    /* Safety ceiling for a runaway macro. 0 selects 2^20. Hitting it is logged
+       in guard_hits. Ordinary stops are an empty ATP wallet. */
+    uint64_t guard_ceiling;
+    uint64_t guard_hits;
+    uint64_t tick_steps;
 } FsaSoup;
 
 typedef struct {
@@ -229,7 +243,30 @@ int fsa_node_add(FsaSoupCreature *c, uint32_t cls, uint32_t kind, uint32_t paren
                  const int32_t *param, int nparam);
 uint64_t fsa_node_macro(FsaSoup *s, FsaSoupCreature *c, uint32_t cls,
                         const char *name, uint32_t first, uint32_t count);
-void fsa_eval_look(const FsaSoup *s, FsaSoupCreature *c);
+void fsa_eval_look(FsaSoup *s, FsaSoupCreature *c);
+void fsa_rd_params(const FsaSoupCreature *c, int32_t *feed_q16, int32_t *kill_q16);
+int fsa_glyph_coverage(const char *path);
+int fsa_glyph_sdf(uint32_t cp, uint8_t *out, int dim);
+typedef struct {
+    uint32_t ticks;
+    int pop;
+    double diversity;
+    int novel;
+    int births, deaths;
+} FsaSoupSample;
+int fsa_soup_long(uint32_t seed, int selection, uint32_t ticks, FsaSoupSample *out);
+
+int fsa_style_load(const char *path);
+int fsa_style_count(void);
+void fsa_style_status_counts(int *impl, int *param, int *name_only);
+int fsa_style_status(int index);
+const char *fsa_style_id(int index);
+int fsa_style_find_id(const char *id);
+int32_t fsa_mix_blend(const int32_t *v, const int32_t *w, int n);
+int32_t fsa_mix_morph(int32_t a, int32_t b, int32_t t_q16);
+int32_t fsa_mix_switch(int32_t energy, int32_t threshold, int32_t a, int32_t b);
+int32_t fsa_mix_csg(int32_t a, int32_t b, int smooth_q16);
+int fsa_mix_apply(FsaSoup *s, FsaSoupCreature *c, int node, int32_t *L, int32_t *C, int32_t *H);
 int fsa_soup_probe(const FsaSoup *s, uint32_t ci, int32_t *dx, int32_t *dy);
 
 int fsa_demo_soup(FILE *out, int feral, const char *dump_path);

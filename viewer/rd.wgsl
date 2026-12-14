@@ -1,7 +1,9 @@
 // Gray-Scott-like reaction-diffusion on a float texture, stored as rgba32float.
 // Feed and kill come from the creature's stored C and emit (state), not from a new RNG.
+struct RdParam { feed: f32, kill: f32, }
 @group(0) @binding(0) var src: texture_2d<f32>;
 @group(0) @binding(1) var dst: texture_storage_2d<rgba32float, write>;
+@group(0) @binding(2) var<uniform> rd: RdParam;
 
 @compute @workgroup_size(8, 8)
 fn main(@builtin(global_invocation_id) id: vec3<u32>) {
@@ -15,8 +17,8 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
   lap = lap + textureLoad(src, p + vec2<i32>(0, 1), 0);
   lap = lap + textureLoad(src, p + vec2<i32>(0, -1), 0);
   lap = lap - 4.0 * c;
-  let f = 0.037;
-  let k = 0.06;
+  let f = rd.feed;
+  let k = rd.kill;
   let du = 0.16;
   let dv = 0.08;
   let uvv = c.r * c.g * c.g;

@@ -65,11 +65,9 @@ function drawEcology(f) {
     if (!c.alive) continue;
     const parts = c.parts || [];
     const p0 = parts[0] || {};
-    const lin = (c.parent ? c.parent : c.id) % 12;
     const energy = Math.max(0, Math.min(255, c.atp | 0));
-    const pal = PAL[lin];
-    const L = q(p0.L), C = q(p0.C), H = q(p0.H);
-    const rgb = (L || C) ? oklchToRgb(Math.max(0, Math.min(1, L)), Math.max(0, C), H) : pal;
+    const L = q(p0.L), Cch = q(p0.C), H = q(p0.H);
+    const rgb = oklchToRgb(Math.max(0.05, Math.min(1, L || energy / 255)), Math.max(0.02, Cch || 0.13), H || 0);
     const glow = energy / 255;
     const style = (c.nodes || []).find((n) => n.cls === 2);
     const kind = style ? style.kind : 0;

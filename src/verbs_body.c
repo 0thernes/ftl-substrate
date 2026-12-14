@@ -100,9 +100,18 @@ static int find_vocab(const FsaSoup *s, uint32_t kind) {
     return -1;
 }
 
-static void fold_mat(const FsaSoup *s, FsaSoupCreature *c, const FsaNode *n, int depth,
+static void fold_mat(FsaSoup *s, FsaSoupCreature *c, const FsaNode *n, int depth,
                      int32_t st[8], int32_t acc[FSA_MAT_NSEED], uint32_t *mask) {
-    if (depth > 64 || !n) return;
+    if (!n) return;
+    {
+        uint64_t cap = s->guard_ceiling ? s->guard_ceiling : (1ull << 20);
+        if ((uint64_t)depth >= cap) {
+            s->guard_hits++;
+            return;
+        }
+    }
+    /* Depth past the ATP balance stops. A creature with no ATP still evaluates the root. */
+    if (depth > 0 && c->atp < depth) return;
     int32_t p0 = n->nparam ? n->param[0] : 65536;
     if (n->nmod && n->mod_src && n->mod_amt) {
         for (uint16_t i = 0; i < n->nmod && i < n->nparam; i++) {
@@ -135,7 +144,21 @@ static void fold_mat(const FsaSoup *s, FsaSoupCreature *c, const FsaNode *n, int
     *mask |= 1u << n->kind;
 }
 
-void fsa_eval_look(const FsaSoup *s, FsaSoupCreature *c) {
+void fsa_rd_params(const FsaSoupCreature *c, int32_t *feed_q16, int32_t *kill_q16) {
+    int32_t C = (c && c->nparts) ? c->parts[0].C : 0;
+    int32_t emit = (c && c->nparts) ? c->parts[0].emit : 0;
+    if (C < 0) C = 0;
+    if (emit < 0) emit = 0;
+    /* Q16.16. About 0.02..0.08 feed and 0.03..0.12 kill, both from stored appearance. */
+    int32_t feed = 1311 + (C >> 4);
+    int32_t kill = 1966 + (emit >> 6);
+    if (feed > 20000) feed = 20000;
+    if (kill > 20000) kill = 20000;
+    if (feed_q16) *feed_q16 = feed;
+    if (kill_q16) *kill_q16 = kill;
+}
+
+void fsa_eval_look(FsaSoup *s, FsaSoupCreature *c) {
     int32_t st[8];
     st[0] = c->atp << 8;
     st[1] = c->age << 8;

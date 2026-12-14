@@ -180,6 +180,24 @@ Removed in this pass: a call index longer than 8 words used to be ignored, and a
 
 The provenance grid itself is a function of `atp`, lineage id, `age`, `last_verbs`, `tick`, `osc`, `emit`, glyph bits, style kind, and velocity. The decode test is the check.
 
+## Style catalog (loaded after the first audit)
+
+`docs/STYLES.csv` is the seed list: 28,981 genes, 11 families. It is not a table of mixes. `docs/MIXING.md` names 16 operators. Genes are rows. A creature holds a tree. New ids come from `fsa_node_macro`, which stores a subtree and returns an id at or above 1000000.
+
+`fsa_style_load` reads the CSV. `tests/test_verbs.c` requires 28,981 rows. Status counts from that run:
+
+| status | count | rule |
+| --- | --- | --- |
+| implemented | 866 | a dedicated path: Unicode block → a codepoint, a movement row whose `[QF001]`-style id resolves in the 929-operator catalog and can fire those verbs, or a name that selects OKLCH, blackbody, Gray-Scott, a material channel, SDF/supershape/metaball, wireframe, or voxel |
+| parameterized-only | 7,363 | not one of those paths, and not a change-process gene. The stored weight enters `fsa_mix_blend`. The name does not pick its own algorithm |
+| name-only | 20,752 | change-process genes other than the exact names prune, morph, adopt, graft, mutate, die, death, duplicate, emerge, delete. They can sit in a tree and be inherited. Nothing reads their rate |
+
+866 + 7,363 + 20,752 = 28,981.
+
+Mixing operators with their own arithmetic in `fsa_mix_apply`: weighted blend, morph, state switch, smooth CSG, mask, domain warp, deletion, symmetry, temporal alternation. Layer stack and recursive nesting use the same weighted blend. Splice, per-part assignment, duplication, and graft are not separate formulas yet; a mix of those kinds falls through to the blend. Macro invention is `fsa_node_macro`. A test blends five numbers (any N, not only pairs) and checks a name-only gene contributes 0 while a parameterized gene does not.
+
+Reaction-diffusion feed and kill in `viewer/rd.wgsl` are uniforms, not the literals 0.037 and 0.06. `fsa_rd_params` is the CPU function of chroma and emission. The ecology canvas paints OKLCH from the part's L, C, and H. The provenance grid still uses twelve hue angles so lineage can be read back; those angles are computed, not a bitmap palette. Decode on 16 creatures stayed at 1.000 for energy, lineage, age, and verb bits.
+
 ## Biggest gaps
 
 1. The picture is not the open-ended visual system the prompts describe. Seed lists, a 12-color grid, and a canvas of circles are what run.

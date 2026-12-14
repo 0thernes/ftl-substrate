@@ -478,6 +478,59 @@ int main(void) {
     fsa_soup_free(&run);
     fsa_soup_free(&a);
     fsa_soup_free(&b);
+    CHECK(fsa_style_load(0) == 28981);
+    {
+        int impl = 0, param = 0, name_only = 0;
+        fsa_style_status_counts(&impl, &param, &name_only);
+        fprintf(stdout, "styles impl %d param %d name %d\n", impl, param, name_only);
+        CHECK(impl + param + name_only == 28981);
+        CHECK(impl > 0 && param > 0 && name_only > 0);
+        CHECK(fsa_style_status(fsa_style_find_id("CL0027")) == FSA_GENE_IMPL);
+        int32_t vals[5] = {0, 10, 20, 30, 40};
+        int32_t wts[5] = {1, 1, 1, 1, 1};
+        CHECK(fsa_mix_blend(vals, wts, 5) == 20);
+        CHECK(fsa_mix_morph(0, 65536, 32768) == 32768);
+        CHECK(fsa_mix_switch(10, 32, 1, 9) == 1);
+        CHECK(fsa_mix_switch(40, 32, 1, 9) == 9);
+        CHECK(fsa_mix_csg(10, 30, 0) == 10);
+        int name_ix = -1, param_ix = -1;
+        for (int i = 0; i < 28981; i++) {
+            if (name_ix < 0 && fsa_style_status(i) == FSA_GENE_NAME) name_ix = i;
+            if (param_ix < 0 && fsa_style_status(i) == FSA_GENE_PARAM) param_ix = i;
+        }
+        CHECK(name_ix >= 0 && param_ix >= 0);
+        FsaSoup sg;
+        FsaSoupCfg gk;
+        fsa_soup_cfg_default(&gk);
+        gk.n = 1;
+        gk.atp = 80;
+        gk.patch = 0;
+        gk.genome_len = 1;
+        gk.selection = 0;
+        CHECK(fsa_soup_init(&sg, &gk) == 0);
+        int leaf = fsa_node_add(&sg.c[0], FSA_NODE_STYLE, 0, 0xffffffffu, 0, 0, 0, 0, 0, 0);
+        sg.c[0].node[leaf].style_ix = name_ix;
+        int32_t L = 99, C = 0, H = 0;
+        fsa_mix_apply(&sg, &sg.c[0], leaf, &L, &C, &H);
+        CHECK(L == 0);
+        sg.c[0].node[leaf].style_ix = param_ix;
+        fsa_mix_apply(&sg, &sg.c[0], leaf, &L, &C, &H);
+        CHECK(L != 0);
+        int32_t pv[2] = {100, 300};
+        int kids[2];
+        int mix = fsa_node_add(&sg.c[0], FSA_NODE_MIX, FSA_MIX_BLEND, 0xffffffffu, 0, 0, 0, 0, 0, 0);
+        for (int k = 0; k < 2; k++) {
+            kids[k] = fsa_node_add(&sg.c[0], FSA_NODE_STYLE, 0, (uint32_t)mix, 0, 0, 0, 0, &pv[k], 1);
+            sg.c[0].node[kids[k]].style_ix = param_ix;
+            sg.c[0].node[kids[k]].param[0] = pv[k];
+        }
+        fsa_mix_apply(&sg, &sg.c[0], mix, &L, &C, &H);
+        CHECK(L != 0);
+        uint32_t before = sg.nv;
+        uint64_t mid = fsa_node_macro(&sg, &sg.c[0], FSA_NODE_MIX, "hybrid", (uint32_t)mix, 1);
+        CHECK(mid >= FSA_MACRO_BASE && sg.nv == before + 1);
+        fsa_soup_free(&sg);
+    }
     if (fails) fprintf(stderr, "%d verb/soup checks failed\n", fails);
     else fprintf(stdout, "verb/soup checks passed\n");
     return fails ? 1 : 0;

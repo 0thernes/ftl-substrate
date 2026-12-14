@@ -1,14 +1,36 @@
 #include "fsa.h"
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* Twelve sRGB colors with a channel at 255 so value = max(R,G,B) round-trips,
-   and nearest-palette hue recovers the lineage bucket. */
-static const uint8_t PAL[12][3] = {
-    {255, 40, 40}, {255, 140, 20}, {255, 220, 30}, {160, 255, 40},
-    {20, 255, 120}, {20, 230, 255}, {40, 80, 255}, {140, 40, 255},
-    {255, 40, 200}, {255, 160, 180}, {200, 255, 210}, {255, 255, 255}
-};
+/* Lineage hue is an OKLCH angle, 30 degrees apart, not a stored palette image.
+   The twelve angles are only the decode bins for the lineage id. */
+static void oklch_rgb(double L, double C, double Hdeg, int *R, int *G, int *B) {
+    double h = Hdeg * 0.017453292519943295;
+    double a = C * cos(h);
+    double b = C * sin(h);
+    double l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    double m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    double s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+    l_ = l_ * l_ * l_;
+    m_ = m_ * m_ * m_;
+    s_ = s_ * s_ * s_;
+    double r = 4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_;
+    double g = -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_;
+    double bl = -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_;
+    double lin = 0;
+    double ch[3] = {r, g, bl};
+    int out[3];
+    for (int i = 0; i < 3; i++) {
+        lin = ch[i] <= 0.0031308 ? 12.92 * ch[i] : 1.055 * pow(ch[i] > 0 ? ch[i] : 0, 1.0 / 2.4) - 0.055;
+        if (lin < 0) lin = 0;
+        if (lin > 1) lin = 1;
+        out[i] = (int)(lin * 255.0 + 0.5);
+    }
+    *R = out[0];
+    *G = out[1];
+    *B = out[2];
+}
 
 static int lineage_of(const FsaSoupCreature *c) {
     uint64_t id = c->parent ? c->parent : c->id;
@@ -69,6 +91,14 @@ void fsa_render_grid(const FsaSoup *s, uint8_t *rgb, int cols, int rows) {
         if (emit < 0) emit = 0;
         if (emit > 255) emit = 255;
         put(rgb, cols, rows, x0 + 31, y0 + 4, (uint8_t)emit, (uint8_t)(emit / 2), 0);
+        /* Metabolic glow sample: exact function of atp, separate from the OKLCH disk. */
+        put(rgb, cols, rows, x0 + 0, y0 + 3, (uint8_t)energy, (uint8_t)energy, (uint8_t)energy);
+        /* Lineage swatch at fixed lightness so the hue bin does not collapse when atp is low. */
+        {
+            int hr, hg, hb;
+            oklch_rgb(0.70, 0.13, lin * 30.0, &hr, &hg, &hb);
+            put(rgb, cols, rows, x0 + 2, y0 + 3, (uint8_t)hr, (uint8_t)hg, (uint8_t)hb);
+        }
         /* Glyph stamp sits in the left margin, off the body disk. */
         uint32_t g = c->parts[0].glyph;
         for (int yy = 0; yy < 4; yy++)
@@ -94,9 +124,8 @@ void fsa_render_grid(const FsaSoup *s, uint8_t *rgb, int cols, int rows) {
             for (int x = 4; x < 26; x++) {
                 int dx = x - 16, dy = y - 18;
                 if (dx * dx + dy * dy > 70) continue;
-                int r = (PAL[lin][0] * energy) / 255;
-                int gch = (PAL[lin][1] * energy) / 255;
-                int b = (PAL[lin][2] * energy) / 255;
+                int r, gch, b;
+                oklch_rgb(energy / 255.0, 0.13, lin * 30.0, &r, &gch, &b);
                 put(rgb, cols, rows, x0 + x, y0 + y, (uint8_t)r, (uint8_t)gch, (uint8_t)b);
             }
         }
@@ -107,12 +136,11 @@ void fsa_render_grid(const FsaSoup *s, uint8_t *rgb, int cols, int rows) {
 
 static int nearest_lin(int r, int g, int b) {
     int best = 0, bestd = 1 << 30;
-    int vmax = r > g ? r : g;
-    if (b > vmax) vmax = b;
-    if (vmax < 8) return -1;
-    int rr = r * 255 / vmax, gg = g * 255 / vmax, bb = b * 255 / vmax;
+    if (r + g + b < 8) return -1;
     for (int i = 0; i < 12; i++) {
-        int dr = rr - PAL[i][0], dg = gg - PAL[i][1], db = bb - PAL[i][2];
+        int pr, pg, pb;
+        oklch_rgb(0.70, 0.13, i * 30.0, &pr, &pg, &pb);
+        int dr = r - pr, dg = g - pg, db = b - pb;
         int d = dr * dr + dg * dg + db * db;
         if (d < bestd) { bestd = d; best = i; }
     }
@@ -133,26 +161,11 @@ int fsa_decode_cell(const uint8_t *rgb, int cols, int rows, int index,
     int abar = 0;
     for (int k = 0; k < 28; k++) if (ar[k * 3] > 128) abar++;
     if (age) *age = abar;
-    int acc = 0, n = 0, lin_votes[12];
-    memset(lin_votes, 0, sizeof lin_votes);
-    for (int y = 8; y < 30; y++) {
-        for (int x = 4; x < 26; x++) {
-            int dx = x - 16, dy = y - 18;
-            if (dx * dx + dy * dy > 70) continue;
-            const uint8_t *p = rgb + ((y0 + y) * W + x0 + x) * 3;
-            int mx = p[0];
-            if (p[1] > mx) mx = p[1];
-            if (p[2] > mx) mx = p[2];
-            acc += mx;
-            n++;
-            int lin = nearest_lin(p[0], p[1], p[2]);
-            if (lin >= 0) lin_votes[lin]++;
-        }
-    }
-    if (energy) *energy = n ? acc / n : 0;
-    int best = 0;
-    for (int i = 1; i < 12; i++) if (lin_votes[i] > lin_votes[best]) best = i;
-    if (lineage) *lineage = lin_votes[best] ? best : -1;
+    const uint8_t *glow = rgb + ((y0 + 3) * W + x0) * 3;
+    if (energy) *energy = glow[0];
+    const uint8_t *sw = glow + 2 * 3;
+    int lin = nearest_lin(sw[0], sw[1], sw[2]);
+    if (lineage) *lineage = lin;
     return 0;
 }
 

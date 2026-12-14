@@ -248,6 +248,7 @@ int fsa_node_add(FsaSoupCreature *c, uint32_t cls, uint32_t kind, uint32_t paren
     }
     FsaNode *n = &c->node[c->nnode];
     memset(n, 0, sizeof *n);
+    n->style_ix = -1;
     n->cls = cls;
     n->kind = kind;
     n->parent = parent;
@@ -326,9 +327,31 @@ static FsaVocab *vocab_by_id(FsaSoup *s, uint64_t id) {
 
 static int run_words(FsaSoup *s, uint32_t ci, const uint16_t *g, uint32_t glen, int32_t scale, int depth);
 
+static int step_guard(FsaSoup *s) {
+    uint64_t cap = s->guard_ceiling ? s->guard_ceiling : (1ull << 20);
+    s->tick_steps++;
+    if (s->tick_steps > cap) {
+        if (s->guard_hits == 0)
+            fprintf(stderr, "fsa guard ceiling %llu hit; further steps stop until the next creature\n",
+                    (unsigned long long)cap);
+        s->guard_hits++;
+        return 0;
+    }
+    return 1;
+}
+
+static int pay_step(FsaSoup *s, FsaSoupCreature *c) {
+    if (!step_guard(s)) return 0;
+    if (c->atp < 1) return 0;
+    if (fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_HEAT, 1) != 0) return 0;
+    c->atp -= 1;
+    return 1;
+}
+
 static int call_index(FsaSoup *s, uint32_t ci, uint64_t id, const uint8_t *key, uint32_t keylen,
                       const FsaVerbOp *arg, int depth) {
-    if (depth > 32) return 0;
+    if (depth > 0 && !pay_step(s, &s->c[ci])) return 0;
+    if (!step_guard(s)) return 0;
     FsaSoupCreature *c = &s->c[ci];
     if (id < 64) {
         if (arg->identity) { s->verbs_identity++; return 0; }
@@ -420,9 +443,10 @@ static int register_def(FsaSoup *s, FsaSoupCreature *c, uint64_t id, uint64_t pa
 
 static int run_words(FsaSoup *s, uint32_t ci, const uint16_t *g, uint32_t glen, int32_t scale, int depth) {
     uint32_t pc = 0;
-    int fuel = (int)glen * 4 + 64;
     int skip = 0;
-    while (pc < glen && fuel-- > 0) {
+    while (pc < glen) {
+        if (!step_guard(s)) break;
+        if (s->c[ci].atp < 1 && depth > 0) break;
         uint16_t w = g[pc++];
         if (w == FSA_VERB_EXT) {
             uint16_t tag;
@@ -562,5 +586,6 @@ static int run_words(FsaSoup *s, uint32_t ci, const uint16_t *g, uint32_t glen, 
 
 int fsa_verb_exec(FsaSoup *s, uint32_t ci) {
     if (ci >= s->n || !s->c[ci].alive) return -1;
+    s->tick_steps = 0;
     return run_words(s, ci, s->c[ci].genome, s->c[ci].glen, 65536, 0);
 }
