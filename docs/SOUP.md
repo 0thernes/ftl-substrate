@@ -30,6 +30,8 @@ Diversity is mean normalized Hamming distance. Founder genomes are random words,
 
 ## Matched-population comparison
 
+Combinations are not stored. A creature holds a genome and a tree. The style table is 28,981 seed rows. Mixing them does not allocate a row per triple, so the quadrillion-sized option space is not a file and does not sit in RAM. Memory grows with living creatures, their genomes, and their nodes.
+
 `ftl soup-scale` keeps a fixed N of verb-genome creatures (default 1024 for 200 ticks) by replacing N/32 occupants each tick. Selection replaces the lowest ATP after the verb step with children of the highest ATP. Drift uses the same count and random indices. A measured run is in `docs/AUDIT_VISUAL_FERAL.md`. That replacement is forced. It is not an ecological death the ledger discovered, and it is not a million ticks. `ftl oevo` is a separate Moran world: 4096 individuals on a 64×64 grid, 1,000,000 birth-death events, 8 paired seeds. Both arms keep N = 4096. They share mutation and the victim rule. Selection picks the parent by a fitness tournament. Drift picks the parent uniformly. A moving target gives selection something to track.
 
 Activity counts only genotypes whose frequency exceeds 0.01. Change is the mean allele shift over the last 2,000 events. Novelty is the fraction of living genotypes absent from that same window. Both can be zero. On this run selection novelty was 0 on seeds 59, 89, and 101.

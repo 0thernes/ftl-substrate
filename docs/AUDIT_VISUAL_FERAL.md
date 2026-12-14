@@ -238,6 +238,10 @@ Measured here, N = 1024, 200 ticks, seeds 11 and 22:
 
 Diversity is mean normalized Hamming on at most 24 living genomes, so 1.0000 means those 24 differ in the compared words. It is not a property of all 1024. Drift produced more distinct genomes than selection on both seeds (5958 vs 4547, 6003 vs 4624). A unit test at N = 48 requires the population to stay 48, births to equal deaths and be above zero, and novel genomes to exceed 48. That test fails if replacement or mutation stops.
 
+## Second read of the message log
+
+All 147 entries, A0001 through A0147, covering P001 through P142, were read again. The bodies are not copied into this public file. Per-id status is in `docs/AUDIT_REQUIREMENTS.md`. Counts there: verified-pass 7, partial 77, unmet 54, unverified 4. The fixed-N verb soup now moves a replaced creature's ATP into detritus and pays maintenance into heat, and `fsa_ledger_ok` has to hold or `fsa_soup_moran` returns failure.
+
 ## Claims from 44fc593
 
 | claim | mark | note |

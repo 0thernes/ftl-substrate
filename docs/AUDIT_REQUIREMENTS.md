@@ -3544,9 +3544,9 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P027 | partial | some related code exists; the message is not met in full |
 | P028 | partial | some related code exists; the message is not met in full |
 | P029 | partial | some related code exists; the message is not met in full |
-| P030 | unmet | no measurement on this tree meets the message |
+| P030 | unmet | ftl soup-scale 1024 keeps N by forced replacement; ftl demo soup --long still has 0 deaths. Not open-ended evolution |
 | P031 | unmet | no measurement on this tree meets the message |
-| P032 | unmet | no measurement on this tree meets the message |
+| P032 | unmet | 100000-tick soup stays at 10 to 13 creatures with 0 deaths. It does not keep turning over on its own |
 | P033 | unmet | no measurement on this tree meets the message |
 | P034 | unmet | no measurement on this tree meets the message |
 | P035 | partial | some related code exists; the message is not met in full |
@@ -3559,7 +3559,7 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P042 | partial | some related code exists; the message is not met in full |
 | P043 | unmet | no measurement on this tree meets the message |
 | P044 | unmet | no measurement on this tree meets the message |
-| P045 | unmet | no measurement on this tree meets the message |
+| P045 | unmet | feral draws are opt-in. Lab mode is seeded. The long soup does not die and be replaced on its own |
 | P046 | unmet | no measurement on this tree meets the message |
 | P047 | unmet | no measurement on this tree meets the message |
 | P048 | unmet | no measurement on this tree meets the message |
@@ -3574,13 +3574,13 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P057 | partial | some related code exists; the message is not met in full |
 | P058 | partial | some related code exists; the message is not met in full |
 | P059 | partial | some related code exists; the message is not met in full |
-| P060 | partial | some related code exists; the message is not met in full |
+| P060 | verified-pass | tests/test_verbs.c loads 929 catalog rows and macros at or above 1000000. The 48 core verbs are not a cap |
 | P061 | unmet | no measurement on this tree meets the message |
 | P062 | unmet | no measurement on this tree meets the message |
 | P063 | unmet | no measurement on this tree meets the message |
 | P064 | unmet | no measurement on this tree meets the message |
 | P065 | unmet | no measurement on this tree meets the message |
-| P066 | partial | some related code exists; the message is not met in full |
+| P066 | partial | SDF renders 133890 Unifont codepoints. That is above 100000 and below the 200000 to 300000 figure. Private-use scalars are addressable and not all rasterized |
 | P067 | unmet | no measurement on this tree meets the message |
 | P068 | unmet | no measurement on this tree meets the message |
 | P069 | partial | some related code exists; the message is not met in full |
@@ -3602,7 +3602,7 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P085 | unmet | no measurement on this tree meets the message |
 | P086 | unmet | no measurement on this tree meets the message |
 | P087 | partial | some related code exists; the message is not met in full |
-| P088 | unmet | no measurement on this tree meets the message |
+| P088 | partial | docs/SOUP.md: mixes are not stored. Memory grows with creatures and nodes, not with the cartesian product |
 | P089 | unverified | this machine cannot check that host, drive, or count |
 | P090 | unmet | no measurement on this tree meets the message |
 | P091 | unmet | no measurement on this tree meets the message |
@@ -3611,7 +3611,7 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P094 | unmet | no measurement on this tree meets the message |
 | P095 | unmet | no measurement on this tree meets the message |
 | P096 | partial | some related code exists; the message is not met in full |
-| P097 | unmet | no measurement on this tree meets the message |
+| P097 | partial | tests/test_verbs.c blends 3 values to 10 and 5 values to 20. The viewer shader does not mix three styles |
 | P098 | unmet | no measurement on this tree meets the message |
 | P099 | unmet | no measurement on this tree meets the message |
 | P100 | unmet | no measurement on this tree meets the message |
@@ -3658,4 +3658,4 @@ Read from the private message log this pass (147 entries, A0001-A0147). Bodies a
 | P141 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
 | P142 | partial | this rescore and docs/AUDIT_REQUIREMENTS.md; not every detail |
 
-Message-id counts: verified-pass 6, partial 76, unmet 56, unverified 4.
+Second read of all 147 entries (A0001–A0147, P001–P142) on this pass. Bodies are not copied. Message-id counts: verified-pass 7, partial 77, unmet 54, unverified 4.

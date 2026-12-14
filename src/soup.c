@@ -756,6 +756,10 @@ static void moran_replace(FsaSoup *s, uint32_t victim, uint32_t parent) {
         v->genome = g;
         v->gcap = p->glen;
     }
+    if (v->atp > 0) {
+        if (fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_DETRITUS, v->atp) != 0) return;
+        v->atp = 0;
+    }
     memcpy(v->genome, p->genome, p->glen * sizeof(uint16_t));
     v->glen = p->glen;
     v->alive = 1;
@@ -766,9 +770,11 @@ static void moran_replace(FsaSoup *s, uint32_t victim, uint32_t parent) {
     int half = p->atp / 2;
     if (half < 1) half = 1;
     if (p->atp > half) p->atp -= half;
-    else half = p->atp > 0 ? p->atp : 1;
+    else {
+        half = p->atp > 0 ? p->atp : 0;
+        p->atp = 0;
+    }
     v->atp = half;
-    v->tissue = p->tissue > 1 ? p->tissue / 2 : 1;
     mutate(s, v);
     s->deaths++;
     s->births++;
@@ -803,7 +809,9 @@ int fsa_soup_moran(uint32_t seed, int n, int ticks, int selection, FsaSoupSample
         for (uint32_t i = 0; i < s.n; i++) {
             if (!s.c[i].alive) continue;
             fsa_verb_exec(&s, i);
-            if (s.c[i].atp >= 1) s.c[i].atp -= 1;
+            if (s.c[i].atp >= 1 &&
+                fsa_ledger_move(&s.led, FSA_E_ATP, FSA_E_HEAT, 1) == 0)
+                s.c[i].atp -= 1;
             s.c[i].age++;
         }
         for (int i = 0; i < n; i++) idx[i] = (uint32_t)i;
@@ -840,10 +848,11 @@ int fsa_soup_moran(uint32_t seed, int n, int ticks, int selection, FsaSoupSample
         out->deaths = (int)s.deaths;
         out->min_pop = minpop;
     }
+    int closed = fsa_ledger_ok(&s.led);
     free(idx);
     free(tab);
     fsa_soup_free(&s);
-    return 0;
+    return closed ? 0 : -1;
 }
 
 int fsa_demo_soup(FILE *out, int feral, const char *dump_path) {

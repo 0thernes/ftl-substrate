@@ -487,6 +487,9 @@ int main(void) {
         int32_t vals[5] = {0, 10, 20, 30, 40};
         int32_t wts[5] = {1, 1, 1, 1, 1};
         CHECK(fsa_mix_blend(vals, wts, 5) == 20);
+        int32_t three[3] = {3, 9, 18};
+        int32_t tw[3] = {1, 1, 1};
+        CHECK(fsa_mix_blend(three, tw, 3) == 10);
         CHECK(fsa_mix_morph(0, 65536, 32768) == 32768);
         CHECK(fsa_mix_switch(10, 32, 1, 9) == 1);
         CHECK(fsa_mix_switch(40, 32, 1, 9) == 9);
