@@ -77,6 +77,15 @@ static const FsaAtlasEntry CAT[] = {
     {"zalgo", 5, 10, FSA_ATLAS_ART},
     {"demiurge-segfault", 5, 10, FSA_ATLAS_ART},
     {"single-dot", 5, 10, FSA_ATLAS_ART},
+    /* PDF Domain 7. Catalog domain 2 is the pre-PDF machine group. */
+    {"d7-microcode", 2, 2, FSA_ATLAS_NATIVE},
+    {"d7-aot-trace", 2, 2, FSA_ATLAS_NATIVE},
+    {"d7-jit-trace", 2, 2, FSA_ATLAS_NATIVE},
+    {"d7-quake-invsqrt", 2, 2, FSA_ATLAS_NATIVE},
+    {"d7-gadget-sled", 2, 2, FSA_ATLAS_ANALOGUE},
+    {"d7-fork-budget", 2, 2, FSA_ATLAS_ANALOGUE},
+    {"d7-rowhammer-model", 2, 2, FSA_ATLAS_SIMULATED},
+    {"d7-dopant-stuck", 2, 2, FSA_ATLAS_ANALOGUE},
 };
 
 const FsaAtlasEntry *fsa_atlas_catalog(int *n) {
@@ -1353,20 +1362,20 @@ int fsa_atlas_selftest(FILE *err) {
 
     if (!err) err = stderr;
     cat = fsa_atlas_catalog(&ncat);
-    A(ncat == 68);
+    A(ncat == 76);
     fsa_atlas_counts(st, tier, dom);
-    A(st[FSA_ATLAS_NATIVE] == 35);
-    A(st[FSA_ATLAS_SIMULATED] == 14);
-    A(st[FSA_ATLAS_ANALOGUE] == 9);
+    A(st[FSA_ATLAS_NATIVE] == 39);
+    A(st[FSA_ATLAS_SIMULATED] == 15);
+    A(st[FSA_ATLAS_ANALOGUE] == 12);
     A(st[FSA_ATLAS_ART] == 4);
     A(st[FSA_ATLAS_NONCOMPUTABLE] == 6);
-    A(tier[1] == 23 && tier[2] == 21 && tier[3] == 4 && tier[4] == 17 && tier[5] == 3);
-    A(dom[1] == 16 && dom[2] == 6 && dom[3] == 5 && dom[4] == 8 && dom[5] == 3);
+    A(tier[1] == 23 && tier[2] == 29 && tier[3] == 4 && tier[4] == 17 && tier[5] == 3);
+    A(dom[1] == 16 && dom[2] == 14 && dom[3] == 5 && dom[4] == 8 && dom[5] == 3);
     A(dom[6] == 4 && dom[7] == 4 && dom[8] == 13 && dom[9] == 6 && dom[10] == 3);
     for (i = 0; i < ncat; i++) A(doc_has(cat[i].id));
-    A(doc_has("native 35"));
-    A(doc_has("simulated 14"));
-    A(doc_has("analogue 9"));
+    A(doc_has("native 39"));
+    A(doc_has("simulated 15"));
+    A(doc_has("analogue 12"));
     A(doc_has("art 4"));
     A(doc_has("not computable 6"));
 
@@ -1761,8 +1770,9 @@ int fsa_atlas_selftest(FILE *err) {
         A(art_demiurge(art, 80) == 0);
         A(strstr(art, "segfault") != 0 && strstr(art, "art") != 0);
         A(art_dot(art, 80) == 1 && strcmp(art, ".") == 0);
-        for (i = 0; i < 13; i++) A(plugin_run(i) == 1);
-        A(plugin_run(6) == 1);
+    for (i = 0; i < 13; i++) A(plugin_run(i) == 1);
+    A(plugin_run(6) == 1);
+    A(fsa_exec_selftest(err) == 0);
     }
 
     if (fails) {
@@ -1809,5 +1819,28 @@ int fsa_demo_atlas(FILE *out) {
     fprintf(out, "art %s\n", art);
     art_dot(art, (int)sizeof art);
     fprintf(out, "art dot [%s]\n", art);
+    {
+        FsaVM vm;
+        char err[128];
+        uint32_t nw = 0;
+        int traced = 0;
+        FILE *f = fopen("examples/count.fsa", "rb");
+        char src[4096];
+        size_t n = 0;
+        if (f) {
+            n = fread(src, 1, sizeof src - 1, f);
+            fclose(f);
+            src[n] = 0;
+        }
+        if (fsa_vm_init(&vm, 4096) == 0 && f &&
+            fsa_assemble(src, vm.mem, vm.mem_size, &nw, err, 128) == 0 &&
+            fsa_exec_jit(&vm, 100000, 3, &traced) == 0) {
+            fprintf(out, "exec jit r7=%u trace=%d (microcode trace, not host machine code)\n", vm.r[7],
+                    traced);
+        } else {
+            fprintf(out, "exec jit failed\n");
+        }
+        fsa_vm_free(&vm);
+    }
     return (sum == 554324ull && np >= 5) ? 0 : 1;
 }

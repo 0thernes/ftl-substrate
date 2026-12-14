@@ -60,6 +60,10 @@ The subset CPU (LI, ADD, TADD, HALT) matches the VM on `2+3=5`. It is not the fu
 
 The table above is from the CI-class VM this repository was built on: 4 logical CPUs, AVX2, AVX-VNNI, no GPU used. The owner's machine is an MSI Vector 16 HX AI, Core Ultra 9 275HX (8 P-cores + 16 E-cores, AVX2 and AVX-VNNI, no AVX-512) and an RTX 5070 Ti Laptop. `ftl bench` is the command to run there. Expect a higher AVX2 rate on a P-core and a real GPU number only after a dispatch exists. `ftl hal` prints the core classification it could see. On the 275HX, leaf 0x1A should mark P-cores (type 0x40) and E-cores (type 0x20); hot threads are pinned to the P-core list first. On this VM every core is unclassified and is treated as eligible.
 
+## Execution rung, under the interpreter
+
+`src/exec.c` expands each opcode to a μop row and runs a trace of those μops. Ahead-of-time (`fsa_exec_aot`) and hot-path (`fsa_exec_jit`, threshold 3) both finish `examples/count.fsa` at r7 = 10, matching `fsa_vm_run`. The trace refuses a run if the bytes it decoded have changed. This is not a host JIT and not silicon microcode. The switch loop remains the semantics. `0x5F3759DF` is a host float hack with a checked error, not a faster ISA.
+
 ## Not on the ladder yet
 
 Bare-metal UEFI. NPU. A GPU kernel that has been timed. Posit32, takum, a full MX block, KAN, sLTC as published, active inference, XPBD, the 825 checks, Lean export, interval arithmetic in the ISA, a 3×3 cube solver, conformal dilation. They are named in the other documents so a later change can land on a rung instead of starting over.
