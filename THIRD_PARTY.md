@@ -1,6 +1,6 @@
 # Third-party designs
 
-No upstream source is copied into this repository. The rows below are reimplementations of a described design. The MIT text is not reproduced here because no MIT-licensed source was included.
+Project code is under the PolyForm Noncommercial License 1.0.0 (`LICENSE`). That license does not replace a third-party MIT notice. No upstream source is copied into this repository. The rows below are reimplementations of a described design. The MIT text is not reproduced here because no MIT-licensed source was included. If a later change copies MIT code, the MIT notice stays in this file and in that file.
 
 | item | upstream | commit | license | how | our path |
 | --- | --- | --- | --- | --- | --- |
