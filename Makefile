@@ -8,7 +8,7 @@ SRC := src/sha256.c src/philox.c src/posit16.c src/num.c src/dot.c src/dot_avx2.
 	src/vm.c src/asm.c src/compile.c src/geom.c src/cog.c src/hal.c src/world.c \
 	src/demo.c src/gpu.c src/schema.c src/atlas.c src/exec.c src/hume.c \
 	src/feral_shake.c src/feral_extract.c src/feral.c src/verbs.c src/verbs_body.c \
-	src/soup.c src/serve.c src/visual.c src/styles.c \
+	src/soup.c src/serve.c src/visual.c src/styles.c src/glyph.c \
 	src/softbody.c src/assay.c src/hume_next.c src/harvest.c src/atlas_gap.c src/lineage.c \
 	src/climb.c src/hume_rnn.c src/checks.c src/oevo.c
 OBJ := $(patsubst src/%.c,build/%.o,$(SRC))

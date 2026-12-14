@@ -13,11 +13,31 @@ typedef struct {
     char id[12];
     uint8_t family;
     uint8_t status;
+    uint8_t action;
     uint16_t op_row; /* verb-catalog row, or 0xFFFF */
     uint32_t cp0;
     int32_t weight_q;
+    int32_t rate_q;
     uint32_t name_off;
+    uint32_t base_off;
 } FsaGene;
+
+enum {
+    ACT_NONE = 0,
+    ACT_PRUNE,
+    ACT_MORPH,
+    ACT_ADOPT,
+    ACT_MUTATE,
+    ACT_DEATH,
+    ACT_EMERGE,
+    ACT_HYBRID,
+    ACT_DUP,
+    ACT_DECAY,
+    ACT_GROW,
+    ACT_ADAPT,
+    ACT_REACT,
+    ACT_SWITCH
+};
 
 static FsaGene *genes;
 static int ngenes;
@@ -134,6 +154,55 @@ static uint32_t intern(const char *s) {
     return off;
 }
 
+static int action_from_sub(const char *sub) {
+    if (!sub || !sub[0]) return ACT_NONE;
+    if (strstr(sub, "pruning") || strstr(sub, "separation")) return ACT_PRUNE;
+    if (strstr(sub, "morph") || strstr(sub, "oscillation") || strstr(sub, "transformation")) return ACT_MORPH;
+    if (strstr(sub, "adoption") || strstr(sub, "interaction")) return ACT_ADOPT;
+    if (strstr(sub, "death")) return ACT_DEATH;
+    if (strstr(sub, "emergence")) return ACT_EMERGE;
+    if (strstr(sub, "hybrid")) return ACT_HYBRID;
+    if (strstr(sub, "mutation") || strstr(sub, "evolution") || strstr(sub, "variation")) return ACT_MUTATE;
+    if (strstr(sub, "decay") || strstr(sub, "loss") || strstr(sub, "destruction")) return ACT_DECAY;
+    if (strstr(sub, "reproduction") || strstr(sub, "creation")) return ACT_DUP;
+    if (strstr(sub, "adaptation") || strstr(sub, "regulation") || strstr(sub, "learning")) return ACT_ADAPT;
+    if (strstr(sub, "reaction") || strstr(sub, "sensing") || strstr(sub, "signal")) return ACT_REACT;
+    if (strstr(sub, "growth")) return ACT_GROW;
+    if (strstr(sub, "state transition")) return ACT_SWITCH;
+    if (strstr(sub, "change (cause)")) return ACT_MUTATE;
+    if (strstr(sub, "change (undergo)")) return ACT_MORPH;
+    return ACT_NONE;
+}
+
+static int action_from_base(const char *b) {
+    if (!b) return ACT_NONE;
+    if (!strcmp(b, "prune") || !strcmp(b, "delete") || !strcmp(b, "shed") || !strcmp(b, "moult")) return ACT_PRUNE;
+    if (!strcmp(b, "morph") || !strcmp(b, "oscillate") || !strcmp(b, "pulse") || !strcmp(b, "flicker") ||
+        !strcmp(b, "cycle") || !strcmp(b, "loop") || !strcmp(b, "ripple") || !strcmp(b, "rewind")) return ACT_MORPH;
+    if (!strcmp(b, "adopt") || !strcmp(b, "inherit") || !strcmp(b, "compete") || !strcmp(b, "migrate")) return ACT_ADOPT;
+    if (!strcmp(b, "die")) return ACT_DEATH;
+    if (!strcmp(b, "emerge") || !strcmp(b, "explore") || !strcmp(b, "exploit")) return ACT_EMERGE;
+    if (!strcmp(b, "hybridise") || !strcmp(b, "splice") || !strcmp(b, "swap") || !strcmp(b, "merge")) return ACT_HYBRID;
+    if (!strcmp(b, "mutate") || !strcmp(b, "evolve") || !strcmp(b, "diverge") || !strcmp(b, "select")) return ACT_MUTATE;
+    if (!strcmp(b, "decay") || !strcmp(b, "fade") || !strcmp(b, "forget")) return ACT_DECAY;
+    if (!strcmp(b, "copy") || !strcmp(b, "reproduce") || !strcmp(b, "nest")) return ACT_DUP;
+    if (!strcmp(b, "adapt") || !strcmp(b, "learn") || !strcmp(b, "remember") || !strcmp(b, "specialise")) return ACT_ADAPT;
+    if (!strcmp(b, "react") || !strcmp(b, "respond") || !strcmp(b, "sense") || !strcmp(b, "signal") ||
+        !strcmp(b, "attract") || !strcmp(b, "emit") || !strcmp(b, "glow") || !strcmp(b, "shimmer") ||
+        !strcmp(b, "sparkle") || !strcmp(b, "glitter") || !strcmp(b, "fluoresce") || !strcmp(b, "phosphoresce") ||
+        !strcmp(b, "luminesce") || !strcmp(b, "iridesce") || !strcmp(b, "diffract") || !strcmp(b, "recolour") ||
+        !strcmp(b, "texture") || !strcmp(b, "mask") || !strcmp(b, "flow") || !strcmp(b, "sort") ||
+        !strcmp(b, "recurse")) return ACT_REACT;
+    if (!strcmp(b, "grow") || !strcmp(b, "differentiate") || !strcmp(b, "diversify")) return ACT_GROW;
+    return ACT_NONE;
+}
+
+static uint32_t name_hash(const char *s) {
+    uint32_t h = 5381;
+    while (*s) h = h * 33u + (unsigned char)*s++;
+    return h;
+}
+
 int fsa_style_load(const char *path) {
     if (ngenes > 0) return ngenes;
     fsa_catalog_load(0);
@@ -181,7 +250,64 @@ int fsa_style_load(const char *path) {
         g->cp0 = cp;
         g->op_row = op >= 0 ? (uint16_t)op : 0xFFFFu;
         g->weight_q = 32768;
+        g->rate_q = 4096;
+        g->base_off = 0xFFFFFFFFu;
+        g->action = 0;
+        if (g->family == 10) {
+            g->action = (uint8_t)action_from_sub(f[2]);
+            if (!g->action) {
+                const char *q = strstr(f[4], "applied to '");
+                if (q) {
+                    char base[80];
+                    int bn = 0;
+                    q += 12;
+                    while (*q && *q != '\'' && bn < 79) base[bn++] = *q++;
+                    base[bn] = 0;
+                    if (bn) g->base_off = intern(base);
+                }
+            } else if (g->status == FSA_GENE_NAME) {
+                g->status = FSA_GENE_IMPL;
+            }
+        }
         ngenes++;
+    }
+    {
+        int slots = 65536;
+        int *tab = (int *)malloc((size_t)slots * sizeof(int));
+        if (tab) {
+            for (int i = 0; i < slots; i++) tab[i] = -1;
+            for (int i = 0; i < ngenes; i++) {
+                if (!genes[i].action) continue;
+                const char *nm = names + genes[i].name_off;
+                uint32_t h = name_hash(nm) & (uint32_t)(slots - 1);
+                for (int k = 0; k < slots; k++) {
+                    int j = (int)((h + (uint32_t)k) & (uint32_t)(slots - 1));
+                    if (tab[j] < 0) { tab[j] = i; break; }
+                }
+            }
+            for (int i = 0; i < ngenes; i++) {
+                if (genes[i].action || genes[i].base_off == 0xFFFFFFFFu) continue;
+                const char *nm = names + genes[i].base_off;
+                uint32_t h = name_hash(nm) & (uint32_t)(slots - 1);
+                for (int k = 0; k < slots; k++) {
+                    int j = (int)((h + (uint32_t)k) & (uint32_t)(slots - 1));
+                    if (tab[j] < 0) break;
+                    if (strcmp(names + genes[tab[j]].name_off, nm) == 0) {
+                        genes[i].action = genes[tab[j]].action;
+                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_IMPL;
+                        break;
+                    }
+                }
+                if (!genes[i].action) {
+                    int act = action_from_base(nm);
+                    if (act) {
+                        genes[i].action = (uint8_t)act;
+                        if (genes[i].status == FSA_GENE_NAME) genes[i].status = FSA_GENE_IMPL;
+                    }
+                }
+            }
+            free(tab);
+        }
     }
     return ngenes;
 }
@@ -231,6 +357,35 @@ int32_t fsa_mix_morph(int32_t a, int32_t b, int32_t t_q16) {
 
 int32_t fsa_mix_switch(int32_t energy, int32_t threshold, int32_t a, int32_t b) {
     return energy >= threshold ? b : a;
+}
+
+int32_t fsa_mix_splice(int32_t a, int32_t b, int cut_bits) {
+    int cut = cut_bits;
+    if (cut < 0) cut = 0;
+    if (cut > 31) cut = 31;
+    uint32_t mask = cut == 31 ? 0xffffffffu : ((1u << cut) - 1u);
+    return (int32_t)(((uint32_t)a & mask) | ((uint32_t)b & ~mask));
+}
+
+int32_t fsa_mix_part(int part, const int32_t *v, int n) {
+    if (!v || n <= 0) return 0;
+    if (part < 0) part = -part;
+    return v[part % n];
+}
+
+int32_t fsa_mix_dup(int32_t a, int copies) {
+    if (copies < 1) copies = 1;
+    if (copies > 64) copies = 64;
+    int64_t s = (int64_t)a * copies;
+    if (s > 2147483647ll) return 2147483647;
+    if (s < -2147483647ll) return -2147483647;
+    return (int32_t)s;
+}
+
+int32_t fsa_mix_graft(int32_t host, int32_t donor, int shift) {
+    if (shift < 0) shift = 0;
+    if (shift > 16) shift = 16;
+    return host + (donor >> shift);
 }
 
 int32_t fsa_mix_csg(int32_t a, int32_t b, int smooth_q16) {
@@ -289,6 +444,16 @@ int fsa_mix_apply(FsaSoup *s, FsaSoupCreature *c, int node, int32_t *L, int32_t 
             out = 0;
         else if (n->kind == FSA_MIX_SYMMETRY && m >= 1)
             out = vs[0];
+        else if (n->kind == FSA_MIX_SPLICE && m >= 2)
+            out = fsa_mix_splice(vs[0], vs[1], 16);
+        else if (n->kind == FSA_MIX_PARTS && m >= 1) {
+            int part = c->nparts ? (int)((c->id + s->tick) % c->nparts) : 0;
+            out = fsa_mix_part(part, vs, m);
+        } else if (n->kind == FSA_MIX_DUP && m >= 1) {
+            int copies = n->nparam && n->param ? (int)n->param[0] : 2;
+            out = fsa_mix_dup(vs[0], copies);
+        } else if (n->kind == FSA_MIX_GRAFT && m >= 2)
+            out = fsa_mix_graft(vs[0], vs[1], 4);
         else if (m > 0)
             out = fsa_mix_blend(vs, ws, m);
         if (L) *L = out;
@@ -314,4 +479,77 @@ int fsa_mix_apply(FsaSoup *s, FsaSoupCreature *c, int node, int32_t *L, int32_t 
         }
     }
     return 1;
+}
+
+void fsa_style_tick(FsaSoup *s, FsaSoupCreature *c) {
+    if (!s || !c || !c->alive || ngenes <= 0 || !c->node) return;
+    for (uint32_t i = 0; i < c->nnode; i++) {
+        int ix = c->node[i].style_ix;
+        if (ix < 0 || ix >= ngenes || !genes[ix].action) continue;
+        int32_t rate = genes[ix].rate_q;
+        if (c->node[i].nparam && c->node[i].param) rate = c->node[i].param[0];
+        if (rate < 0) rate = 0;
+        if (rate > 65535) rate = 65535;
+        uint32_t r = fsa_soup_rand(s, c->id, 80u + i);
+        if ((r & 65535u) >= (uint32_t)rate) continue;
+        uint8_t act = genes[ix].action;
+        if (act == ACT_PRUNE && c->nnode > 1) {
+            uint32_t drop = c->nnode - 1;
+            if (drop == i && drop > 0) drop--;
+            free(c->node[drop].param);
+            c->node[drop].param = 0;
+            if (drop + 1 < c->nnode) c->node[drop] = c->node[c->nnode - 1];
+            c->nnode--;
+        } else if (act == ACT_MUTATE && c->node[i].nparam && c->node[i].param) {
+            c->node[i].param[0] += (int32_t)(r & 255u) - 128;
+        } else if (act == ACT_MORPH && c->node[i].nparam && c->node[i].param) {
+            c->node[i].param[0] = fsa_mix_morph(c->node[i].param[0], 20000, rate);
+        } else if (act == ACT_DEATH && c->atp < 8) {
+            c->starved += 40;
+        } else if (act == ACT_DECAY && c->node[i].nparam && c->node[i].param) {
+            c->node[i].param[0] = (c->node[i].param[0] * 7) / 8;
+        } else if (act == ACT_GROW && c->atp > 2 && c->tissue < 80) {
+            if (fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_TISSUE, 1) == 0) {
+                c->atp -= 1;
+                c->tissue += 1;
+            }
+        } else if (act == ACT_ADAPT && c->node[i].nparam && c->node[i].param) {
+            int32_t p0 = c->node[i].param[0];
+            c->node[i].param[0] = p0 + (32768 - p0) / 8;
+        } else if (act == ACT_REACT) {
+            c->osc = (uint16_t)(c->osc + (rate & 255));
+        } else if (act == ACT_SWITCH && c->node[i].nparam && c->node[i].param) {
+            c->node[i].param[0] = c->node[i].param[0] ? 0 : 65536;
+        } else if (act == ACT_HYBRID && c->nnode >= 2) {
+            for (uint32_t a = 0; a < c->nnode; a++) {
+                if (!c->node[a].nparam || !c->node[a].param) continue;
+                for (uint32_t b = a + 1; b < c->nnode; b++) {
+                    if (!c->node[b].nparam || !c->node[b].param) continue;
+                    c->node[a].param[0] = fsa_mix_splice(c->node[a].param[0], c->node[b].param[0], 16);
+                    return;
+                }
+            }
+        } else if (act == ACT_DUP && c->nnode < 12) {
+            int32_t p = c->node[i].nparam && c->node[i].param ? c->node[i].param[0] : rate;
+            int nn = fsa_node_add(c, c->node[i].cls, c->node[i].kind, c->node[i].parent,
+                                  c->node[i].blend, c->node[i].flags, c->node[i].scope,
+                                  c->node[i].scope_i, &p, 1);
+            if (nn >= 0) c->node[nn].style_ix = ix;
+        } else if (act == ACT_EMERGE && c->nnode > 0) {
+            uint32_t n = c->nnode > 4 ? 4 : c->nnode;
+            (void)fsa_node_macro(s, c, FSA_NODE_STYLE, "emerge", 0, n);
+        } else if (act == ACT_ADOPT) {
+            for (uint32_t k = 0; k < s->n; k++) {
+                FsaSoupCreature *o = &s->c[k];
+                if (o == c || !o->alive || !o->nnode) continue;
+                FsaNode *src = &o->node[r % o->nnode];
+                int nn = fsa_node_add(c, src->cls, src->kind, src->parent, src->blend,
+                                      src->flags, src->scope, src->scope_i,
+                                      src->param, src->nparam > 0 ? (int)src->nparam : 0);
+                if (nn >= 0) c->node[nn].style_ix = src->style_ix;
+                break;
+            }
+        }
+        return;
+    }
 }

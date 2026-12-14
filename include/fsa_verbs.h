@@ -246,6 +246,7 @@ uint64_t fsa_node_macro(FsaSoup *s, FsaSoupCreature *c, uint32_t cls,
 void fsa_eval_look(FsaSoup *s, FsaSoupCreature *c);
 void fsa_rd_params(const FsaSoupCreature *c, int32_t *feed_q16, int32_t *kill_q16);
 int fsa_glyph_coverage(const char *path);
+int fsa_glyph_planes(int *bmp, int *upper);
 int fsa_glyph_sdf(uint32_t cp, uint8_t *out, int dim);
 typedef struct {
     uint32_t ticks;
@@ -253,6 +254,7 @@ typedef struct {
     double diversity;
     int novel;
     int births, deaths;
+    int min_pop;
 } FsaSoupSample;
 int fsa_soup_long(uint32_t seed, int selection, uint32_t ticks, FsaSoupSample *out);
 
@@ -266,6 +268,11 @@ int32_t fsa_mix_blend(const int32_t *v, const int32_t *w, int n);
 int32_t fsa_mix_morph(int32_t a, int32_t b, int32_t t_q16);
 int32_t fsa_mix_switch(int32_t energy, int32_t threshold, int32_t a, int32_t b);
 int32_t fsa_mix_csg(int32_t a, int32_t b, int smooth_q16);
+int32_t fsa_mix_splice(int32_t a, int32_t b, int cut_bits);
+int32_t fsa_mix_part(int part, const int32_t *v, int n);
+int32_t fsa_mix_dup(int32_t a, int copies);
+int32_t fsa_mix_graft(int32_t host, int32_t donor, int shift);
+void fsa_style_tick(FsaSoup *s, FsaSoupCreature *c);
 int fsa_mix_apply(FsaSoup *s, FsaSoupCreature *c, int node, int32_t *L, int32_t *C, int32_t *H);
 int fsa_soup_probe(const FsaSoup *s, uint32_t ci, int32_t *dx, int32_t *dy);
 

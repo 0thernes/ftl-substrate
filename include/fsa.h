@@ -390,6 +390,7 @@ int fsa_demo_lsm(FILE *out);
 int fsa_demo_geom(FILE *out);
 int fsa_demo_lev(FILE *out, const char *path);
 int fsa_bench(FILE *out, int markdown);
+int fsa_gpu_report(FILE *out, const char *json_path);
 
 const char *fsa_schema_json(void);
 

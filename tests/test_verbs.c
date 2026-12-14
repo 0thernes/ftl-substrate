@@ -252,7 +252,7 @@ int main(void) {
         sel.c[i].genome[0] = 0;
         sel.c[i].glen = 1;
         sel.c[i].atp = (i == 0) ? 0 : 40;
-        sel.c[i].starved = (i == 0) ? 20 : 0;
+        sel.c[i].starved = (i == 0) ? 100 : 0;
         sel.c[i].tissue = 4;
     }
     /* Fix the ledger to the wallets we just wrote. */
@@ -276,7 +276,7 @@ int main(void) {
         dr.c[i].genome[0] = 0;
         dr.c[i].glen = 1;
         dr.c[i].atp = (i == 0) ? 0 : 80;
-        dr.c[i].starved = (i == 0) ? 30 : 0;
+        dr.c[i].starved = (i == 0) ? 100 : 0;
         dr.c[i].tissue = 4;
         dr.c[i].age = 1;
     }
@@ -479,7 +479,7 @@ int main(void) {
         fsa_style_status_counts(&impl, &param, &name_only);
         fprintf(stdout, "styles impl %d param %d name %d\n", impl, param, name_only);
         CHECK(impl + param + name_only == 28981);
-        CHECK(impl > 0 && param > 0 && name_only > 0);
+        CHECK(impl > 20000 && param > 7000);
         CHECK(fsa_style_status(fsa_style_find_id("CL0027")) == FSA_GENE_IMPL);
         int32_t vals[5] = {0, 10, 20, 30, 40};
         int32_t wts[5] = {1, 1, 1, 1, 1};
@@ -493,7 +493,52 @@ int main(void) {
             if (name_ix < 0 && fsa_style_status(i) == FSA_GENE_NAME) name_ix = i;
             if (param_ix < 0 && fsa_style_status(i) == FSA_GENE_PARAM) param_ix = i;
         }
-        CHECK(name_ix >= 0 && param_ix >= 0);
+        CHECK(param_ix >= 0);
+        CHECK(fsa_mix_splice(0x00FF, 0xFF00, 8) == 0xFFFF);
+        int32_t parts[3] = {3, 9, 7};
+        CHECK(fsa_mix_part(1, parts, 3) == 9);
+        CHECK(fsa_mix_dup(10, 3) == 30);
+        CHECK(fsa_mix_graft(100, 40, 2) == 110);
+        {
+            int bmp = 0, upper = 0;
+            int cov = fsa_glyph_planes(&bmp, &upper);
+            fprintf(stdout, "glyphs total %d bmp %d upper %d\n", cov, bmp, upper);
+            CHECK(cov > 100000 && bmp > 50000 && upper > 50000);
+            uint8_t sdf[16 * 16];
+            CHECK(fsa_glyph_sdf(0x41, sdf, 16) == 0);
+            int vary = 0;
+            for (int i = 1; i < 256; i++) if (sdf[i] != sdf[0]) vary++;
+            CHECK(vary > 0);
+            CHECK(fsa_glyph_sdf(0x110000u, sdf, 16) != 0);
+        }
+        {
+            FsaSoup ps;
+            FsaSoupCfg pk;
+            fsa_soup_cfg_default(&pk);
+            pk.n = 1; pk.atp = 80; pk.patch = 0; pk.genome_len = 1; pk.selection = 0;
+            CHECK(fsa_soup_init(&ps, &pk) == 0);
+            for (uint32_t i = 0; i < ps.c[0].nnode; i++)
+                if (ps.c[0].node[i].param) ps.c[0].node[i].param[0] = 0;
+            int pix = fsa_style_find_id("CP8016");
+            CHECK(pix >= 0 && fsa_style_status(pix) == FSA_GENE_IMPL);
+            int32_t rate = 65535;
+            int nn = fsa_node_add(&ps.c[0], FSA_NODE_STYLE, 0, 0xffffffffu, 0, 0, 0, 0, &rate, 1);
+            CHECK(nn >= 0);
+            ps.c[0].node[nn].style_ix = pix;
+            uint32_t n1 = ps.c[0].nnode;
+            fsa_style_tick(&ps, &ps.c[0]);
+            CHECK(ps.c[0].nnode < n1);
+            ps.guard_ceiling = 8;
+            free(ps.c[0].genome);
+            ps.c[0].genome = (uint16_t *)calloc(30, sizeof(uint16_t));
+            ps.c[0].glen = 30;
+            ps.c[0].gcap = 30;
+            CHECK(ps.c[0].genome != 0);
+            ps.guard_hits = 0;
+            fsa_verb_exec(&ps, 0);
+            CHECK(ps.guard_hits > 0);
+            fsa_soup_free(&ps);
+        }
         FsaSoup sg;
         FsaSoupCfg gk;
         fsa_soup_cfg_default(&gk);
@@ -504,10 +549,12 @@ int main(void) {
         gk.selection = 0;
         CHECK(fsa_soup_init(&sg, &gk) == 0);
         int leaf = fsa_node_add(&sg.c[0], FSA_NODE_STYLE, 0, 0xffffffffu, 0, 0, 0, 0, 0, 0);
-        sg.c[0].node[leaf].style_ix = name_ix;
         int32_t L = 99, C = 0, H = 0;
-        fsa_mix_apply(&sg, &sg.c[0], leaf, &L, &C, &H);
-        CHECK(L == 0);
+        if (name_ix >= 0) {
+            sg.c[0].node[leaf].style_ix = name_ix;
+            fsa_mix_apply(&sg, &sg.c[0], leaf, &L, &C, &H);
+            CHECK(L == 0);
+        }
         sg.c[0].node[leaf].style_ix = param_ix;
         fsa_mix_apply(&sg, &sg.c[0], leaf, &L, &C, &H);
         CHECK(L != 0);

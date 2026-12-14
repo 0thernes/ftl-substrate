@@ -150,21 +150,22 @@ These are in the code. Memory growth is not one of them. A starting vocabulary i
 
 | location | limit | why it contradicts |
 | --- | --- | --- |
-| `src/verbs.c` call depth | 32 | a macro chain longer than that returns |
-| `src/verbs.c` fuel | `4 * genome_words + 64` instructions per creature per tick | a long body does not finish |
-| `src/verbs_body.c` material fold | depth 64 | a deeper material tree is cut |
+| `src/verbs.c` `guard_ceiling` | default 2^20 steps per creature | logged safety guard. ATP is the stop that fires first when a nested call can pay. A test sets the ceiling to 8 and requires `guard_hits > 0`. The old depth 32 and the `4 * genome_words + 64` fuel are gone |
+| `src/verbs_body.c` material fold | stops when depth exceeds `guard_ceiling` or when depth exceeds ATP | the old depth 64 is gone. A tree deeper than the ATP balance is not evaluated |
 | `src/verbs_body.c` | unknown material kind only adds into hue | a new channel does not get its own accumulator |
 | `src/visual.c` | lineage is 12 colors | the grid cannot show a million hues; OKLCH is elsewhere |
 | `src/visual.c` | age bar stops at 28 | older age looks the same |
 | `src/visual.c` | verb marks are 8 bits | the other verbs are invisible there |
 | `src/feral.c` | APT window 512 | not grown |
 | `src/feral.c` | one draw at most 256 bytes | callers must loop |
-| `src/soup.c` | death if starved > 12; birth if atp ≥ 28, tissue ≥ 2, age ≥ 8 | fixed life-history constants |
+| `src/soup.c` | death if starved > 80; birth if atp ≥ 12, tissue ≥ 2, age ≥ 40 and age is a multiple of 25; a birth also pays 2 ATP to heat | still fixed life-history constants, retuned so a scarce inflow can persist |
 | `src/soup.c` JSON | at most 4096 usage pairs | the wire format drops the rest |
 | `src/soup.c` | new creatures start on 18 styles and 14 effect kinds via modulo | the seed set is a menu until a macro replaces it |
 | `viewer/viewer.js` | WebGPU cell buffer sized at 4096 | a larger dispatch is not written |
-| Noto Sans Regular | about 2,840 outlined codepoints | not 10^5 glyphs |
-| demo thresholds | the run went extinct | "it goes and goes" was not what seed 11 did |
+| Noto Sans Regular and Symbols 2 | 2,840 and 1,095 cmap entries | outline fonts, not the SDF set |
+| GNU Unifont 18.0.02 hex | 133,890 rasterizable codepoints (60,518 BMP, 73,372 upper) | the SDF is computed per requested codepoint, not precomputed for every one |
+| field cells | new emit cells stop at 256; further quanta join field 0 | a spatial hash is not here |
+| grow and copy | extra ATP cost equals the current part count | a body does not add a part every tick on the sun's income |
 
 Removed in this pass: a call index longer than 8 words used to be ignored, and a node with more than 64 parameters was ignored. Both now follow the genome until it runs out of words.
 
@@ -188,21 +189,43 @@ The provenance grid itself is a function of `atp`, lineage id, `age`, `last_verb
 
 | status | count | rule |
 | --- | --- | --- |
-| implemented | 866 | a dedicated path: Unicode block → a codepoint, a movement row whose `[QF001]`-style id resolves in the 929-operator catalog and can fire those verbs, or a name that selects OKLCH, blackbody, Gray-Scott, a material channel, SDF/supershape/metaball, wireframe, or voxel |
+| implemented | 21,618 | the 866 dedicated paths above, plus every change-process row whose subfamily or modifier base maps onto one of 13 rate actions. The action runs in `fsa_style_tick` when the gene is on a creature and its rate gate opens. A WordNet verb does not get unique physics. It runs the action of its sense family |
 | parameterized-only | 7,363 | not one of those paths, and not a change-process gene. The stored weight enters `fsa_mix_blend`. The name does not pick its own algorithm |
-| name-only | 20,752 | change-process genes other than the exact names prune, morph, adopt, graft, mutate, die, death, duplicate, emerge, delete. They can sit in a tree and be inherited. Nothing reads their rate |
+| name-only | 0 | no row was left without either a dedicated path, a numeric weight, or a sense-family action |
 
-866 + 7,363 + 20,752 = 28,981.
+21,618 + 7,363 + 0 = 28,981. The previous split was 866 / 7,363 / 20,752.
 
-Mixing operators with their own arithmetic in `fsa_mix_apply`: weighted blend, morph, state switch, smooth CSG, mask, domain warp, deletion, symmetry, temporal alternation. Layer stack and recursive nesting use the same weighted blend. Splice, per-part assignment, duplication, and graft are not separate formulas yet; a mix of those kinds falls through to the blend. Macro invention is `fsa_node_macro`. A test blends five numbers (any N, not only pairs) and checks a name-only gene contributes 0 while a parameterized gene does not.
+The 13 actions are prune, morph, adopt, mutate, death, emerge, hybridize, duplicate, decay, grow, adapt, react, and switch. The 147 curated A-Life rows (descriptions that say "curated A-Life/dynamics process") take the action of their subfamily. WordNet rows take the action of their subfamily, including `derived:` rows. Modifier rows (`applied to '…'`) take the base word's action. Default rate is 4096 on a 0..65535 gate. A node parameter overrides it. The test attaches `CP8016` (prune dead branch) at rate 65535 and requires the node count to fall.
+
+Mixing operators with their own arithmetic in `fsa_mix_apply`: weighted blend, morph, state switch, smooth CSG, mask, domain warp, deletion, symmetry, temporal alternation, splice (`fsa_mix_splice` keeps the low bits of one child and the high bits of the other), per-part assignment (`fsa_mix_part`), duplication (`fsa_mix_dup` multiplies), and graft (`fsa_mix_graft` adds the donor shifted down). Layer stack and recursive nesting use the same weighted blend. Macro invention is `fsa_node_macro`. Tests check splice(0x00FF, 0xFF00, 8) = 0xFFFF, part index 1 of {3,9,7} = 9, dup(10, 3) = 30, and graft(100, 40, 2) = 110.
 
 Reaction-diffusion feed and kill in `viewer/rd.wgsl` are uniforms, not the literals 0.037 and 0.06. `fsa_rd_params` is the CPU function of chroma and emission. The ecology canvas paints OKLCH from the part's L, C, and H. The provenance grid still uses twelve hue angles so lineage can be read back; those angles are computed, not a bitmap palette. Decode on 16 creatures stayed at 1.000 for energy, lineage, age, and verb bits.
+
+## Fix batch measured on this VM
+
+`ftl demo soup --long` runs 100,000 ticks, lab mode, 8 creatures, genome length 4, seeds 11, 22, and 33, selection on and off. Inflow is 40 quanta per tick into the patch, shared across the living, and each living creature also takes 2 ATP from the patch when the patch has it. Birth pays 2 ATP and then splits. A birth flips one genome bit. A creature already starved past 80 does not take either inflow.
+
+| seed | selection | pop at 100k | min pop | diversity | novel genomes | births | deaths |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | on | 13 | 8 | 0.9103 | 10 | 5 | 0 |
+| 11 | off | 13 | 8 | 0.9199 | 13 | 5 | 0 |
+| 22 | on | 10 | 8 | 0.9444 | 9 | 2 | 0 |
+| 22 | off | 10 | 8 | 0.9556 | 10 | 2 | 0 |
+| 33 | on | 12 | 8 | 0.9235 | 11 | 4 | 0 |
+| 33 | off | 12 | 8 | 0.9311 | 11 | 4 | 0 |
+
+Every arm was still alive at 100,000 ticks. Minimum population was 8, the starting count. Deaths were 0 in all six runs. Drift diversity was a little higher than selection on each seed (0.9199 vs 0.9103, 0.9556 vs 0.9444, 0.9311 vs 0.9235). Novel genomes, including the founders, were 13 vs 10, 10 vs 9, and 11 vs 11. Births were 2 to 5. This is persistence with a small diversity gap, not a population crash, and not open-ended invention. An earlier tune without the extra 2 ATP per creature let drift on seed 11 go extinct. That inflow is in the tick now, so the table above is the one this tree produces.
+
+Glyphs: `fsa_glyph_planes` on `third_party/fonts/unifont_all-18.0.02.hex` returned 133,890 codepoints, 60,518 in the BMP and 73,372 above it. That file is Unifont and Unifont Upper together. `fsa_glyph_sdf` built a 16×16 cell for U+0041 and refused U+110000. Noto Sans Regular and Noto Sans Symbols 2 stay as OFL outlines (2,840 and 1,095 cmap entries). They are not added to the 133,890.
+
+`ftl gpu-report` writes CPU cell-step parity at 100, 1,000, 10,000, and 100,000 cells, 20 steps each. Mismatches were 0 at every size (`bit_exact` true). The steps-per-second figures sit on `clock()` over only 20 steps, so the small sizes are coarse. `gpu_fps` and `gpu_vram_bytes` are null in that file. `scripts/gpu-report.ps1` and `viewer/gpu-report.html` are the WebGPU dispatch for the MSI. Headless Chrome on this VM reported `navigator.gpu`, then `requestAdapter` did not return within 20 seconds. No frame rate and no VRAM number were produced. This is not a 5070 Ti measurement.
 
 ## Biggest gaps
 
 1. The picture is not the open-ended visual system the prompts describe. Seed lists, a 12-color grid, and a canvas of circles are what run.
-2. The 40-tick soup died. Selection and drift were not separable on diversity because both ended empty.
-3. No measurement on the RTX 5070 Ti. No GPU dispatch in this audit.
-4. Unicode outlines cover a few thousand characters, not the whole set, and there is no SDF.
-5. The 825 checks, weight-space algebra, XPBD, and the rest of the clean-slate ladder are not this change.
-6. `FTL_MASTER_PACKAGE` was absent, so `REQUIREMENTS.csv`, `BRIEF_GAPS.md`, and `STYLES` were not scored.
+2. All six 100,000-tick arms stayed alive. Drift diversity was only slightly higher than selection. Births were 2 to 5, so novelty is a handful of new genomes.
+3. No measurement on the RTX 5070 Ti. The dispatch exists. It was not run on that GPU.
+4. The SDF covers 133,890 Unifont codepoints lazily. It is not a precomputed MSDF atlas, and Noto is not the source of those cells.
+5. Change-process rows share 13 family actions. They are counted as implemented because the rate runs. They are not 20,752 distinct processes.
+6. The 825 checks, weight-space algebra, XPBD, and the rest of the clean-slate ladder are not this change.
+7. `FTL_MASTER_PACKAGE` was absent, so `REQUIREMENTS.csv` and `BRIEF_GAPS.md` were not scored. `STYLES.csv` and `MIXING.md` were.

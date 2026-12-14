@@ -1,4 +1,5 @@
 #include "fsa.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -92,6 +93,15 @@ static int add_creature(FsaSoup *s, uint64_t parent, int32_t ox, int32_t oy, con
     }
     int32_t sp[2] = {65536, 0};
     fsa_node_add(c, FSA_NODE_STYLE, (uint32_t)(c->id % FSA_ST_NSEED), 0xffffffffu, 0, 0, FSA_SCOPE_CREATURE, 0, sp, 1);
+    if (fsa_style_load(0) > 0) {
+        static int drift_ix = -2;
+        if (drift_ix == -2) drift_ix = fsa_style_find_id("CP8017");
+        if (drift_ix >= 0) {
+            int32_t rate = 2048;
+            int nn = fsa_node_add(c, FSA_NODE_STYLE, 0, 0xffffffffu, 0, 0, FSA_SCOPE_CREATURE, 0, &rate, 1);
+            if (nn >= 0) c->node[nn].style_ix = drift_ix;
+        }
+    }
     fsa_node_add(c, FSA_NODE_FX, (uint32_t)((c->id / 3) % FSA_FX_NSEED), 0xffffffffu, 0, 0, FSA_SCOPE_CREATURE, 0, sp, 1);
     s->n++;
     return (int)s->n - 1;
@@ -103,6 +113,7 @@ int fsa_soup_init(FsaSoup *s, const FsaSoupCfg *k) {
     if (!k) { fsa_soup_cfg_default(&d); k = &d; }
     s->seed = k->seed ? k->seed : 1;
     s->selection = k->selection;
+    s->guard_ceiling = 1ull << 20;
     s->next_id = 1;
     s->next_vocab = FSA_MACRO_BASE;
     s->usage = (uint32_t *)calloc(65536, sizeof(uint32_t));
@@ -235,6 +246,8 @@ int fsa_soup_living(const FsaSoup *s) {
 static void mutate(FsaSoup *s, FsaSoupCreature *c) {
     if (!c->glen) return;
     uint32_t r = fsa_soup_rand(s, c->id, 9);
+    uint32_t bit0 = (r >> 8) % (c->glen * 16u);
+    c->genome[bit0 / 16u] ^= (uint16_t)(1u << (bit0 % 16u));
     uint32_t which = r % 5u;
     if (which == 0) {
         uint32_t bit = (r >> 8) % (c->glen * 16u);
@@ -298,11 +311,42 @@ static void kill_one(FsaSoup *s, uint32_t ci) {
 }
 
 static void birth_one(FsaSoup *s, uint32_t ci) {
+    FsaSoupCreature *c = &s->c[ci];
+    if (!c->alive || c->atp < 6) return;
+    if (fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_HEAT, 2) == 0) c->atp -= 2;
     fsa_soup_divide(s, ci);
+}
+
+static void sunlight(FsaSoup *s) {
+    int live = fsa_soup_living(s);
+    if (live <= 0) return;
+    /* Fixed scarce inflow, not a per-capita stipend. About two dozen
+       creatures can pay maintenance. One extra quantum is the surplus
+       that makes reproduction possible. The rest stays in the patch. */
+    int sun = 40;
+    if (fsa_ledger_import(&s->led, FSA_E_PATCH, sun) != 0) return;
+    int left = sun;
+    uint32_t n = s->n ? s->n : 1;
+    uint32_t start = s->n ? (s->tick % n) : 0;
+    int spins = 0;
+    while (left > 0 && spins++ < sun + 2) {
+        int gave = 0;
+        for (uint32_t k = 0; k < s->n && left > 0; k++) {
+            uint32_t i = (start + k) % n;
+            if (!s->c[i].alive || s->c[i].starved > 80) continue;
+            if (fsa_ledger_move(&s->led, FSA_E_PATCH, FSA_E_ATP, 1) == 0) {
+                s->c[i].atp += 1;
+                left--;
+                gave = 1;
+            }
+        }
+        if (!gave) break;
+    }
 }
 
 int fsa_soup_tick(FsaSoup *s) {
     if (s->halted) return -1;
+    sunlight(s);
     uint32_t n0 = s->n;
     if (s->nord < n0) {
         uint32_t *p = (uint32_t *)realloc(s->order, n0 * sizeof(uint32_t));
@@ -323,11 +367,13 @@ int fsa_soup_tick(FsaSoup *s) {
         /* Basal uptake covers the one-quantum maintenance so a cheap genome
            can persist. Verb costs still spend the surplus. Patch 0 means
            no uptake, which is how a starved fixture stays starved. */
-        if ((int)fsa_comp_total(s->led.pool[FSA_E_PATCH]) >= 2 &&
+        if (s->c[i].starved <= 80 &&
+            (int)fsa_comp_total(s->led.pool[FSA_E_PATCH]) >= 2 &&
             fsa_ledger_move(&s->led, FSA_E_PATCH, FSA_E_ATP, 2) == 0)
             s->c[i].atp += 2;
         fsa_eval_look(s, &s->c[i]);
         fsa_verb_exec(s, i);
+        fsa_style_tick(s, &s->c[i]);
         if (s->halted) return -1;
     }
     fsa_soft_step(s);
@@ -346,8 +392,8 @@ int fsa_soup_tick(FsaSoup *s) {
             }
         } else c->starved++;
         c->age++;
-        if (c->starved > 12 || (c->atp == 0 && c->tissue == 0)) die[nd++] = i;
-        else if (c->atp >= 28 && c->tissue >= 2 && c->age >= 8) born[nb++] = i;
+        if (c->starved > 80 || (c->atp == 0 && c->tissue == 0 && c->age > 30)) die[nd++] = i;
+        else if (c->atp >= 12 && c->tissue >= 2 && c->age >= 40 && (c->age % 25) == 0) born[nb++] = i;
     }
     if (s->selection) {
         for (uint32_t i = 0; i < nd; i++) kill_one(s, die[i]);
@@ -612,6 +658,80 @@ static int bench_verbs(double *per_s) {
     uint64_t dt = fsa_now_ns() - t0;
     double verbs = (double)reps * s.c[0].glen;
     *per_s = dt ? verbs * 1e9 / (double)dt : 0;
+    fsa_soup_free(&s);
+    return 0;
+}
+
+static int seen_put(uint64_t *tab, uint32_t slots, uint64_t h) {
+    if (h == 0) h = 1;
+    uint32_t i = (uint32_t)h & (slots - 1);
+    for (uint32_t k = 0; k < 48; k++) {
+        uint32_t j = (i + k) & (slots - 1);
+        if (tab[j] == 0) { tab[j] = h; return 1; }
+        if (tab[j] == h) return 0;
+    }
+    return 0;
+}
+
+static uint64_t genome_fnv(const FsaSoupCreature *c) {
+    uint64_t h = 1469598103934665603ull;
+    for (uint32_t i = 0; i < c->glen; i++) {
+        h ^= c->genome[i];
+        h *= 1099511628211ull;
+    }
+    return h ^ c->glen;
+}
+
+int fsa_soup_long(uint32_t seed, int selection, uint32_t ticks, FsaSoupSample *out) {
+    FsaSoupCfg cfg;
+    fsa_soup_cfg_default(&cfg);
+    cfg.seed = seed;
+    cfg.n = 8;
+    cfg.atp = 24;
+    cfg.tissue = 4;
+    cfg.stores = 2;
+    cfg.patch = 200;
+    cfg.genome_len = 4;
+    cfg.selection = selection;
+    cfg.feral = 0;
+    FsaSoup s;
+    if (fsa_soup_init(&s, &cfg)) return -1;
+    uint64_t *tab = (uint64_t *)calloc(65536, sizeof(uint64_t));
+    int novel = 0;
+    int minpop = fsa_soup_living(&s);
+    double div_last = fsa_soup_diversity(&s);
+    for (uint32_t t = 0; t < ticks; t++) {
+        if (fsa_soup_tick(&s)) break;
+        int pop = fsa_soup_living(&s);
+        if (pop < minpop) minpop = pop;
+        if (((t + 1) % 20000u) == 0 || t + 1 == ticks) {
+            div_last = fsa_soup_diversity(&s);
+            uint32_t maxg = 0, maxn = 0;
+            for (uint32_t i = 0; i < s.n; i++) {
+                if (s.c[i].glen > maxg) maxg = s.c[i].glen;
+                if (s.c[i].nnode > maxn) maxn = s.c[i].nnode;
+            }
+            fprintf(stderr, "soup_long seed %u sel %d tick %u pop %d n %u births %u deaths %u nv %u bonds %u maxglen %u maxnode %u guard %llu\n",
+                    seed, selection, t + 1, pop, s.n, s.births, s.deaths, s.nv, s.nbond, maxg, maxn,
+                    (unsigned long long)s.guard_hits);
+        }
+        if (tab) {
+            for (uint32_t i = 0; i < s.n; i++) {
+                if (!s.c[i].alive) continue;
+                if (seen_put(tab, 65536, genome_fnv(&s.c[i]))) novel++;
+            }
+        }
+    }
+    if (out) {
+        out->ticks = s.tick;
+        out->pop = fsa_soup_living(&s);
+        out->diversity = div_last;
+        out->novel = novel;
+        out->births = (int)s.births;
+        out->deaths = (int)s.deaths;
+        out->min_pop = minpop;
+    }
+    free(tab);
     fsa_soup_free(&s);
     return 0;
 }

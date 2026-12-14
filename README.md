@@ -29,7 +29,15 @@ docker build -t ftl-substrate .
 docker run --rm ftl-substrate
 ```
 
-`ftl hal` prints cores, AVX2, AVX-VNNI, and whether a Vulkan loader is present. `ftl bench` is the number to compare across machines. The table below is one run on the VM this repo was built on (4 vCPU, AVX2 and AVX-VNNI, no GPU used). An MSI Vector 16 with a Core Ultra 9 275HX and an RTX 5070 Ti will not match it. Run `ftl bench` there. There is no timed GPU kernel yet, so a 5070 Ti number does not exist in this tree.
+`ftl hal` prints cores, AVX2, AVX-VNNI, and whether a Vulkan loader is present. `ftl bench` is the CPU number to compare across machines. The table below is one run on the VM this repo was built on (4 vCPU, AVX2 and AVX-VNNI, no GPU used). An MSI Vector 16 with a Core Ultra 9 275HX and an RTX 5070 Ti will not match it.
+
+GPU cell-step timing is a different command. On the MSI, from this directory:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\gpu-report.ps1
+```
+
+That builds `ftl.exe` if it is missing, runs `ftl gpu-report` for the CPU reference, then opens `viewer/gpu-report.html` in Chrome or Edge with WebGPU enabled. The page dispatches `viewer/cell_update.wgsl` at 100, 1,000, 10,000 and 100,000 creatures, reads the buffer back, and checks it against the same i32 cell step. The JSON lands in `build/gpu-report.json`. `gpu_fps` and `gpu_vram_bytes` stay null when the browser has no adapter. Buffer sizes in that file are allocations, not a DXGI VRAM reading. This repository's Linux CI machine has no NVIDIA device, so it does not record a 5070 Ti frame rate.
 
 ## Commands
 
@@ -49,6 +57,8 @@ docker run --rm ftl-substrate
 | `ftl checks` | oracle lines for the 825-check runner |
 | `ftl oevo` | 4096-individual selection versus drift, 10^6 events |
 | `ftl bench` | the table below, on your CPU |
+| `ftl gpu-report` | CPU cell-step parity at 100 to 100,000 creatures; GPU fields stay null |
+| `scripts\gpu-report.ps1` | the same, plus a real WebGPU dispatch on Windows |
 | `ftl demo soup` | lab soup, ledger, decode score |
 | `ftl demo soup --feral` | the same with the hardware entropy journal |
 | `ftl serve --replay file` | read-only viewer at http://127.0.0.1:8765 |

@@ -9,6 +9,7 @@ static void usage(void) {
             "  ftl demo life|nn|alife|jepa|lsm|geom|lev|atlas|hume|soup|gaps [--feral]\n"
             "  ftl serve [--port N] [--live] [--seed N] [--replay file.ndjson]\n"
             "  ftl bench [--md]\n"
+            "  ftl gpu-report [out.json]\n"
             "  ftl asm <file.fsa>\n"
             "  ftl run <file.fsa>\n"
             "  ftl dis <file.bin> [nwords]\n"
@@ -37,6 +38,19 @@ int main(int argc, char **argv) {
             const char *dump = 0;
             for (int i = 3; i < argc; i++) {
                 if (strcmp(argv[i], "--feral") == 0) feral = 1;
+                else if (strcmp(argv[i], "--long") == 0) {
+                    uint32_t seeds[3] = {11u, 22u, 33u};
+                    for (int a = 0; a < 3; a++) {
+                        for (int sel = 1; sel >= 0; sel--) {
+                            FsaSoupSample sm;
+                            memset(&sm, 0, sizeof sm);
+                            if (fsa_soup_long(seeds[a], sel, 100000, &sm) != 0) return 1;
+                            printf("soup_long seed %u selection %d ticks %u pop %d min_pop %d diversity %.4f novel %d births %d deaths %d\n",
+                                   seeds[a], sel, sm.ticks, sm.pop, sm.min_pop, sm.diversity, sm.novel, sm.births, sm.deaths);
+                        }
+                    }
+                    return 0;
+                }
                 else if (strcmp(argv[i], "--dump") == 0 && i + 1 < argc) dump = argv[++i];
             }
             return fsa_demo_soup(stdout, feral, dump);
@@ -48,6 +62,10 @@ int main(int argc, char **argv) {
     if (strcmp(argv[1], "checks") == 0) return fsa_checks_run(stdout);
     if (strcmp(argv[1], "oevo") == 0) return fsa_oevo_report(stdout);
     if (strcmp(argv[1], "serve") == 0) return fsa_serve(argc, argv);
+    if (strcmp(argv[1], "gpu-report") == 0) {
+        const char *path = argc > 2 ? argv[2] : "build/gpu-report.json";
+        return fsa_gpu_report(stdout, path);
+    }
     if (strcmp(argv[1], "bench") == 0) {
         int md = argc > 2 && strcmp(argv[2], "--md") == 0;
         return fsa_bench(stdout, md);

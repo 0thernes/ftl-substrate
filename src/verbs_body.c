@@ -339,12 +339,16 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
             c->parts[i].w = w;
         }
         break;
-    case FSA_VB_GROW:
-        if (c->atp < 2 || fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_TISSUE, 2) != 0) {
+    case FSA_VB_GROW: {
+        int extra = (int)c->nparts;
+        if (extra < 1) extra = 1;
+        if (c->atp < 2 + extra ||
+            fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_TISSUE, 2) != 0 ||
+            fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_HEAT, extra) != 0) {
             s->verbs_unpaid++;
             break;
         }
-        c->atp -= 2;
+        c->atp -= 2 + extra;
         c->tissue += 2;
         if (c->nparts >= c->pcap) {
             uint32_t nc = c->pcap ? c->pcap * 2 : 4;
@@ -363,6 +367,7 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
             if (c->nparts > 1) p->glyph = c->parts[0].glyph;
         }
         break;
+    }
     case FSA_VB_CUT:
         if (c->nparts > 1 && c->tissue > 0 && fsa_ledger_move(&s->led, FSA_E_TISSUE, FSA_E_DETRITUS, 1) == 0) {
             c->tissue -= 1;
@@ -474,6 +479,11 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
                     c->parts[i].y = sat32(((int64_t)c->parts[i].y * (65536 - (mag > 0 ? mag : 0)) + (int64_t)ty * (mag > 0 ? mag : 0)) >> 16);
                 }
             } else if (op->verb == FSA_VB_ADHERE && s->nbond < 1000000) {
+                int dup = 0;
+                for (uint32_t bi = 0; bi < s->nbond; bi++) {
+                    if (s->bond[bi].ca == ci && s->bond[bi].cb == near[0]) { dup = 1; break; }
+                }
+                if (dup) break;
                 if (s->nbond >= s->bcap) {
                     uint32_t nc = s->bcap ? s->bcap * 2 : 8;
                     FsaBond *b = (FsaBond *)realloc(s->bond, nc * sizeof(FsaBond));
@@ -538,7 +548,9 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
             int found = -1;
             for (uint32_t i = 0; i < s->nfield; i++)
                 if (s->field[i].cx == fcx && s->field[i].cy == fcy) { found = (int)i; break; }
-            if (found < 0) {
+            if (found < 0 && s->nfield >= 256 && s->nfield > 0) {
+                s->field[0].quanta += mv;
+            } else if (found < 0) {
                 if (s->nfield >= s->fcap) {
                     uint32_t nc = s->fcap ? s->fcap * 2 : 8;
                     FsaField *p = (FsaField *)realloc(s->field, nc * sizeof(FsaField));
@@ -589,8 +601,11 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
             }
         }
         break;
-    case FSA_VB_COPY:
-        if (c->nparts && c->atp >= 1 && c->tissue < 1000000) {
+    case FSA_VB_COPY: {
+        int extra = c->nparts ? (int)c->nparts : 1;
+        if (c->nparts && c->atp >= extra && c->tissue < 1000000 &&
+            fsa_ledger_move(&s->led, FSA_E_ATP, FSA_E_HEAT, extra) == 0) {
+            c->atp -= extra;
             if (c->nparts >= c->pcap) {
                 uint32_t nc = c->pcap * 2;
                 FsaPart *p = (FsaPart *)realloc(c->parts, nc * sizeof(FsaPart));
@@ -603,6 +618,7 @@ void fsa_apply_op(FsaSoup *s, uint32_t ci, const FsaVerbOp *op, int32_t scale) {
             }
         }
         break;
+    }
     case FSA_VB_RANK:
         if (c->nparts > 1) {
             for (uint32_t i = 0; i + 1 < c->nparts; i++)

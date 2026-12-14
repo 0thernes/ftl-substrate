@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FTL GPU report</title>
+</head>
+<body>
+<pre id="out">running</pre>
+<script>
+const SHADER = `
+struct Cell { x: i32, y: i32, vx: i32, vy: i32 }
+@group(0) @binding(0) var<storage, read_write> cells: array<Cell>;
+@compute @workgroup_size(64)
+fn main(@builtin(global_invocation_id) id: vec3<u32>) {
+  let i = id.x;
+  if (i >= arrayLength(&cells)) { return; }
+  var c = cells[i];
+  let nvx = c.vx - (c.x >> 4);
+  let nvy = c.vy - (c.y >> 4);
+  c.x = c.x + (nvx >> 2);
+  c.y = c.y + (nvy >> 2);
+  c.vx = nvx;
+  c.vy = nvy;
+  cells[i] = c;
+}
+`;
+
+function cpuStep(cells) {
+  for (let i = 0; i < cells.length; i += 4) {
+    const x = cells[i], y = cells[i + 1], vx = cells[i + 2], vy = cells[i + 3];
+    const nvx = vx - (x >> 4);
+    const nvy = vy - (y >> 4);
+    cells[i] = x + (nvx >> 2);
+    cells[i + 1] = y + (nvy >> 2);
+    cells[i + 2] = nvx;
+    cells[i + 3] = nvy;
+  }
+}
+
+function seedCells(n) {
+  const a = new Int32Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    a[i * 4] = (i * 17) - n;
+    a[i * 4 + 1] = (i * 3) % 1000;
+    a[i * 4 + 2] = i % 9;
+    a[i * 4 + 3] = 3 - (i % 5);
+  }
+  return a;
+}
+
+async function runCount(device, pipeline, n) {
+  const steps = 20;
+  const cpu = seedCells(n);
+  for (let s = 0; s < steps; s++) cpuStep(cpu);
+  const bytes = n * 16;
+  const gpuBuf = device.createBuffer({
+    size: bytes,
+    usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST
+  });
+  const readBuf = device.createBuffer({
+    size: bytes,
+    usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST
+  });
+  const init = seedCells(n);
+  device.queue.writeBuffer(gpuBuf, 0, init);
+  const bind = device.createBindGroup({
+    layout: pipeline.getBindGroupLayout(0),
+    entries: [{ binding: 0, resource: { buffer: gpuBuf } }]
+  });
+  const t0 = performance.now();
+  for (let s = 0; s < steps; s++) {
+    const enc = device.createCommandEncoder();
+    const pass = enc.beginComputePass();
+    pass.setPipeline(pipeline);
+    pass.setBindGroup(0, bind);
+    pass.dispatchWorkgroups(Math.ceil(n / 64));
+    pass.end();
+    enc.copyBufferToBuffer(gpuBuf, 0, readBuf, 0, bytes);
+    device.queue.submit([enc.finish()]);
+  }
+  await device.queue.onSubmittedWorkDone();
+  const ms = performance.now() - t0;
+  await readBuf.mapAsync(GPUMapMode.READ);
+  const got = new Int32Array(readBuf.getMappedRange().slice(0));
+  readBuf.unmap();
+  let mismatches = 0;
+  for (let i = 0; i < got.length; i++) if (got[i] !== cpu[i]) mismatches++;
+  gpuBuf.destroy();
+  readBuf.destroy();
+  return {
+    creatures: n,
+    steps: steps,
+    gpu_cpu_mismatches: mismatches,
+    bit_exact: mismatches === 0,
+    gpu_ms: ms,
+    gpu_frames_per_s: ms > 0 ? (steps * 1000) / ms : null,
+    allocated_buffer_bytes: bytes * 2
+  };
+}
+
+async function main() {
+  const report = {
+    gpu_adapter: null,
+    gpu_fps: null,
+    gpu_vram_bytes: null,
+    counts: [],
+    note: ""
+  };
+  try {
+    if (!navigator.gpu) {
+      report.note = "navigator.gpu is missing";
+    } else {
+      const adapter = await Promise.race([
+        navigator.gpu.requestAdapter(),
+        new Promise((resolve) => setTimeout(() => resolve(null), 2000))
+      ]);
+      if (!adapter) {
+        report.note = "requestAdapter returned null";
+      } else {
+        report.gpu_adapter = adapter.info ? (adapter.info.description || adapter.info.vendor || "adapter") : "adapter";
+        const device = await adapter.requestDevice();
+        const module = device.createShaderModule({ code: SHADER });
+        const pipeline = device.createComputePipeline({
+          layout: "auto",
+          compute: { module, entryPoint: "main" }
+        });
+        const counts = [100, 1000, 10000, 100000];
+        let bytes = 0;
+        for (const n of counts) {
+          const row = await runCount(device, pipeline, n);
+          bytes += row.allocated_buffer_bytes;
+          report.counts.push(row);
+        }
+        const last = report.counts[report.counts.length - 1];
+        report.gpu_fps = last ? last.gpu_frames_per_s : null;
+        report.gpu_vram_bytes = bytes;
+        report.note = "gpu_vram_bytes is the sum of allocated GPUBuffer sizes, not a driver or DXGI reading. gpu_fps is dispatch steps per second for the 100000-creature run.";
+      }
+    }
+  } catch (e) {
+    report.note = String(e && e.message ? e.message : e);
+  }
+  const text = "GPUJSON " + JSON.stringify(report);
+  document.getElementById("out").textContent = text;
+}
+main();
+</script>
+</body>
+</html>

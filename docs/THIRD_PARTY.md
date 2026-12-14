@@ -32,4 +32,14 @@ SHAKE256 conditions feral draws. The Toeplitz extractor runs when the measured m
 
 OFL 1.1. `Copyright 2018 The Noto Project Authors`. Files in `third_party/fonts/`, license text in `third_party/fonts/OFL.txt`. Taken from https://github.com/notofonts/noto-fonts (`hinted/ttf/NotoSans/NotoSans-Regular.ttf` and `NotoSansSymbols2/NotoSansSymbols2-Regular.ttf`).
 
-Noto Sans Regular's cmap format 4 covers about 2,840 codepoints. That is not the whole Unicode set. The genome index is a `uint32`.
+Noto Sans Regular's cmap format 4 covers 2,840 codepoints. Noto Sans Symbols 2 covers 1,095. Those are outline fonts. They are not added on top of the Unifont count below, because the SDF atlas is the Unifont hex and most of those Noto scalars are already in it.
+
+## GNU Unifont 18.0.02
+
+| | |
+| --- | --- |
+| source | https://ftp.gnu.org/gnu/unifont/unifont-18.0.02/unifont_all-18.0.02.hex.gz |
+| file | `third_party/fonts/unifont_all-18.0.02.hex` |
+| license | GNU Unifont is dual-licensed: GPL-2.0-or-later with the GNU font embedding exception, and SIL OFL 1.1. See the upstream tarball `COPYING` and `OFL-1.1.txt`. |
+
+`unifont_all` is the bitmap for Unifont (the Basic Multilingual Plane) and Unifont Upper (the higher planes) in one hex file. `src/glyph.c` indexes it on first use and rasterizes a signed-distance cell only for a codepoint that is asked for. The coverage function counts the lines it can rasterize. It does not precompute an atlas for every codepoint.
