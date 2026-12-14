@@ -101,7 +101,9 @@ Items that cannot be done from this machine: a timed run on the Core Ultra 9 275
 
 A second pass read all 147 message entries (A0001–A0147, P001–P142). The first rescore had marked every Humunculus row partial. That was wrong. Speech, connectome, handoff, articulated body, and the learned router are unmet. The language-flag test is a pass. Message ids alone: verified-pass 6, partial 76, unmet 56, unverified 4 (P020, P089, P121, P122). P126 is partial: the code license is PolyForm Noncommercial, not MIT or Apache. P031 stays unmet: feral draws are opt-in. P058's "all MIT" is not true of the 28 pinned repos; the harvest notes 13 MIT.
 
-A third pass measured the package files instead of trusting the earlier counts. SHA256 of all 11 originals matches `files/SHA256SUMS.txt` (0 mismatches). The 825 workbook check ids are the same set as `spec/checks_825.json`. All 1,000 cube cells are in `docs/CUBE.md`, and every owner badge matches the workbook (0 mismatches). Substrate tags stay 24 native, 396 adapter, 580 roadmap. None of those cells was executed. The workbook marks all 100 milestones "Not Yet". Sheet `04_Substrates_75_WSE.csv` has 85 data rows. The pin file has 28 clones, all ok, none skipped for size, and 13 MIT licenses. The answer ledger has 441 rows and is frozen at package build time; its note that the 825 checks have no runner is stale, because `ftl checks` now runs and `docs/CHECKS.md` is 21 pass, 1 fail, 803 no-oracle-yet. Atlas rows were scored from the D-table below instead of one blanket partial. The 3,475-row score is verified-pass 38, verified-fail 1, partial 131, unmet 2,305, not-run 1,000. The 15 new passes are the D-rows already marked done-verified in that table.
+A third pass measured the package files instead of trusting the earlier counts. SHA256 of all 11 originals matches `files/SHA256SUMS.txt` (0 mismatches). The 825 workbook check ids are the same set as `spec/checks_825.json`. All 1,000 cube cells are in `docs/CUBE.md`, and every owner badge matches the workbook (0 mismatches). Substrate tags stay 24 native, 396 adapter, 580 roadmap. None of those cells was executed. The workbook marks all 100 milestones "Not Yet". Sheet `04_Substrates_75_WSE.csv` has 85 data rows. The pin file has 28 clones, all ok, none skipped for size, and 13 MIT licenses. The answer ledger has 441 rows and is frozen at package build time; its note that the 825 checks have no runner is stale, because `ftl checks` now runs and `docs/CHECKS.md` is 21 pass, 1 fail, 803 no-oracle-yet. Atlas rows were scored from the D-table below instead of one blanket partial.
+
+A fourth pass checked the tables against the code. `fsa_world_tick` does call `fsa_death_cleanup`. `src/assay.c` is N=24 with Wilcoxon and Holm, not 8 seeds and a sign test. `src/climb.c` has finite models for M016–M030, so those rows are partial, not missing. M004, M007, and principle P2 are passes. Principle P8 stays unmet. Four release gates are partial and nine are unmet. The 3,475-row score is verified-pass 41, verified-fail 1, partial 137, unmet 2,296, not-run 1,000.
 
 
 ## What was shortened, stubbed, or faked
@@ -113,11 +115,11 @@ These are the places a reader could think a requirement was met. The status in t
 | src/hume.c policy | Two gains, grid search | A small neural agent that learns |
 | src/hume_next.c | One scalar SSM and one trained threshold | A recurrent net (CfC, SSM, or spiking) and a learned router with an ablation study |
 | src/assay.c sham | An unread channel, score unchanged | Size-matched sham (WSE04) and the spec's passive-body and shuffled-stream arms |
-| src/assay.c N | 8 paired seeds, sign test | N >= 24, Wilcoxon or sign-flip, Holm, delta_pair |
+| src/assay.c N | N=24, Wilcoxon, Holm, norm-matched sham | Also a passive body, a shuffled stream, and delta_pair |
 | src/softbody.c before this commit | Dissipation was `n - 0.98*n`, a constant | Booked non-negative numerical damping. This commit replaces that with the squared length of the constraint corrections and a ledger move into E_diss |
 | src/softbody.c bus | Ray 0 only, four channels | The omnimodal bus (M031 and LIFE-L034) |
-| src/harvest.c death | A function the world tick does not call | Supervisor cleanup on creature death inside the dome |
-| include/fsa_ops.def | A parallel name list, checked, not generative | ISA tables generated from one X-macro |
+| src/harvest.c death | fsa_world_tick calls fsa_death_cleanup for starved tissue quanta | Supervisor cleanup of locks and every resource, not only tissue quanta |
+| include/fsa_ops.def | The opcode enum and fsa_op_name both include this file | One X-macro is the source. The encoding fields are still written out by hand |
 | src/harvest.c CDCL | Unit propagation, 8 vars, one learned clause | CDCL with an independent DRAT check |
 | src/harvest.c residues | Moduli 251, 241, 239 | Ozaki's coprime pool and exact wide reconstruction |
 | src/atlas_gap.c D10 | Five arithmetic identities, including 1+2=3 | Thirteen frameworks, each its own model |
@@ -300,8 +302,8 @@ Ids only. The prompt text stays in the private log and is not copied here.
 | P2 | Compensated FP64 First-Law Closure & Second-Law Sink | done-verified | Same evidence as M004. |
 | P3 | Causal Wiring & Zero Cosmetic Parts (`C-NC`) | partial | Same evidence as M009. |
 | P4 | Seed Firewall, Domain-Isolated PRNG & Two-Tier Reproducibility | partial | Same evidence as M002 and M003. |
-| P5 | Soft Embodied Allostasis, Chemoton Chemistry & Real Mortality | partial | Chemoton counts plus the 6-particle loop. Not mortality of a soft body, and death cleanup is not inside fsa_world_tick. |
-| P6 | Controlled Multi-Arm Causal & FWER Statistical Proof | partial | src/assay.c: 8 seeds, intact/lesion/sham/baseline, sign test, Holm. Spec asks N >= 24, Wilcoxon, a passive body, a shuffled stream, and a size-matched sham. |
+| P5 | Soft Embodied Allostasis, Chemoton Chemistry & Real Mortality | partial | Chemoton counts plus the 6-particle loop. fsa_world_tick calls fsa_death_cleanup. Not mortality of a soft body. |
+| P6 | Controlled Multi-Arm Causal & FWER Statistical Proof | partial | src/assay.c: N=24, Wilcoxon, Holm, norm-matched sham. Still missing a passive body and a shuffled stream. |
 | P7 | Neutral Operational Framing & Static/Mutant Anti-LARP Guard | partial | Five mutant fixtures reject the bad cases and accept the controls. They are not a CI scan of the source tree. No sentience claim is made. |
 | P8 | Multicellular Ontogeny, Metamorphosis & Open-Ended Biosphere | missing | No ontogeny, no metamorphosis, no open-ended biosphere measurement. |
 | P9 | Strict Observer Independence & Bounded Telemetry | partial | ui_open and ui_frames are excluded from fsa_world_hash. There is no viewer, so the hash was not compared with a camera on and off. |
@@ -355,27 +357,27 @@ Ids only. The prompt text stays in the private log and is not copied here.
 | M007 | L0 Arena | Integer-Guarded Q≤10 Register | 0 ≤ Q ≤ 10; ≤16 KiB | done-verified | fsa_q_bytes(10) == 16384 and fsa_q_bytes(32) fails. No statevector is allocated. |
 | M008 | L0 Arena | Universal Typed Organ Adapter | 0 untyped/NaN ports | partial | A format tag per layer. Not parts() / lesion(). |
 | M009 | L0 Arena | No-Cosmetic-Parts (`C-NC`) Sweep | 100% parts /Δy/ > ε | partial | fsa_audit_cosmetic. One probe, not a sweep of every organ. |
-| M010 | L0 Arena | Originality & 5-Mutant CI Gate | 5 / 5 mutants rejected | partial | Five audits run inside make test, and fsa_assay_selftest adds 8 paired seeds with Holm. Not an originality scan, and not the spec's N or sham. |
+| M010 | L0 Arena | Originality & 5-Mutant CI Gate | 5 / 5 mutants rejected | partial | Five audits run inside make test. fsa_assay_selftest is N=24, Wilcoxon, Holm, norm-matched sham. Not an originality scan. |
 | M011 | L1 WetBio | Gánti Chemoton Polymer Triad | 3/3 cycles essential; δ≥0.8 | partial | Counts A, T, pV. Uptake requires A > 0. Not Gánti's stoichiometry. docs/WORLD.md. |
 | M012 | L1 WetBio | Michaelis-Menten Saturating Gut | v ≤ V_max; 0 blowups | partial | fsa_mm_int. Integer Michaelis-Menten, v <= Vmax. |
 | M013 | L1 WetBio | 3-Phase Fasting & Ketone Sparing | ≥1.6× protein-spared t | partial | fsa_fasting_demo reports a tissue-sparing ratio on one fixture (docs/WORLD.md: 210 vs 50 ticks). |
 | M014 | L1 WetBio | Positive-Orthant Antithetic Clamp | /e_ss/ < 1% set-point | partial | fsa_antithetic_demo. Clamped integrator. Not a proof of perfect adaptation. |
 | M015 | L1 WetBio | 3-Timescale Satiation & TTC Drive | Hypoglycemia t < 2% | partial | fsa_ttc_forage is a scalar. The ring forager does not call it. |
-| M016 | L1 WetBio | Osmotic Pump & Cori Lactate Loop | /ΔOsm/ < 3%; pH ≥ 7.1 | missing | No implementation of this contract. |
-| M017 | L1 WetBio | Garcia Delayed Taste Aversion | Re-ingest ≤ 15%; δ≥0.6 | missing | No implementation of this contract. |
-| M018 | L1 WetBio | Post-Absorptive Enthalpy Audit | Decoy share ≤ 10% ≤3 bouts | missing | No implementation of this contract. |
-| M019 | L1 WetBio | Ring-0 Cardiac & O2 Perfusion | Vent lift ≥ 1.8×; 0 NaN | missing | No implementation of this contract. |
-| M020 | L1 WetBio | CYP Detox, ROS & Immune Memory | 2nd clear time ≤ 0.5× 1st | missing | No implementation of this contract. |
+| M016 | L1 WetBio | Osmotic Pump & Cori Lactate Loop | /ΔOsm/ < 3%; pH ≥ 7.1 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M017 | L1 WetBio | Garcia Delayed Taste Aversion | Re-ingest ≤ 15%; δ≥0.6 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M018 | L1 WetBio | Post-Absorptive Enthalpy Audit | Decoy share ≤ 10% ≤3 bouts | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M019 | L1 WetBio | Ring-0 Cardiac & O2 Perfusion | Vent lift ≥ 1.8×; 0 NaN | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M020 | L1 WetBio | CYP Detox, ROS & Immune Memory | 2nd clear time ≤ 0.5× 1st | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
 | M021 | L2 Soft | Incompressible Hydrostatic Coelom | /ΔV//V_0 < 1.0% | partial | src/softbody.c: 6-particle polygon, /A-A0///A0/ < 0.01 after a perturbation. Not a coelom. |
 | M022 | L2 Soft | XPBD Viscoelastic Membrane & Damping | 0 NaN; ΔE_diss ≥ -1e-15 | partial | XPBD distance and area constraints, compliance 0. Dissipation is the squared length of the corrections, booked ATP to E_diss, and a sink withdrawal is rejected. |
-| M023 | L2 Soft | Biotensegrity & Crevice Squeeze | Pass ≥ 90% vs 0% rigid | missing | No implementation of this contract. |
-| M024 | L2 Soft | 0-Brain Passive Terrain Stability | ≥1.8× dist; peak F ≤ 0.5× | missing | No implementation of this contract. |
-| M025 | L2 Soft | Dual-Medium Peristaltic & Swim Gaits | Speed ≥ 0.4 BL/s both media | missing | No implementation of this contract. |
-| M026 | L2 Soft | Switchable Wet Adhesion & Slime | Slip shear ≥ 3.0× control | missing | No implementation of this contract. |
-| M027 | L2 Soft | Puncture Leak, Clotting & Blastema | Seal ≤ 15 s; loss < 8% E0 | missing | No implementation of this contract. |
-| M028 | L2 Soft | Local Nociceptive Reflex & Autotomy | Escape ≥ 85%; /ΔE/ < 1e-12 | missing | No implementation of this contract. |
-| M029 | L2 Soft | Arrhenius Q10 & Insulation Trade-Off | 2-niche fitness crossover δ≥0.5 | missing | No implementation of this contract. |
-| M030 | L2 Soft | Turing Chromatophore Crypsis Skin | Capture rate ≤ 0.55× mutant | missing | No implementation of this contract. |
+| M023 | L2 Soft | Biotensegrity & Crevice Squeeze | Pass ≥ 90% vs 0% rigid | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M024 | L2 Soft | 0-Brain Passive Terrain Stability | ≥1.8× dist; peak F ≤ 0.5× | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M025 | L2 Soft | Dual-Medium Peristaltic & Swim Gaits | Speed ≥ 0.4 BL/s both media | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M026 | L2 Soft | Switchable Wet Adhesion & Slime | Slip shear ≥ 3.0× control | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M027 | L2 Soft | Puncture Leak, Clotting & Blastema | Seal ≤ 15 s; loss < 8% E0 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M028 | L2 Soft | Local Nociceptive Reflex & Autotomy | Escape ≥ 85%; /ΔE/ < 1e-12 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M029 | L2 Soft | Arrhenius Q10 & Insulation Trade-Off | 2-niche fitness crossover δ≥0.5 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| M030 | L2 Soft | Turing Chromatophore Crypsis Skin | Capture rate ≤ 0.55× mutant | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
 | M031 | L3 Sense | Unified Typed Omnimodal Bus | 0 crashes; graceful ≥70% | partial | Four channels (proprio, contact, 4 rays). The fuse uses ray 0 only. Not an omnimodal bus. |
 | M032 | L3 Sense | Continuum Skin Strain & Slip Sheet | Grip recovery ≤ 35 ms | missing | No implementation of this contract. |
 | M033 | L3 Sense | Active Saccades & Motion Parallax | Range RMSE ≤ 12%; δ≥0.5 | missing | No implementation of this contract. |

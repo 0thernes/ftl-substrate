@@ -21,10 +21,10 @@ Rows: 3475.
 
 | status | rows |
 | --- | --- |
-| verified-pass | 38 |
+| verified-pass | 41 |
 | verified-fail | 1 |
-| partial | 131 |
-| unmet | 2305 |
+| partial | 137 |
+| unmet | 2296 |
 | not-run | 1000 |
 
 verified-pass means an oracle or a named command succeeded. verified-fail means an oracle ran and failed.
@@ -33,16 +33,16 @@ not-run means the cube file records a tag and the cell was not executed.
 
 | id | status | evidence |
 | --- | --- | --- |
-| R00001 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00002 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00003 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00004 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00005 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00006 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00007 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00008 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00009 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
-| R00010 | partial | tests/test_all.c locks the 11-pool ledger and a subset of the principles |
+| R00001 | partial | THIRD_PARTY.md says reimplemented, no source copied. No scanner proves the tree is clean-room. |
+| R00002 | verified-pass | Same evidence as M004. |
+| R00003 | partial | Same evidence as M009. |
+| R00004 | partial | Same evidence as M002 and M003. |
+| R00005 | partial | Chemoton counts plus the 6-particle loop. fsa_world_tick calls fsa_death_cleanup. Not mortality of a soft body. |
+| R00006 | partial | src/assay.c: N=24, Wilcoxon, Holm, norm-matched sham. Still missing a passive body and a shuffled stream. |
+| R00007 | partial | Five mutant fixtures reject the bad cases and accept the controls. They are not a CI scan of the source tree. No sentience claim is made. |
+| R00008 | unmet | No ontogeny, no metamorphosis, no open-ended biosphere measurement. |
+| R00009 | partial | ui_open and ui_frames are excluded from fsa_world_hash. There is no viewer, so the hash was not compared with a camera on and off. |
+| R00010 | partial | Same evidence as M001 and M005. |
 | R00011 | unmet | no command on this tree decides the row |
 | R00012 | unmet | no command on this tree decides the row |
 | R00013 | unmet | no command on this tree decides the row |
@@ -2094,119 +2094,119 @@ not-run means the cube file records a tag and the cell was not executed.
 | R02059 | unmet | no command on this tree decides the row |
 | R02060 | unmet | no command on this tree decides the row |
 | R02061 | unmet | no command on this tree decides the row |
-| R02062 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02063 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02064 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02065 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02066 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02067 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02068 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02069 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02070 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02071 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02072 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02073 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02074 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02075 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02076 | partial | tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract |
-| R02077 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02078 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02079 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02080 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02081 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02082 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02083 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02084 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02085 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02086 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02087 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02088 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02089 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02090 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02091 | partial | fsa_climb_selftest measured a reduced model; the biological contract is larger |
-| R02092 | unmet | no milestone function past M030 |
-| R02093 | unmet | no milestone function past M030 |
-| R02094 | unmet | no milestone function past M030 |
-| R02095 | unmet | no milestone function past M030 |
-| R02096 | unmet | no milestone function past M030 |
-| R02097 | unmet | no milestone function past M030 |
-| R02098 | unmet | no milestone function past M030 |
-| R02099 | unmet | no milestone function past M030 |
-| R02100 | unmet | no milestone function past M030 |
-| R02101 | unmet | no milestone function past M030 |
-| R02102 | unmet | no milestone function past M030 |
-| R02103 | unmet | no milestone function past M030 |
-| R02104 | unmet | no milestone function past M030 |
-| R02105 | unmet | no milestone function past M030 |
-| R02106 | unmet | no milestone function past M030 |
-| R02107 | unmet | no milestone function past M030 |
-| R02108 | unmet | no milestone function past M030 |
-| R02109 | unmet | no milestone function past M030 |
-| R02110 | unmet | no milestone function past M030 |
-| R02111 | unmet | no milestone function past M030 |
-| R02112 | unmet | no milestone function past M030 |
-| R02113 | unmet | no milestone function past M030 |
-| R02114 | unmet | no milestone function past M030 |
-| R02115 | unmet | no milestone function past M030 |
-| R02116 | unmet | no milestone function past M030 |
-| R02117 | unmet | no milestone function past M030 |
-| R02118 | unmet | no milestone function past M030 |
-| R02119 | unmet | no milestone function past M030 |
-| R02120 | unmet | no milestone function past M030 |
-| R02121 | unmet | no milestone function past M030 |
-| R02122 | unmet | no milestone function past M030 |
-| R02123 | unmet | no milestone function past M030 |
-| R02124 | unmet | no milestone function past M030 |
-| R02125 | unmet | no milestone function past M030 |
-| R02126 | unmet | no milestone function past M030 |
-| R02127 | unmet | no milestone function past M030 |
-| R02128 | unmet | no milestone function past M030 |
-| R02129 | unmet | no milestone function past M030 |
-| R02130 | unmet | no milestone function past M030 |
-| R02131 | unmet | no milestone function past M030 |
-| R02132 | unmet | no milestone function past M030 |
-| R02133 | unmet | no milestone function past M030 |
-| R02134 | unmet | no milestone function past M030 |
-| R02135 | unmet | no milestone function past M030 |
-| R02136 | unmet | no milestone function past M030 |
-| R02137 | unmet | no milestone function past M030 |
-| R02138 | unmet | no milestone function past M030 |
-| R02139 | unmet | no milestone function past M030 |
-| R02140 | unmet | no milestone function past M030 |
-| R02141 | unmet | no milestone function past M030 |
-| R02142 | unmet | no milestone function past M030 |
-| R02143 | unmet | no milestone function past M030 |
-| R02144 | unmet | no milestone function past M030 |
-| R02145 | unmet | no milestone function past M030 |
-| R02146 | unmet | no milestone function past M030 |
-| R02147 | unmet | no milestone function past M030 |
-| R02148 | unmet | no milestone function past M030 |
-| R02149 | unmet | no milestone function past M030 |
-| R02150 | unmet | no milestone function past M030 |
-| R02151 | unmet | no milestone function past M030 |
-| R02152 | unmet | no milestone function past M030 |
-| R02153 | unmet | no milestone function past M030 |
-| R02154 | unmet | no milestone function past M030 |
-| R02155 | unmet | no milestone function past M030 |
-| R02156 | unmet | no milestone function past M030 |
-| R02157 | unmet | no milestone function past M030 |
-| R02158 | unmet | no milestone function past M030 |
-| R02159 | unmet | no milestone function past M030 |
-| R02160 | unmet | no milestone function past M030 |
-| R02161 | unmet | no milestone function past M030 |
-| R02162 | unmet | no command on this tree decides the row |
-| R02163 | unmet | no command on this tree decides the row |
-| R02164 | unmet | no command on this tree decides the row |
-| R02165 | unmet | no command on this tree decides the row |
-| R02166 | unmet | no command on this tree decides the row |
-| R02167 | unmet | no command on this tree decides the row |
-| R02168 | unmet | no command on this tree decides the row |
-| R02169 | unmet | no command on this tree decides the row |
-| R02170 | unmet | no command on this tree decides the row |
-| R02171 | unmet | no command on this tree decides the row |
-| R02172 | unmet | no command on this tree decides the row |
-| R02173 | unmet | no command on this tree decides the row |
-| R02174 | unmet | no command on this tree decides the row |
+| R02062 | partial | tests/test_all.c: 200 ticks leave fsa_alloc_count unchanged. Not 10,000 ticks, not a JS TypedArray arena. |
+| R02063 | partial | fsa_philox_draw keys domain, entity, organ, tick, purpose, draw index. tests/test_all.c locks a known answer. The spec key also carries a version word; this one does not. |
+| R02064 | partial | fsa_seed_class and fsa_seed_retire. Practice 100-999, tuning 2000-2999, locked >= 5000. No clean-tree manifest gate. |
+| R02065 | verified-pass | tests/test_all.c: fsa_ledger_ok, heat-to-ATP rejected, leak of -2e-11 and -1e-5 rejected. Kahan-Neumaier pairs. Relative drift gate is 1e-12. |
+| R02066 | partial | Dividers 1, 10, 100, 2000, 120000. fsa_multirate_bench is a microbench (docs/WORLD.md: about 3.8x). The creature-level >= 5x gate is not claimed. |
+| R02067 | partial | fsa_world_snapshot / restore / hash / fork. Magic FSA1, SHA-256. Not named .alifebin, and not a < 64 KB XOR diff. |
+| R02068 | verified-pass | fsa_q_bytes(10) == 16384 and fsa_q_bytes(32) fails. No statevector is allocated. |
+| R02069 | partial | A format tag per layer. Not parts() / lesion(). |
+| R02070 | partial | fsa_audit_cosmetic. One probe, not a sweep of every organ. |
+| R02071 | partial | Five audits run inside make test. fsa_assay_selftest is N=24, Wilcoxon, Holm, norm-matched sham. Not an originality scan. |
+| R02072 | partial | Counts A, T, pV. Uptake requires A > 0. Not Gánti's stoichiometry. docs/WORLD.md. |
+| R02073 | partial | fsa_mm_int. Integer Michaelis-Menten, v <= Vmax. |
+| R02074 | partial | fsa_fasting_demo reports a tissue-sparing ratio on one fixture (docs/WORLD.md: 210 vs 50 ticks). |
+| R02075 | partial | fsa_antithetic_demo. Clamped integrator. Not a proof of perfect adaptation. |
+| R02076 | partial | fsa_ttc_forage is a scalar. The ring forager does not call it. |
+| R02077 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02078 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02079 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02080 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02081 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02082 | partial | src/softbody.c: 6-particle polygon, /A-A0///A0/ < 0.01 after a perturbation. Not a coelom. |
+| R02083 | partial | XPBD distance and area constraints, compliance 0. Dissipation is the squared length of the corrections, booked ATP to E_diss, and a sink withdrawal is rejected. |
+| R02084 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02085 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02086 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02087 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02088 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02089 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02090 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02091 | partial | src/climb.c finite model with a falsifier. Not the biological contract. |
+| R02092 | partial | Four channels (proprio, contact, 4 rays). The fuse uses ray 0 only. Not an omnimodal bus. |
+| R02093 | unmet | No implementation of this contract. |
+| R02094 | unmet | No implementation of this contract. |
+| R02095 | unmet | No implementation of this contract. |
+| R02096 | unmet | No implementation of this contract. |
+| R02097 | unmet | No implementation of this contract. |
+| R02098 | unmet | No implementation of this contract. |
+| R02099 | unmet | No implementation of this contract. |
+| R02100 | unmet | No implementation of this contract. |
+| R02101 | unmet | No implementation of this contract. |
+| R02102 | unmet | No implementation of this contract. |
+| R02103 | partial | fsa_cfc_step is one scalar. src/hume_next.c follows with a diagonal SSM, not an sLTC sheet. |
+| R02104 | partial | fsa_dcaap_xor is the four-row truth table. |
+| R02105 | unmet | No implementation of this contract. |
+| R02106 | unmet | No implementation of this contract. |
+| R02107 | unmet | No implementation of this contract. |
+| R02108 | unmet | No implementation of this contract. |
+| R02109 | unmet | No implementation of this contract. |
+| R02110 | unmet | No implementation of this contract. |
+| R02111 | unmet | No implementation of this contract. |
+| R02112 | unmet | No implementation of this contract. |
+| R02113 | unmet | No implementation of this contract. |
+| R02114 | unmet | No implementation of this contract. |
+| R02115 | partial | fsa_hopfield_step, small m. Not a CA3 with VSA. |
+| R02116 | unmet | No implementation of this contract. |
+| R02117 | unmet | No implementation of this contract. |
+| R02118 | unmet | No implementation of this contract. |
+| R02119 | unmet | No implementation of this contract. |
+| R02120 | unmet | No implementation of this contract. |
+| R02121 | unmet | No implementation of this contract. |
+| R02122 | partial | src/hume.c softmax over a fixed module list. No blink, no lag-2 sparing. |
+| R02123 | partial | Two-action expected free energy in src/hume.c. No urgency sigmoid. |
+| R02124 | unmet | No implementation of this contract. |
+| R02125 | unmet | No implementation of this contract. |
+| R02126 | unmet | No implementation of this contract. |
+| R02127 | unmet | No implementation of this contract. |
+| R02128 | unmet | No implementation of this contract. |
+| R02129 | unmet | No implementation of this contract. |
+| R02130 | unmet | No implementation of this contract. |
+| R02131 | unmet | No implementation of this contract. |
+| R02132 | unmet | No implementation of this contract. |
+| R02133 | unmet | No implementation of this contract. |
+| R02134 | unmet | No implementation of this contract. |
+| R02135 | unmet | No implementation of this contract. |
+| R02136 | unmet | No implementation of this contract. |
+| R02137 | unmet | No implementation of this contract. |
+| R02138 | unmet | No implementation of this contract. |
+| R02139 | unmet | No implementation of this contract. |
+| R02140 | unmet | No implementation of this contract. |
+| R02141 | unmet | No implementation of this contract. |
+| R02142 | unmet | No implementation of this contract. |
+| R02143 | unmet | No implementation of this contract. |
+| R02144 | unmet | No implementation of this contract. |
+| R02145 | unmet | No implementation of this contract. |
+| R02146 | unmet | No implementation of this contract. |
+| R02147 | unmet | No implementation of this contract. |
+| R02148 | unmet | No implementation of this contract. |
+| R02149 | unmet | No implementation of this contract. |
+| R02150 | unmet | No implementation of this contract. |
+| R02151 | unmet | No implementation of this contract. |
+| R02152 | unmet | No implementation of this contract. |
+| R02153 | unmet | No implementation of this contract. |
+| R02154 | unmet | No implementation of this contract. |
+| R02155 | unmet | No implementation of this contract. |
+| R02156 | unmet | No implementation of this contract. |
+| R02157 | unmet | No implementation of this contract. |
+| R02158 | unmet | No implementation of this contract. |
+| R02159 | unmet | No implementation of this contract. |
+| R02160 | unmet | No implementation of this contract. |
+| R02161 | unmet | No implementation of this contract. |
+| R02162 | unmet | The gate is not a CI job. |
+| R02163 | unmet | The gate is not a CI job. |
+| R02164 | partial | Ledger closure is tested. The gate's full suite is not. |
+| R02165 | partial | The five mutants run in make test. See M010. |
+| R02166 | partial | See M011-M014. |
+| R02167 | partial | See M021 and M022. |
+| R02168 | unmet | The gate is not a CI job. |
+| R02169 | unmet | The gate is not a CI job. |
+| R02170 | unmet | The gate is not a CI job. |
+| R02171 | unmet | The gate is not a CI job. |
+| R02172 | unmet | The gate is not a CI job. |
+| R02173 | unmet | The gate is not a CI job. |
+| R02174 | unmet | The gate is not a CI job. |
 | R02175 | unmet | no command on this tree decides the row |
 | R02176 | unmet | no command on this tree decides the row |
 | R02177 | unmet | no command on this tree decides the row |

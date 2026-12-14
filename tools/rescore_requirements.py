@@ -53,6 +53,51 @@ def atlas_table():
 ATLAS = atlas_table()
 
 
+def md_section(start, end):
+    text = Path("docs/AUDIT_SUBSTRATE.md").read_text()
+    return text.split(start, 1)[1].split(end, 1)[0]
+
+
+def load_status_table(start, end, id_re, status_group):
+    sec = md_section(start, end)
+    out = {}
+    for line in sec.splitlines():
+        m = id_re.match(line)
+        if not m:
+            continue
+        parts = [p.strip() for p in line.strip().strip("|").split("|")]
+        out[m.group(1)] = (parts[status_group], parts[-1])
+    return out
+
+
+MILES = load_status_table(
+    "## Milestones M001-M100",
+    "## Executable",
+    re.compile(r"^\| (M\d+) \|"),
+    4,
+)
+PRINS = load_status_table(
+    "## Principles P1-P10",
+    "## Release",
+    re.compile(r"^\| (P\d+) \|"),
+    2,
+)
+GATES = load_status_table(
+    "## Release gates",
+    "## Build",
+    re.compile(r"^\| (GATE-\d+) \|"),
+    2,
+)
+
+
+def from_table(st, ev):
+    if st == "done-verified":
+        return "verified-pass", ev
+    if st == "partial":
+        return "partial", ev
+    return "unmet", ev
+
+
 def f001_status(src):
     code = ""
     for tok in src.split():
@@ -111,13 +156,14 @@ def score(row, checks, cube):
             return "verified-fail", f"docs/CHECKS.md {m.group(1)} fail"
         return "unmet", f"docs/CHECKS.md {m.group(1)} no-oracle-yet"
     m = MILE_RE.search(src)
-    if m:
-        n = int(m.group(1)[1:])
-        if n <= 15:
-            return "partial", "tests/test_all.c and docs/WORLD.md cover a reduced M001-M015, not the full contract"
-        if n <= 30:
-            return "partial", "fsa_climb_selftest measured a reduced model; the biological contract is larger"
-        return "unmet", "no milestone function past M030"
+    if m and m.group(1) in MILES:
+        return from_table(*MILES[m.group(1)])
+    pm = re.search(r"principles_10 (P\d+)", src)
+    if pm and pm.group(1) in PRINS:
+        return from_table(*PRINS[pm.group(1)])
+    gm = re.search(r"release_gate (GATE-\d+)", src)
+    if gm and gm.group(1) in GATES:
+        return from_table(*GATES[gm.group(1)])
     m = CUBE_RE.search(src)
     if m:
         tag = cube.get(m.group(1), "absent")
